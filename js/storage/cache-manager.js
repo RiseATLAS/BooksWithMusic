@@ -37,7 +37,7 @@ export class CacheManager {
     try {
       const cache = await caches.open(this.CACHE_NAME);
       const response = new Response(audioBlob, {
-        headers: { 'Content-Type': 'audio/mpeg' },
+        headers: { 'Content-Type': audioBlob.type || 'audio/mpeg' },
       });
       await cache.put(`/audio/${trackId}`, response);
       await this._enforceCacheLimit();

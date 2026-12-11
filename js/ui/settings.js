@@ -689,7 +689,7 @@ export class SettingsUI {
   }
 
   _syncMusicProviderSettingsUI(source) {
-    const activeProvider = source === 'spotify' ? 'spotify' : 'freesound';
+    const activeProvider = source;
     document.querySelectorAll('[data-music-provider]').forEach((element) => {
       const provider = element.getAttribute('data-music-provider');
       element.style.display = provider === activeProvider ? '' : 'none';
@@ -703,6 +703,21 @@ export class SettingsUI {
    */
   async handleMusicSourceChange(source) {
     try {
+      const previous = localStorage.getItem('music_source') || 'freesound';
+      if (previous !== source && (previous === 'acoustic' || source === 'acoustic')) {
+        // Provider instances are selected at reader construction. Preserve the local position before reloading.
+        const reader = window.app?.reader;
+        if (reader?.currentBook) {
+          await reader.db.updateBook(reader.currentBook.id, {
+            currentChapter: reader.currentChapterIndex,
+            currentPageInChapter: reader.currentPageInChapter,
+            progress: reader.totalPages > 0 ? reader.currentPage / reader.totalPages * 100 : 0
+          });
+        }
+        localStorage.setItem('music_source', source);
+        window.location.reload();
+        return;
+      }
       this._syncMusicProviderSettingsUI(source);
 
       // Switch the music source in the music manager (stops current playback and updates API)
@@ -718,6 +733,7 @@ export class SettingsUI {
       localStorage.setItem('music_source', source);
     } catch (error) {
       console.error('Error switching music source:', error);
+      this.updateSpotifyAuthUI();
       this.showToast(`Failed to switch music source: ${error.message}`, 'error');
     }
   }
