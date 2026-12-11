@@ -1,3 +1,4 @@
+import { narrativeIndex } from './narrative-text.js';
 
 const pack = 'medieval-acoustic';
 const sampleSource = 'https://freepats.zenvoid.org/Guitar/acoustic-guitar.html';
@@ -29,21 +30,38 @@ export function rankAcousticTracks(tracks, context = {}, bookProfile = {}) {
   const mood = words(context.toMood || context.primaryMood || context.mood);
   const energy = Number(context.energy ?? 1);
   const intensity = Number(context.moodIntensity ?? context.intensity ?? energy);
-  const text = ' ' + words([context.scene, context.setting, context.chapterTitle,
-    ...(context.keywords || []), ...(context.musicTags || []), ...(context.environmentTags || [])].join(' ')) + ' ';
+  const cueTerms = narrativeIndex([context.scene, context.setting, context.chapterTitle,
+    ...(context.keywords || []), ...(context.musicTags || []), ...(context.environmentTags || [])].join(' ; '));
+  const pageTerms = narrativeIndex(String(context.sceneText || ''));
+  const matchedTerms = terms => [...new Set(terms)].filter(term =>
+    cueTerms.count(term, {limit:1}) || pageTerms.count(term, {limit:1})).length;
   const style = ' ' + words([...(bookProfile.bookVibeKeywords || []), ...(context.styleTags || [])].join(' ')) + ' ';
   return tracks.map(track => {
     const scores = {
       mood: mood === track.moods[0] ? 22 : track.moods.includes(mood) ? 12 : 0,
-      scene: Math.min(21, 7 * matches(text, [...track.scenes,...track.settings])),
+      scene: Math.min(21, 7 * matchedTerms([...track.scenes,...track.settings])),
       style: Math.min(12, 3 * matches(style, track.tags)),
       energy: -4 * Math.abs(track.energy - (Number.isFinite(energy) ? energy : 1)),
       intensity: -1.5 * Math.abs(track.intensity - (Number.isFinite(intensity) ? intensity : 1)),
       tempo: context.tempo === track.tempo ? 4 : 0,
       time: track.timeOfDay.includes(words(context.timeOfDay)) ? 2 : 0,
-      avoid: -9 * matches(text, track.avoid)
+      avoid: -9 * matchedTerms(track.avoid)
     };
     return {track,scores,score:Object.values(scores).reduce((a,b)=>a+b,0)};
   }).sort((a,b)=>b.score-a.score || a.track.id.localeCompare(b.track.id, 'en'));
 }
 
+
+/** Recency breaks close matches; it never overrides a strong scene fit or an exclusion. */
+export function chooseAcousticTrack(tracks, context = {}, profile = {}, recent = new Map()) {
+  const ranked = rankAcousticTracks(tracks, context, profile);
+  if (!ranked.length) return null;
+  const best = ranked[0];
+  const close = ranked.filter(candidate =>
+    candidate.score >= best.score - 6 && candidate.scores.avoid >= best.scores.avoid
+  );
+  return close.sort((a,b) =>
+    (recent.get(a.track.id) ?? -1) - (recent.get(b.track.id) ?? -1) ||
+    b.score - a.score || a.track.id.localeCompare(b.track.id,'en')
+  )[0].track;
+}

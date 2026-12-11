@@ -1,3 +1,5 @@
+import { narrativeIndex, stripNarrativeMarkup } from './narrative-text.js';
+
 /**
  * MoodProcessor - Intelligent mood and scene analysis for matching music to narrative content
  * 
@@ -178,37 +180,8 @@ export class MoodProcessor {
    */
   analyzeChapter(chapter, book) {
     try {
-      const text = `${chapter.title} ${chapter.content}`.toLowerCase();
-      const sceneScores = {};
-      const moodScores = {};
-
-      // PRIORITY 1: Score scene/environment keywords (weighted 3x)
-      for (const [mood, keywords] of Object.entries(this.sceneKeywords)) {
-        let score = 0;
-        for (const keyword of keywords) {
-          const regex = new RegExp(`\\b${keyword}\\w*\\b`, 'gi');
-          const matches = text.match(regex);
-          score += matches ? matches.length * 3 : 0; // 3x weight for scene keywords
-        }
-        sceneScores[mood] = score;
-      }
-
-      // PRIORITY 2: Score emotional mood keywords (weighted 1x)
-      for (const [mood, keywords] of Object.entries(this.moodKeywords)) {
-        let score = 0;
-        for (const keyword of keywords) {
-          const regex = new RegExp(`\\b${keyword}\\w*\\b`, 'gi');
-          const matches = text.match(regex);
-          score += matches ? matches.length : 0;
-        }
-        moodScores[mood] = score;
-      }
-
-      // Combine scores: scene takes priority, mood adds nuance
-      const combinedScores = {};
-      for (const mood in sceneScores) {
-        combinedScores[mood] = sceneScores[mood] + (moodScores[mood] || 0);
-      }
+      const text = [stripNarrativeMarkup(chapter.title), stripNarrativeMarkup(chapter.content)].join(' ').toLowerCase();
+      const { sceneScores, moodScores, combinedScores, environmentTags } = this._scoreNarrative(text);
 
       // Find primary and secondary moods based on combined scores
       const sortedMoods = Object.entries(combinedScores)
@@ -297,6 +270,7 @@ export class MoodProcessor {
         timeOfDay, // NEW: 'morning', 'afternoon', 'evening', 'night', 'unknown'
         sceneScore: sceneScores[primaryMood] || 0,
         moodScore: moodScores[primaryMood] || 0,
+        environmentTags,
         musicTags: [...new Set(tags)], // Remove duplicates
         keywords: normalizedKeywords,
         energy: adjustedEnergy, // NOW: Dynamically adjusted
@@ -332,7 +306,7 @@ export class MoodProcessor {
    * Generate overall book profile from chapter analyses
    */
   _generateBookProfile(book, chapterAnalyses) {
-    const title = book.title.toLowerCase();
+    const title = stripNarrativeMarkup(book.title).toLowerCase();
     const moodCounts = {};
     const chapterKeywordFrequency = new Map();
     let totalEnergy = 0;
@@ -362,8 +336,9 @@ export class MoodProcessor {
 
     // Enhance with title analysis
     let titleMood = null;
+    const titleIndex = narrativeIndex(title);
     for (const [mood, keywords] of Object.entries(this.moodKeywords)) {
-      if (keywords.some(keyword => title.includes(keyword))) {
+      if (keywords.some(keyword => titleIndex.count(keyword, {limit: 1}))) {
         titleMood = mood;
         break;
       }
@@ -413,7 +388,7 @@ export class MoodProcessor {
    */
   _extractBookVibeKeywords(book, dominantMood) {
     const keywords = [];
-    const title = book.title.toLowerCase();
+    const title = stripNarrativeMarkup(book.title).toLowerCase();
     const content = this._getSampleContent(book);
     const combinedText = `${title} ${content}`;
     
@@ -480,7 +455,7 @@ export class MoodProcessor {
     // Get first 3 chapters or first 5000 characters
     const sampleChapters = book.chapters.slice(0, 3);
     const combinedContent = sampleChapters
-      .map(ch => ch.content || '')
+      .map(ch => stripNarrativeMarkup(ch.content))
       .join(' ')
       .toLowerCase()
       .slice(0, 5000);
@@ -650,12 +625,14 @@ export class MoodProcessor {
     const themeScores = {};
     const themeMatches = {}; // Store actual matched words for debugging
     
+    const index = narrativeIndex(text);
     for (const [theme, pattern] of Object.entries(themePatterns)) {
-      const matches = text.match(pattern);
-      if (matches) {
-        // Count matches and store matched words (unique)
-        themeScores[theme] = matches.length;
-        themeMatches[theme] = [...new Set(matches)]; // Remove duplicates for cleaner logging
+      const found = [...new Set([...text.matchAll(new RegExp(pattern.source, pattern.flags + 'g'))]
+        .map(match => match[0].toLowerCase()))];
+      const terms = found.map(term => [term, index.count(term, {limit: 2})]).filter(([, count]) => count);
+      if (terms.length) {
+        themeScores[theme] = terms.reduce((sum, [, count]) => sum + count, 0);
+        themeMatches[theme] = terms.map(([term]) => term);
       }
     }
     
@@ -1294,205 +1271,74 @@ export class MoodProcessor {
    * Analyze page content to determine if music should change
    * Returns a score indicating how different this page is from current mood
    */
-  analyzePageMoodShift(pageText, currentMood) {
-    const text = pageText.toLowerCase();
-    const moodScores = {};
-
-    // Score each mood based on keyword frequency in this page
-    for (const [mood, keywords] of Object.entries(this.moodKeywords)) {
-      let score = 0;
-      for (const keyword of keywords) {
-        const regex = new RegExp(`\\b${keyword}\\w*\\b`, 'gi');
-        const matches = text.match(regex);
-        score += matches ? matches.length : 0;
-      }
-      moodScores[mood] = score;
+  _scoreNarrative(text, limit = 4) {
+    const index = narrativeIndex(text);
+    const sceneScores = {}, moodScores = {}, combinedScores = {};
+    const environment = new Set();
+    for (const mood of Object.keys(this.moodKeywords)) {
+      sceneScores[mood] = [...new Set(this.sceneKeywords[mood])].reduce((score, term) => {
+        const count = index.count(term, {limit});
+        if (count) environment.add(term);
+        return score + count * 3;
+      }, 0);
+      moodScores[mood] = this.moodKeywords[mood].reduce(
+        (score, term) => score + index.count(term, {limit}), 0
+      );
+      combinedScores[mood] = sceneScores[mood] + moodScores[mood];
     }
+    return {sceneScores, moodScores, combinedScores, environmentTags: [...environment]};
+  }
 
-    // Find dominant mood on this page
-    const sortedMoods = Object.entries(moodScores)
-      .sort((a, b) => b[1] - a[1])
-      .filter(([_, score]) => score > 0);
-
-    const pageMood = sortedMoods[0]?.[0] || currentMood;
-    const moodStrength = sortedMoods[0]?.[1] || 0;
-
-    // Calculate mood shift score (0-100)
-    // Higher score = more significant mood change
-    // More nuanced scoring to avoid everything being 100
-    let shiftScore = 0;
-    
-    if (pageMood !== currentMood && moodStrength > 0) {
-      // Base score increases with mood strength (logarithmic curve)
-      const baseScore = Math.min(60, 20 + (moodStrength * 8));
-      
-      // Bonus for very strong signals (diminishing returns)
-      const strengthBonus = Math.min(30, Math.sqrt(moodStrength) * 10);
-      
-      // Penalty for weak signals
-      const weaknessPenalty = moodStrength < 3 ? 20 : 0;
-      
-      shiftScore = Math.max(0, Math.min(100, baseScore + strengthBonus - weaknessPenalty));
-    } else if (pageMood === currentMood) {
-      // Same mood, no shift needed
-      shiftScore = 0;
-    }
-
-    // Keep chapter music responsive: require a meaningful change, but avoid an
-    // overly strict threshold that produces zero shifts in long chapters.
-    const SHIFT_SCORE_THRESHOLD = 35;
-
+  analyzePageMoodShift(pageText, currentMood = 'peaceful') {
+    const text = String(pageText || '').toLowerCase();
+    const {combinedScores, environmentTags} = this._scoreNarrative(text, 2);
+    const ranking = Object.entries(combinedScores).sort((a,b) => b[1]-a[1]);
+    const [bestMood, signal] = ranking[0] || [currentMood, 0];
+    const lead = signal - (ranking[1]?.[1] || 0);
+    const pageMood = signal > 0 && lead > 0 ? bestMood : currentMood;
+    const margin = Math.max(0, signal - (combinedScores[currentMood] || 0));
+    const props = this.moodToMusicMapping[pageMood] || this.moodToMusicMapping.peaceful;
+    const actionLevel = this._detectActionLevel(text);
     return {
-      pageMood,
-      currentMood,
-      shiftScore,
-      moodStrength,
-      shouldShift: shiftScore >= SHIFT_SCORE_THRESHOLD,
-      confidence: Math.min(100, moodStrength * 10)
+      pageMood, currentMood, signal, lead, margin, environmentTags,
+      energy: Math.min(5, props.energy + (actionLevel === 'high' ? 1 : 0)),
+      moodIntensity: Math.max(1, Math.min(5, Math.ceil(signal / 3))),
+      timeOfDay: this._detectTimeOfDay(text), tempo: props.tempo,
+      keywords: [...environmentTags, ...props.tags],
+      shouldShift: pageMood !== currentMood && signal >= 3 && margin >= 2 && lead >= 2,
+      shiftScore: Math.min(100, margin * 12),
+      confidence: Math.min(100, lead * 15)
     };
   }
 
   /**
-   * Analyze entire chapter and divide into mood sections
-   * Returns optimal page numbers where music should change
+   * Analyze the exact visible layout pages in order. Weak signals need support
+   * from a neighboring page; stable scenes do not spend a transition budget.
    */
-  analyzeChapterSections(chapterContent, chapterMood, totalPages, maxShifts = 5) {
-    // Split content into roughly equal sections based on page count
-    const words = chapterContent.split(/\s+/);
-    const wordsPerPage = Math.ceil(words.length / totalPages);
-    
-    const sections = [];
-    const potentialShifts = []; // Collect all potential shifts first
-    let currentSectionMood = chapterMood;
-    const MIN_WEAK_SHIFT_SCORE = 22;
-
-    // PASS 1: Analyze each page and collect potential shifts.
-    // We keep both strong (threshold-passing) and weaker candidates so
-    // long chapters can still produce enough shift points when the user
-    // asks for a higher song density.
-    for (let page = 1; page <= totalPages; page++) {
-      const startWord = (page - 1) * wordsPerPage;
-      const endWord = Math.min(page * wordsPerPage, words.length);
-      const pageText = words.slice(startWord, endWord).join(' ');
-
-      if (pageText.length < 50) continue; // Skip very short pages
-
-      const analysis = this.analyzePageMoodShift(pageText, currentSectionMood);
-
-      // Collect potential shift points with their scores.
-      // Strong candidates always qualify; weaker ones need a floor to avoid
-      // noisy rapid-fire shifting.
-      const isStrongCandidate = analysis.shouldShift;
-      const isWeakCandidate = !isStrongCandidate && analysis.shiftScore >= MIN_WEAK_SHIFT_SCORE;
-      if (page > 1 && analysis.pageMood !== currentSectionMood && (isStrongCandidate || isWeakCandidate)) {
-        potentialShifts.push({
-          page,
-          fromMood: currentSectionMood,
-          toMood: analysis.pageMood,
-          confidence: analysis.confidence,
-          shiftScore: analysis.shiftScore,
-          isStrong: isStrongCandidate
-        });
+  analyzeRenderedPages(pageTexts, chapterMood = 'peaceful', maxShifts = 5) {
+    const pages = Array.from(pageTexts, text => String(text || ''));
+    const sections = [], shiftPoints = [];
+    let currentMood = chapterMood;
+    let sceneStartPage = 1;
+    for (let i = 0; i < pages.length; i++) {
+      const analysis = this.analyzePageMoodShift(pages[i], currentMood);
+      const next = i + 1 < pages.length ? this.analyzePageMoodShift(pages[i + 1], currentMood) : null;
+      const confirmsNext = next?.pageMood === analysis.pageMood && next.lead > 0 && next.signal >= 1;
+      const clear = analysis.shouldShift;
+      const corroborated = analysis.lead > 0 && analysis.margin > 0 && confirmsNext;
+      if (i === 0 && analysis.signal >= 2 && analysis.lead > 0) {
+        currentMood = analysis.pageMood;
+      } else if (i > 0 && currentMood !== analysis.pageMood && shiftPoints.length < maxShifts && (clear || corroborated)) {
+        sceneStartPage = i + 1;
+        shiftPoints.push({...analysis, page:i+1, fromMood:currentMood, toMood:analysis.pageMood});
+        currentMood = analysis.pageMood;
       }
+      const props = this.moodToMusicMapping[currentMood] || this.moodToMusicMapping.peaceful;
+      sections.push({...analysis, page:i+1, sceneStartPage, mood:currentMood,
+        energy:analysis.pageMood === currentMood ? analysis.energy : props.energy,
+        tempo:props.tempo, sceneText:pages[i]});
     }
-
-    // PASS 2: Select best-distributed shifts across the chapter
-    const selectedShifts = [];
-    if (potentialShifts.length > 0) {
-      // Prefer strong candidates first, then by score.
-      potentialShifts.sort((a, b) => {
-        if (Boolean(a.isStrong) !== Boolean(b.isStrong)) {
-          return a.isStrong ? -1 : 1;
-        }
-        return b.shiftScore - a.shiftScore;
-      });
-      
-      // Calculate minimum spacing between shifts
-      const baseSpacing = Math.max(1, Math.floor(totalPages / (maxShifts + 1)));
-      const relaxedSpacing = Math.max(1, Math.floor(baseSpacing / 2));
-      const selectedPages = new Set();
-
-      const trySelectWithSpacing = (minSpacingPx) => {
-        for (const shift of potentialShifts) {
-          if (selectedShifts.length >= maxShifts) break;
-          if (selectedPages.has(shift.page)) continue;
-          
-          const tooClose = selectedShifts.some(selected =>
-            Math.abs(selected.page - shift.page) < minSpacingPx
-          );
-          
-          if (!tooClose) {
-            selectedShifts.push(shift);
-            selectedPages.add(shift.page);
-          }
-        }
-      };
-      
-      // First pass: preserve broad spacing.
-      trySelectWithSpacing(baseSpacing);
-      // Second pass: relax spacing if we still need more shifts.
-      if (selectedShifts.length < maxShifts) {
-        trySelectWithSpacing(relaxedSpacing);
-      }
-      // Final fill: allow remaining top candidates if we still have room.
-      if (selectedShifts.length < maxShifts) {
-        for (const shift of potentialShifts) {
-          if (selectedShifts.length >= maxShifts) break;
-          if (selectedPages.has(shift.page)) continue;
-          selectedShifts.push(shift);
-          selectedPages.add(shift.page);
-        }
-      }
-      
-      // Sort selected shifts by page number for easy lookup
-      selectedShifts.sort((a, b) => a.page - b.page);
-
-      // Rebuild from/to mood chain in page order so labels stay coherent
-      // (e.g. epic -> romantic -> mysterious, not epic -> romantic then epic -> mysterious).
-      // Drop no-op transitions where mood doesn't actually change.
-      let chainMood = chapterMood;
-      const chainedShifts = [];
-      selectedShifts.forEach((shift) => {
-        const nextMood = shift.toMood || chainMood;
-        if (nextMood === chainMood) {
-          return;
-        }
-        chainedShifts.push({
-          ...shift,
-          fromMood: chainMood,
-          toMood: nextMood
-        });
-        chainMood = nextMood;
-      });
-
-      selectedShifts.length = 0;
-      selectedShifts.push(...chainedShifts);
-    }
-
-    // PASS 3: Build sections with selected shifts
-    currentSectionMood = chapterMood;
-    for (let page = 1; page <= totalPages; page++) {
-      const shift = selectedShifts.find(s => s.page === page);
-      if (shift) {
-        currentSectionMood = shift.toMood;
-      }
-
-      sections.push({
-        page,
-        mood: currentSectionMood,
-        moodStrength: 1 // Could be calculated if needed
-      });
-    }
-    
-    if (this.verboseLogging && selectedShifts.length > 0) {
-
-    }
-
-    return {
-      sections,
-      shiftPoints: selectedShifts,
-      totalShifts: selectedShifts.length
-    };
+    return {sections, shiftPoints, totalShifts:shiftPoints.length};
   }
 
   /**
@@ -1642,12 +1488,8 @@ export class MoodProcessor {
       'sword', 'blade', 'weapon', 'gun', 'arrow', 'spear'
     ];
     
-    let actionCount = 0;
-    actionKeywords.forEach(keyword => {
-      const regex = new RegExp(`\\b${keyword}\\w*\\b`, 'gi');
-      const matches = text.match(regex);
-      actionCount += matches ? matches.length : 0;
-    });
+    const index = narrativeIndex(text);
+    const actionCount = actionKeywords.reduce((score, term) => score + index.count(term, {limit: 4}), 0);
     
     // Normalize by text length
     const normalizedAction = (actionCount / text.length) * 1000;
