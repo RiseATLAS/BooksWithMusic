@@ -85,6 +85,11 @@ class BooksWithMusicApp {
         // Wait for music initialization to complete (already triggers onChapterChange in reader.js)
         if (this.reader._musicInitPromise) {
           await this.reader._musicInitPromise;
+          if (this.reader.musicManager.getMusicSource?.() === 'acoustic' &&
+              this.musicPanel.currentChapter === null) {
+            this.reader.musicManager.onChapterChange(this.reader.currentChapterIndex,
+              this.reader.currentPageInChapter, this.reader.currentChapterShiftPoints);
+          }
         }
 
         // NOTE: Auto-calibration disabled - layout engine handles pagination deterministically

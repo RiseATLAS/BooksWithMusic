@@ -18,6 +18,7 @@ export class AudioPlayer {
       volume: 0.7,
     };
     this.crossfadeDuration = 4;
+    this.playRequest = 0;
     
     // Initialize Media Session API for hardware media controls
     this.initializeMediaSession();
@@ -101,6 +102,8 @@ export class AudioPlayer {
   }
 
   async playTrack(track) {
+    if (track?.loop && this.state.playing && this.state.currentTrack?.id === track.id && !this.nextSource) return true;
+    const request = ++this.playRequest;
     try {
       // Resume audio context if suspended (browser autoplay policy)
       if (this.audioContext.state === 'suspended') {
@@ -112,21 +115,25 @@ export class AudioPlayer {
       }
       
       const audioBuffer = await this._loadTrack(track);
-      
+      if (request !== this.playRequest) return false;
+
       if (this.currentSource) {
-        await this._crossfade(audioBuffer);
+        await this._crossfade(audioBuffer, track.loop === true);
       } else {
-        this.currentSource = this._createSource(audioBuffer, this.currentGain);
+        this.currentSource = this._createSource(audioBuffer, this.currentGain, track.loop === true);
         this.currentSource.start();
       }
 
+      if (request !== this.playRequest) return false;
       this.state.playing = true;
       this.state.currentTrack = track;
       this.emit('playing', track);
       
       // Update Media Session metadata for OS controls
       this.updateMediaSession(track);
+      return true;
     } catch (error) {
+      if (request !== this.playRequest) return false;
       console.error('Error playing track:', error);
       this.state.playing = false;
       this.emit('error', error);
@@ -139,6 +146,8 @@ export class AudioPlayer {
   }
 
   pause() {
+    ++this.playRequest;
+    if (this.nextSource) this._cancelCrossfade();
     if (this.currentSource) {
       this.audioContext.suspend();
       this.state.playing = false;
@@ -163,6 +172,8 @@ export class AudioPlayer {
   }
 
   stop() {
+    ++this.playRequest;
+    if (this.nextSource) this._cancelCrossfade();
     if (this.currentSource) {
       this.currentSource.stop();
       this.currentSource = null;
@@ -214,9 +225,10 @@ export class AudioPlayer {
     }
   }
 
-  _createSource(buffer, gainNode) {
+  _createSource(buffer, gainNode, loop = false) {
     const source = this.audioContext.createBufferSource();
     source.buffer = buffer;
+    source.loop = loop;
     source.connect(gainNode);
     
     // Listen for track ended event
@@ -231,18 +243,31 @@ export class AudioPlayer {
     return source;
   }
 
-  async _crossfade(nextBuffer) {
+  _cancelCrossfade() {
+    const now = this.audioContext.currentTime;
+    this.nextSource.stop();
+    this.nextSource = null;
+    this.currentGain.gain.cancelScheduledValues(now);
+    this.nextGain.gain.cancelScheduledValues(now);
+    this.currentGain.gain.setValueAtTime(this.state.volume, now);
+    this.nextGain.gain.setValueAtTime(0, now);
+  }
+
+  async _crossfade(nextBuffer, loop = false) {
+    if (this.nextSource) this._cancelCrossfade();
     const now = this.audioContext.currentTime;
     const duration = this.crossfadeDuration;
 
-    this.nextSource = this._createSource(nextBuffer, this.nextGain);
+    const incoming = this._createSource(nextBuffer, this.nextGain, loop);
+    this.nextSource = incoming;
     this.nextGain.gain.value = 0;
-    this.nextSource.start(now);
+    incoming.start(now);
 
     this.currentGain.gain.linearRampToValueAtTime(0, now + duration);
     this.nextGain.gain.linearRampToValueAtTime(this.state.volume, now + duration);
 
     await new Promise(resolve => setTimeout(resolve, duration * 1000));
+    if (this.nextSource !== incoming) return;
 
     if (this.currentSource) {
       this.currentSource.stop();

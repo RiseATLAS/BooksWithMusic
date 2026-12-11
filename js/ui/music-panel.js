@@ -1,4 +1,5 @@
 import { AudioPlayer } from '../core/audio-player.js';
+import { MUSIC_SOURCE_LABELS, rankAcousticTracks } from '../core/acoustic-catalog.js';
 import { logTrackUsage } from '../storage/firestore-storage.js';
 import { auth } from '../config/firebase-config.js';
 
@@ -62,6 +63,7 @@ export class MusicPanelUI {
    * Check if Freesound API key is configured on load
    */
   checkApiKeyOnLoad() {
+    if (this.currentMusicSource !== 'freesound') return;
     const freesoundKey = this._getApiKey();
     if (!freesoundKey || freesoundKey.trim() === '') {
       // Show error message after a short delay to ensure UI is loaded
@@ -246,6 +248,14 @@ export class MusicPanelUI {
         return;
       }
 
+      if (this.currentMusicSource === 'acoustic') {
+        // Require an initial Play gesture; chapter changes never restart a paused reader.
+        if (this.audioPlayer.isPlaying() && !this._userPausedPlayback && this.playlist.length) {
+          await this.playTrack(this.currentTrackIndex);
+        }
+        return;
+      }
+
       // If tracks arrived late while the user was already listening, immediately
       // sync playback to the track that matches the CURRENT page in this chapter.
       const shouldResumeWithMappedTrack = this.currentMusicSource === 'spotify' &&
@@ -415,6 +425,19 @@ export class MusicPanelUI {
       .map((shiftPoint) => Number(shiftPoint?.pageInChapter ?? shiftPoint?.page ?? 0))
       .filter((shiftPage) => Number.isFinite(shiftPage) && shiftPage > 1 && shiftPage <= normalizedPage)
       .length;
+
+    if (this.currentMusicSource === 'acoustic') {
+      const chapter = this.musicManager.getChapterAnalysis(this.currentChapter) || {};
+      const shift = shiftsBeforePage ? this._getCurrentShiftForPage(normalizedPage) || {} : {};
+      const context = { ...chapter, ...shift,
+        musicTags: shiftsBeforePage ? [] : chapter.musicTags,
+        environmentTags: shiftsBeforePage ? [] : chapter.environmentTags,
+        keywords: shiftsBeforePage ? (shift.keywords || []) : chapter.keywords,
+        moodIntensity: shiftsBeforePage ? shift.moodIntensity ?? shift.energy : chapter.moodIntensity,
+        tempo: shiftsBeforePage ? shift.tempo : chapter.tempo };
+      const ranked = rankAcousticTracks(this.playlist, context, this.musicManager.getBookProfile());
+      return { trackIndex: this.playlist.indexOf(ranked[0].track), shiftsBeforePage, assignmentMode: 'acoustic-match' };
+    }
 
     const maxDirectTrackIndex = this.playlist.length - 1;
     const shouldWrap = this.playlist.length > 1 && shiftsBeforePage > maxDirectTrackIndex;
@@ -1119,6 +1142,15 @@ export class MusicPanelUI {
       return;
     }
     
+    if (this.currentMusicSource === 'acoustic') {
+      if (!playlistReadyForChapter) return;
+      const { trackIndex } = this._resolveTrackAssignmentForPage(newPage);
+      const shouldPlay = this.audioPlayer.isPlaying() && !this._userPausedPlayback;
+      this._switchToTrackIndex(trackIndex, shouldPlay, { reason: 'acoustic-match' })
+        .catch(error => console.error('Failed to switch acoustic track:', error));
+      return;
+    }
+
     // Determine direction
     const isForward = newPage > oldPage;
     const isBackward = newPage < oldPage;
@@ -1423,7 +1455,7 @@ export class MusicPanelUI {
     playlistEl.innerHTML = this.playlist.map((track, index) => {
       const shiftPoint = shiftPoints[index];
       const shiftPage = Number(shiftPoint?.pageInChapter ?? shiftPoint?.page ?? NaN);
-      const isShiftTrack = Number.isFinite(shiftPage);
+      const isShiftTrack = track.source !== 'acoustic' && Number.isFinite(shiftPage);
       const isCurrent = index === this.currentTrackIndex;
       const playState = isCurrent ? (isPlaying ? 'playing' : 'paused') : 'queued';
       const playIcon = isCurrent ? (isPlaying ? '⏸' : '▶') : '•';
@@ -1432,13 +1464,13 @@ export class MusicPanelUI {
       let shiftInfo = '';
       if (isShiftTrack) {
         shiftInfo = `Page ${shiftPage}: ${shiftPoint.fromMood} → ${shiftPoint.toMood}`;
-      } else if (index === 0) {
+      } else if (track.source !== 'acoustic' && index === 0) {
         shiftInfo = 'Chapter start';
       }
       
       // Build categorization info
       const energy = track.energy ? `Energy: ${track.energy}/5` : '';
-      const tempo = track.tempo ? `Tempo: ${track.tempo}` : '';
+      const tempo = track.bpm ? `${track.bpm} BPM` : (track.tempo ? `Tempo: ${track.tempo}` : '');
       const tags = track.tags && track.tags.length > 0 
         ? `Tags: ${track.tags.slice(0, 5).join(', ')}${track.tags.length > 5 ? '...' : ''}` 
         : '';
@@ -1476,7 +1508,13 @@ export class MusicPanelUI {
         }
         
         // Energy level
-        if (track.energy !== undefined) {
+        if (track.source === 'acoustic') {
+          infoItems.push(`${track.bpm} BPM · ${track.meter} · ${track.mode} · Intensity ${track.intensity}/5 · Tension ${track.tension}/5`);
+          infoItems.push(`Scenes: ${track.scenes.join(', ')}`);
+          infoItems.push(`Settings: ${track.settings.join(', ')}`);
+          infoItems.push(`Style: ${track.styleTags.join(', ')}`);
+        }
+        if (track.source !== 'acoustic' && track.energy !== undefined) {
           const energyLevel = track.energy >= 0.8 ? 'Very High' : 
                             track.energy >= 0.6 ? 'High' : 
                             track.energy >= 0.4 ? 'Medium' : 
@@ -1486,7 +1524,7 @@ export class MusicPanelUI {
         }
         
         // Valence (mood positivity)
-        if (track.valence !== undefined) {
+        if (track.source !== 'acoustic' && track.valence !== undefined) {
           const moodType = track.valence >= 0.7 ? 'Very Happy' :
                           track.valence >= 0.5 ? 'Uplifting' : 
                           track.valence >= 0.3 ? 'Neutral' : 'Melancholic';
@@ -1495,7 +1533,7 @@ export class MusicPanelUI {
         }
         
         // Tempo
-        if (track.tempo) {
+        if (track.source !== 'acoustic' && track.tempo) {
           const tempoType = track.tempo >= 140 ? 'Fast' : track.tempo >= 90 ? 'Moderate' : 'Slow';
           infoItems.push(`🎼 Tempo: ${tempoType} (${Math.round(track.tempo)} BPM)`);
         }
@@ -1517,13 +1555,13 @@ export class MusicPanelUI {
           infoItems.push(`💡 ${track.reasoning}`);
         } else if (shiftInfo) {
           infoItems.push(`💡 Selected for: ${shiftInfo}`);
-        } else if (index === 0) {
+        } else if (track.source !== 'acoustic' && index === 0) {
           infoItems.push(`💡 Chapter opening track`);
         }
         
         // Source
         const sourceIcon = track.source === 'spotify' ? '🎶' : '🆓';
-        const sourceName = track.source === 'spotify' ? 'Spotify' : 'Freesound';
+        const sourceName = MUSIC_SOURCE_LABELS[track.source] || 'Freesound';
         infoItems.push(`${sourceIcon} Source: ${sourceName}`);
         
         if (infoItems.length > 0) {
@@ -1619,7 +1657,8 @@ export class MusicPanelUI {
 
     // Play audio with appropriate player based on music source
     try {
-      await this.playTrackWithCurrentSource(track);
+      const started = await this.playTrackWithCurrentSource(track);
+      if (started === false) return;
       this._hasPlaybackStarted = true;
       this._userPausedPlayback = false;
     } catch (error) {
@@ -1627,12 +1666,14 @@ export class MusicPanelUI {
       console.log('⏭️ Skipping to next track...');
       
       // Try next track if available
-      if (index + 1 < this.playlist.length) {
+      if (this.currentMusicSource !== 'acoustic' && index + 1 < this.playlist.length) {
         setTimeout(() => this.playTrack(index + 1), 1000);
       } else {
         console.warn('⚠️ No more tracks to play');
         // Show appropriate error message based on source
-        if (this.currentMusicSource === 'spotify') {
+        if (this.currentMusicSource === 'acoustic') {
+          this.showToast('Unable to load the built-in soundtrack.', 'error');
+        } else if (this.currentMusicSource === 'spotify') {
           this.showToast('❌ Unable to play Spotify track. Ensure Spotify is connected and a device is active.', 'error');
         } else {
           const freesoundKey = this._getApiKey();
@@ -1702,13 +1743,16 @@ export class MusicPanelUI {
           console.warn('Cannot play: Playlist is empty');
           const sourceMsg = this.currentMusicSource === 'spotify' 
             ? 'No tracks in playlist. Spotify must be connected.'
-            : 'No tracks in playlist. Music requires a Freesound API key.';
+            : this.currentMusicSource === 'acoustic' ? 'No acoustic cues are available.'
+              : 'No tracks in playlist. Music requires a Freesound API key.';
           this.showToast(sourceMsg, 'info');
           return;
         }
         
         // Decide whether to resume paused track or start new track
-        if (hasCurrentTrack) {
+        const matchesSelected = this.currentMusicSource !== 'acoustic' ||
+          hasCurrentTrack?.id === this.playlist[this.currentTrackIndex]?.id;
+        if (hasCurrentTrack && matchesSelected) {
           // Resume previously paused track
           console.log('Resuming paused track...');
           await this.resumeCurrentSource();
@@ -2190,7 +2234,7 @@ export class MusicPanelUI {
     }
 
     if (settings.musicEnabled === false) {
-      const selected = this.currentMusicSource === 'spotify' ? 'Spotify' : 'Freesound';
+      const selected = MUSIC_SOURCE_LABELS[this.currentMusicSource] || 'Freesound';
       setStatus(`Music disabled - ${selected} selected`, 'warning');
       return;
     }
@@ -2221,7 +2265,8 @@ export class MusicPanelUI {
       return;
     }
 
-    setStatus(this.lastKnownPlayState ? 'Freesound selected - playing' : 'Freesound selected - ready', 'ready');
+    const label = MUSIC_SOURCE_LABELS[this.currentMusicSource] || 'Freesound';
+    setStatus(label + (this.lastKnownPlayState ? ' selected - playing' : ' selected - ready'), 'ready');
   }
 
   /**
@@ -2234,7 +2279,7 @@ export class MusicPanelUI {
 
     document.querySelectorAll('[data-music-provider]').forEach((element) => {
       const provider = element.getAttribute('data-music-provider');
-      const shouldShow = (provider === 'spotify' && isSpotify) || (provider === 'freesound' && !isSpotify);
+      const shouldShow = provider === this.currentMusicSource;
       element.style.display = shouldShow ? '' : 'none';
     });
 
@@ -2242,12 +2287,12 @@ export class MusicPanelUI {
     const crossfadeValue = document.getElementById('crossfade-value-panel');
     if (crossfadeInput) {
       crossfadeInput.disabled = isSpotify;
-      crossfadeInput.title = isSpotify ? 'Crossfade is currently available only for Freesound playback.' : '';
+      crossfadeInput.title = isSpotify ? 'Crossfade is available for embedded audio only.' : '';
     }
 
     if (crossfadeInput && crossfadeValue) {
       const baseValue = `${Math.max(1, Math.min(10, parseInt(crossfadeInput.value, 10) || 3))}s`;
-      crossfadeValue.textContent = isSpotify ? `${baseValue} (Freesound only)` : baseValue;
+      crossfadeValue.textContent = isSpotify ? `${baseValue} (embedded audio only)` : baseValue;
     }
   }
 
@@ -2377,13 +2422,15 @@ export class MusicPanelUI {
    */
   async playFreesoundTrack(track) {
     try {
-      await this.audioPlayer.playTrack(track);
-      console.log('🎵 Now playing (Freesound):', track.title);
+      const started = await this.audioPlayer.playTrack(track);
+      if (started === false) return false;
+      console.log('🎵 Now playing:', track.title);
 
       // Log track usage to Firebase for CC0 compliance documentation
       if (auth.currentUser && track.freesoundId && track.license) {
         await logTrackUsage(auth.currentUser.uid, track);
       }
+      return true;
     } catch (error) {
       console.error('❌ Error playing Freesound track:', error);
       throw error;

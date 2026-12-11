@@ -528,3 +528,11 @@ This project is open source. All music tracks are CC0-licensed (Creative Commons
 1. Push changes: `git push origin main`
 2. Wait for GitHub Pages deployment (1-2 min)
 3. Test at https://riseatlas.github.io/BooksWithMusic/
+
+## Built-in acoustic soundtrack
+
+In the reader, choose **Settings → Music Provider → Acoustic (built-in, no account)**, then press Play. Changing to or from this provider reloads the reader after saving your local position. This mode serves the cues from the app itself: no Spotify or Freesound requests. Existing provider preferences are unchanged.
+
+The first pack contains five original, medieval-inspired cues (54–90 BPM). The arrangements use [FreePats Spanish classical guitar recordings by Roberto](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html), dedicated under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The instrument is a nylon-string guitar, not a period lute. The sample license does not declare a license for the finished arrangements.
+
+The [catalog](js/core/acoustic-catalog.js) records tempo/BPM, meter, mode, energy, intensity, tension, valence, mood, scene, setting, time of day, texture, instrumentation, tonal character, exclusions, and sample provenance. The matcher weights mood, scene, setting, style, energy, intensity and tempo when chapter or page context is available. Tags describe the cue rather than claiming historical authenticity. Loop assets are Ogg Opus, about 1.4 MB total, fetched on demand. Bump both the slug version in the filename and the cache ID when replacing a cue. Run `npm test` for catalog and matching checks.

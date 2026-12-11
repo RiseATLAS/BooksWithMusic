@@ -23,6 +23,7 @@ import { CacheManager } from '../storage/cache-manager.js';
 import { MoodProcessor } from './mood-processor.js';
 import { MusicAPI } from './music-api.js';
 import { MusicAPIFactory } from './music-api-factory.js';
+import { ACOUSTIC_TRACKS, rankAcousticTracks } from './acoustic-catalog.js';
 
 /**
  * Get API key with backup fallback
@@ -90,8 +91,8 @@ export class MusicManager {
       this.chapters = chapters;
       
       // Get the appropriate music API based on settings
-      this.musicAPI = await this.apiFactory.getMusicAPI();
       this.currentMusicSource = this.apiFactory.getCurrentSource();
+      this.musicAPI = this.currentMusicSource === 'acoustic' ? null : await this.apiFactory.getMusicAPI();
       
 
       
@@ -100,7 +101,11 @@ export class MusicManager {
       const bookVibeKeywords = quickAnalysis.bookProfile?.bookVibeKeywords || [];
       
       // Load available tracks from API (using book vibe keywords to fetch better matches)
-      await this.loadTracksFromAPI(bookVibeKeywords);
+      if (this.currentMusicSource === 'acoustic') {
+        this.availableTracks = ACOUSTIC_TRACKS;
+      } else {
+        await this.loadTracksFromAPI(bookVibeKeywords);
+      }
       
       // Removed verbose summary logging - details shown during track selection
       
@@ -113,7 +118,13 @@ export class MusicManager {
       this.bookAnalysis = quickAnalysis;
       
       // Generate mappings using available tracks and book profile (includes vibe keywords)
-      const mappings = this.moodProcessor.generateChapterMappings(
+      const mappings = this.currentMusicSource === 'acoustic'
+        ? this.bookAnalysis.chapterAnalyses.map(analysis => ({
+          chapterId: analysis.chapterId,
+          tracks: rankAcousticTracks(this.availableTracks, analysis, this.bookAnalysis.bookProfile)
+            .map(({ track }) => ({ trackId: track.id }))
+        }))
+        : this.moodProcessor.generateChapterMappings(
         { id: bookId, title: 'Current Book', chapters },
         this.bookAnalysis.chapterAnalyses,
         this.availableTracks,
@@ -121,6 +132,7 @@ export class MusicManager {
       );
       
       // Store mappings for quick lookup
+      this.chapterMappings = {};
       mappings.forEach(mapping => {
         this.chapterMappings[mapping.chapterId] = mapping;
       });
