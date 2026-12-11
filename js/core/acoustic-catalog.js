@@ -65,3 +65,57 @@ export function chooseAcousticTrack(tracks, context = {}, profile = {}, recent =
     b.score - a.score || a.track.id.localeCompare(b.track.id,'en')
   )[0].track;
 }
+
+// Deliberate actions, not weapon names: packing a sword or talking about
+// soldiers shouldn't score like an encounter. Require distinct evidence.
+const conflictVerbs = ['lunged', 'slashed', 'parried', 'stabbed', 'struck at', 'attacked',
+  'fought', 'swung at', 'blocked the blow', 'dodged the blow', 'fired at',
+  'charged at', 'tackled', 'wrestled', 'thrust at'];
+const conflictActors = ['attacker', 'assailant'];
+
+function getLiveConflict(text) {
+  const index = narrativeIndex(text);
+  const actions = conflictVerbs.filter(term => index.count(term, {limit:1})).length;
+  return actions >= 2 || (actions === 1 && conflictActors.some(term => index.count(term, {limit:1})));
+}
+
+/**
+ * Plan cues for the rendered pages once, in reading order. A normal change
+ * needs the same better fit on two successive pages. Clear action can cut in
+ * immediately. Neither page navigation nor playback history changes the plan.
+ */
+export function planAcousticCues(tracks, sections, chapter = {}, profile = {}) {
+  const fallback = rankAcousticTracks(tracks, chapter, profile)[0]?.track ?? null;
+  if (!sections.length) return fallback ? [fallback] : [];
+  const suspense = tracks.filter(track => track.moods.includes('dark') || track.moods.includes('tense'));
+  const actionTrack = [...tracks].filter(track => track.scenes.includes('battle'))
+    .sort((a,b) => b.tension - a.tension || a.id.localeCompare(b.id, 'en'))[0];
+  let current = fallback;
+  let pending = null;
+  return sections.map((page, i) => {
+    const text = page.sceneText || '';
+    if (actionTrack && getLiveConflict(text)) {
+      pending = null;
+      return current = actionTrack;
+    }
+    // An “epic” hit can come from titles or military vocabulary alone.
+    const localMood = page.lead > 0 && page.pageMood !== 'epic' ? page.pageMood : '';
+    const context = {...page, primaryMood:localMood, mood:localMood,
+      ...(localMood ? {} : {energy:2, moodIntensity:2, tempo:null})};
+    const ranked = rankAcousticTracks(tracks, context, profile);
+    const ominous = localMood === 'dark' || localMood === 'mysterious';
+    const best = (ominous && page.lead >= 2
+      ? ranked.find(candidate => suspense.includes(candidate.track)) : null) || ranked[0];
+    if (!i) return current = best?.track ?? fallback;
+    const activeScore = ranked.find(candidate => candidate.track === current)?.score ?? -Infinity;
+    if (!best || best.track === current || best.score - activeScore < 7) {
+      pending = null;
+    } else if (pending === best.track) {
+      current = best.track;
+      pending = null;
+    } else {
+      pending = best.track;
+    }
+    return current;
+  });
+}
