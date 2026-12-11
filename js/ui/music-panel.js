@@ -1,5 +1,5 @@
 import { AudioPlayer } from '../core/audio-player.js';
-import { MUSIC_SOURCE_LABELS, chooseAcousticTrack } from '../core/acoustic-catalog.js';
+import { MUSIC_SOURCE_LABELS, planAcousticCues } from '../core/acoustic-catalog.js';
 import { logTrackUsage } from '../storage/firestore-storage.js';
 import { auth } from '../config/firebase-config.js';
 
@@ -22,10 +22,7 @@ export class MusicPanelUI {
     this.playlistChapterIndex = null;
     this.currentShiftPoints = []; // Track mood shift points in current chapter
     this.acousticSections = [];
-    this.acousticLayout = null;
-    this.acousticAssignments = new Map();
-    this.acousticRecent = new Map();
-    this.acousticPlayOrder = 0;
+    this.acousticCues = [];
     this.pageTrackHistory = new Map(); // Track which track was playing at each page
     this.currentChapter = null;
     this._chapterLoadRequestToken = 0;
@@ -234,11 +231,6 @@ export class MusicPanelUI {
 
       const requestToken = ++this._chapterLoadRequestToken;
       
-      // Reset acoustic assignments only when moving chapters or re-paginating.
-      if (this.currentChapter !== data.chapterIndex || this.acousticLayout !== data.chapterShiftPoints) {
-        this.acousticAssignments.clear();
-      }
-      this.acousticLayout = data.chapterShiftPoints;
       this.acousticSections = data.chapterShiftPoints?.sections || [];
       this.currentChapter = data.chapterIndex;
       this.pageTrackHistory.clear();
@@ -348,6 +340,7 @@ export class MusicPanelUI {
       if (allTracks.length === 0) {
         console.warn('⚠️ No tracks available - check if music is enabled and API key is set');
         this.playlist = [];
+        this.acousticCues = [];
         this.playlistChapterIndex = chapterIndex;
         this._lastPageTrackAssignmentLog = null;
         this.renderPlaylist();
@@ -378,6 +371,20 @@ export class MusicPanelUI {
         this.playlist = allTracks;
       }
       
+      if (musicSource === 'acoustic') {
+        const chapter = this.musicManager.getChapterAnalysis(chapterIndex) || {};
+        this.acousticCues = planAcousticCues(
+          this.playlist, this.acousticSections,
+          chapter, this.musicManager.getBookProfile()
+        );
+        this.currentShiftPoints = this.acousticCues.flatMap((cue, index, cues) =>
+          index && cue && cues[index - 1] && cue !== cues[index - 1]
+            ? [{page: index + 1, fromMood: cues[index - 1].title, toMood: cue.title}]
+            : []
+        );
+        this.updateNextShiftDisplay(currentPageInChapter);
+      }
+
       // Determine starting track based on current page
       this.playlistChapterIndex = chapterIndex;
       this.currentTrackIndex = this.determineTrackIndexForPage(currentPageInChapter);
@@ -437,17 +444,7 @@ export class MusicPanelUI {
       .length;
 
     if (this.currentMusicSource === 'acoustic') {
-      const chapter = this.musicManager.getChapterAnalysis(this.currentChapter) || {};
-      const section = this.acousticSections[normalizedPage - 1];
-      const sceneStart = section?.sceneStartPage || 1;
-      let chosen = this.acousticAssignments.get(sceneStart);
-      if (!chosen || !this.playlist.includes(chosen)) {
-        // Hold a well-matched cue across this scene, including when paging backward.
-        const anchor = this.acousticSections[sceneStart - 1] || section;
-        const context = anchor ? { ...anchor, primaryMood:anchor.mood } : chapter;
-        chosen = chooseAcousticTrack(this.playlist, context, this.musicManager.getBookProfile(), this.acousticRecent);
-        this.acousticAssignments.set(sceneStart, chosen);
-      }
+      const chosen = this.acousticCues[normalizedPage - 1] ?? this.acousticCues[0];
       return {trackIndex: Math.max(0,this.playlist.indexOf(chosen)), shiftsBeforePage, assignmentMode:'acoustic-match'};
     }
 
@@ -1138,7 +1135,9 @@ export class MusicPanelUI {
     }
     
     // Store shift points for display
-    this.currentShiftPoints = this._normalizeShiftPoints(allShiftPoints || []);
+    if (this.currentMusicSource !== 'acoustic') {
+      this.currentShiftPoints = this._normalizeShiftPoints(allShiftPoints || []);
+    }
     this.updateNextShiftDisplay(newPage);
 
     const playlistReadyForChapter = this.playlistChapterIndex === chapterIndex && this.playlist.length > 0;
@@ -1156,9 +1155,9 @@ export class MusicPanelUI {
     
     if (this.currentMusicSource === 'acoustic') {
       if (!playlistReadyForChapter) return;
-      const oldScene = this.acousticSections[oldPage - 1]?.sceneStartPage;
-      const newScene = this.acousticSections[newPage - 1]?.sceneStartPage;
-      if (oldScene && oldScene === newScene) return;
+      const oldCue = this.acousticCues[oldPage - 1];
+      const newCue = this.acousticCues[newPage - 1];
+      if (oldCue && oldCue === newCue) return;
       const { trackIndex } = this._resolveTrackAssignmentForPage(newPage);
       const shouldPlay = this.audioPlayer.isPlaying() && !this._userPausedPlayback;
       this._switchToTrackIndex(trackIndex, shouldPlay, { reason: 'acoustic-match' })
@@ -1672,12 +1671,8 @@ export class MusicPanelUI {
 
     // Play audio with appropriate player based on music source
     try {
-      const previousId = this.audioPlayer.state.currentTrack?.id;
       const started = await this.playTrackWithCurrentSource(track);
       if (started === false) return;
-      if (track.source === 'acoustic' && previousId !== track.id) {
-        this.acousticRecent.set(track.id, ++this.acousticPlayOrder);
-      }
       this._hasPlaybackStarted = true;
       this._userPausedPlayback = false;
     } catch (error) {
