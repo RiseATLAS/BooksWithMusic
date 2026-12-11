@@ -1,5 +1,5 @@
 import { AudioPlayer } from '../core/audio-player.js';
-import { MUSIC_SOURCE_LABELS, rankAcousticTracks } from '../core/acoustic-catalog.js';
+import { MUSIC_SOURCE_LABELS, chooseAcousticTrack } from '../core/acoustic-catalog.js';
 import { logTrackUsage } from '../storage/firestore-storage.js';
 import { auth } from '../config/firebase-config.js';
 
@@ -21,6 +21,11 @@ export class MusicPanelUI {
     this.currentTrackIndex = 0;
     this.playlistChapterIndex = null;
     this.currentShiftPoints = []; // Track mood shift points in current chapter
+    this.acousticSections = [];
+    this.acousticLayout = null;
+    this.acousticAssignments = new Map();
+    this.acousticRecent = new Map();
+    this.acousticPlayOrder = 0;
     this.pageTrackHistory = new Map(); // Track which track was playing at each page
     this.currentChapter = null;
     this._chapterLoadRequestToken = 0;
@@ -229,7 +234,12 @@ export class MusicPanelUI {
 
       const requestToken = ++this._chapterLoadRequestToken;
       
-      // Reset page history when chapter changes
+      // Reset acoustic assignments only when moving chapters or re-paginating.
+      if (this.currentChapter !== data.chapterIndex || this.acousticLayout !== data.chapterShiftPoints) {
+        this.acousticAssignments.clear();
+      }
+      this.acousticLayout = data.chapterShiftPoints;
+      this.acousticSections = data.chapterShiftPoints?.sections || [];
       this.currentChapter = data.chapterIndex;
       this.pageTrackHistory.clear();
       this._lastPageTrackAssignmentLog = null;
@@ -428,15 +438,17 @@ export class MusicPanelUI {
 
     if (this.currentMusicSource === 'acoustic') {
       const chapter = this.musicManager.getChapterAnalysis(this.currentChapter) || {};
-      const shift = shiftsBeforePage ? this._getCurrentShiftForPage(normalizedPage) || {} : {};
-      const context = { ...chapter, ...shift,
-        musicTags: shiftsBeforePage ? [] : chapter.musicTags,
-        environmentTags: shiftsBeforePage ? [] : chapter.environmentTags,
-        keywords: shiftsBeforePage ? (shift.keywords || []) : chapter.keywords,
-        moodIntensity: shiftsBeforePage ? shift.moodIntensity ?? shift.energy : chapter.moodIntensity,
-        tempo: shiftsBeforePage ? shift.tempo : chapter.tempo };
-      const ranked = rankAcousticTracks(this.playlist, context, this.musicManager.getBookProfile());
-      return { trackIndex: this.playlist.indexOf(ranked[0].track), shiftsBeforePage, assignmentMode: 'acoustic-match' };
+      const section = this.acousticSections[normalizedPage - 1];
+      const sceneStart = section?.sceneStartPage || 1;
+      let chosen = this.acousticAssignments.get(sceneStart);
+      if (!chosen || !this.playlist.includes(chosen)) {
+        // Hold a well-matched cue across this scene, including when paging backward.
+        const anchor = this.acousticSections[sceneStart - 1] || section;
+        const context = anchor ? { ...anchor, primaryMood:anchor.mood } : chapter;
+        chosen = chooseAcousticTrack(this.playlist, context, this.musicManager.getBookProfile(), this.acousticRecent);
+        this.acousticAssignments.set(sceneStart, chosen);
+      }
+      return {trackIndex: Math.max(0,this.playlist.indexOf(chosen)), shiftsBeforePage, assignmentMode:'acoustic-match'};
     }
 
     const maxDirectTrackIndex = this.playlist.length - 1;
@@ -1144,6 +1156,9 @@ export class MusicPanelUI {
     
     if (this.currentMusicSource === 'acoustic') {
       if (!playlistReadyForChapter) return;
+      const oldScene = this.acousticSections[oldPage - 1]?.sceneStartPage;
+      const newScene = this.acousticSections[newPage - 1]?.sceneStartPage;
+      if (oldScene && oldScene === newScene) return;
       const { trackIndex } = this._resolveTrackAssignmentForPage(newPage);
       const shouldPlay = this.audioPlayer.isPlaying() && !this._userPausedPlayback;
       this._switchToTrackIndex(trackIndex, shouldPlay, { reason: 'acoustic-match' })
@@ -1657,8 +1672,12 @@ export class MusicPanelUI {
 
     // Play audio with appropriate player based on music source
     try {
+      const previousId = this.audioPlayer.state.currentTrack?.id;
       const started = await this.playTrackWithCurrentSource(track);
       if (started === false) return;
+      if (track.source === 'acoustic' && previousId !== track.id) {
+        this.acousticRecent.set(track.id, ++this.acousticPlayOrder);
+      }
       this._hasPlaybackStarted = true;
       this._userPausedPlayback = false;
     } catch (error) {

@@ -1,3 +1,4 @@
+import { stripNarrativeMarkup } from '../core/narrative-text.js';
 import { EPUBParser } from '../core/epub-parser.js';
 import { MusicManager } from '../core/music-manager.js';
 import { SpotifyMusicManager } from '../core/spotify-music-manager.js';
@@ -648,7 +649,8 @@ export class ReaderUI {
       // Initialize music in the background
       this._musicInitPromise = this.musicManager
         .initialize(book.id, this.chapters)
-        .then(() => {
+        .then(async () => {
+          await this._analyzeChapterSections(this.currentChapterIndex);
           // After music is initialized, trigger music for the current chapter
           if (this.musicManager && this.currentChapterIndex >= 0) {
             this.musicManager.onChapterChange(
@@ -909,6 +911,9 @@ export class ReaderUI {
           this.currentPage = this.calculateCurrentPageNumber();
           this.totalPages = this.calculateTotalPages();
           this.updatePageIndicator();
+          this._analyzeChapterSections(this.currentChapterIndex)
+            .then(() => this._refreshAcousticAfterLayoutChange())
+            .catch(error => console.warn('Music layout refresh failed:', error));
         }
       }, 200); // Longer delay for fullscreen transition to complete
     };
@@ -1245,6 +1250,7 @@ export class ReaderUI {
         this.totalPages = this.calculateTotalPages();
         this.updatePageIndicator();
       }
+      this._refreshAcousticAfterLayoutChange();
     } finally {
       this._isRepaginating = false;
     }
@@ -1913,7 +1919,14 @@ export class ReaderUI {
     const chapter = this.chapters[chapterIndex];
     if (!chapter) return;
     
-    const totalPages = this.pagesPerChapter[chapterIndex] || 1;
+    const layoutPages = this.chapterPageData?.[chapterIndex] || [];
+    const pageTexts = (this.chapterPages[chapterIndex] || []).map((html, index) => {
+      const lines = layoutPages[index]?.lines;
+      return Array.isArray(lines)
+        ? lines.filter(line => line?.type === 'text').map(line => line.text || '').join(' ')
+        : stripNarrativeMarkup(html);
+    });
+    const totalPages = pageTexts.length;
     const settings = JSON.parse(localStorage.getItem('booksWithMusic-settings') || '{}');
     
     // Get chapter mood from music manager
@@ -1926,28 +1939,15 @@ export class ReaderUI {
     const minSongsPerPages = Math.max(1, Math.min(10, Math.floor(Number(settings.minSongsPerPages) || 1)));
     const minTracksForPages = Math.ceil(totalPages / minSongsPerPages);
     const desiredTrackCount = Math.min(20, Math.max(songsPerChapter, minTracksForPages));
-    const maxShifts = Math.max(1, desiredTrackCount - 1);
+    const maxShifts = Math.max(0, desiredTrackCount - 1);
     
-    // Strip HTML to get plain text
-    const tempDiv = document.createElement('div');
-    tempDiv.innerHTML = chapter.content;
-    const plainText = tempDiv.textContent || tempDiv.innerText || '';
-    
-    // Analyze chapter sections
-    const sectionAnalysis = this.moodProcessor.analyzeChapterSections(
-      plainText,
-      chapterMood,
-      totalPages,
-      maxShifts
-    );
-    
-    // Store shift points for this chapter
-    this.currentChapterShiftPoints = sectionAnalysis;
-    
-    // Log summary only
-    if (sectionAnalysis.totalShifts > 0) {
-      // Mood shifts detected and stored
-    }
+    this.currentChapterShiftPoints = this.moodProcessor.analyzeRenderedPages(pageTexts, chapterMood, maxShifts);
+  }
+
+  _refreshAcousticAfterLayoutChange() {
+    const manager = this.musicManager;
+    if (manager?.getMusicSource?.() !== 'acoustic' || !manager.getChapterAnalysis(this.currentChapterIndex)) return;
+    manager.onChapterChange(this.currentChapterIndex, this.currentPageInChapter, this.currentChapterShiftPoints);
   }
 
   _updateNavButtons() {
