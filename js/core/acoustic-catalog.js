@@ -17,7 +17,10 @@ const entries = [
     moods: ["dark", "peaceful", "sad", "mysterious"], scenes: ["silence", "stillness", "watching"],
     settings: ["cold hearth", "empty inn", "waystone inn"], timeOfDay: ["night"],
     styleTags: ["hushed", "somber", "sparse", "atmospheric"], avoid: ["festival", "banter", "celebration"],
-    scenePhrases: ["silence of three parts", "long dead fire", "silence remained"]
+    scenePhrases: ["silence of three parts", "long dead fire", "silence remained"],
+    sceneSignals: [
+      [["waystone inn", "empty inn", "cold hearth"], ["silence", "stillness", "quiet", "hushed", "no music"]]
+    ]
   },
   {
     slug: "a-room-above-the-inn", title: "A Room Above the Inn", bpm: 58, meter: "4/4", mode: "A Dorian", duration: 33.103,
@@ -26,7 +29,11 @@ const entries = [
     moods: ["peaceful", "mysterious", "sad"], scenes: ["conversation", "confession", "storytelling", "reflection"],
     settings: ["waystone inn", "innkeeper", "bar counter"], timeOfDay: ["evening", "night"],
     styleTags: ["plainspoken", "intimate", "restrained"], avoid: ["chase", "celebration", "screaming"],
-    scenePhrases: ["room above the inn", "chronicler dipped his pen"]
+    scenePhrases: ["room above the inn", "chronicler dipped his pen"],
+    sceneSignals: [
+      [["waystone inn", "innkeeper"], ["bar", "hearth", "ale", "bast", "served", "polished"]],
+      [["chronicler"], ["kvothe", "bast", "ink", "quill", "parchment"]]
+    ]
   },
   {
     slug: "under-canvas", title: "Under Canvas", bpm: 78, meter: "3/4", mode: "G Mixolydian", duration: 36.923,
@@ -44,7 +51,10 @@ const entries = [
     moods: ["magical", "peaceful", "adventure"], scenes: ["lesson", "demonstration", "experiment", "learning"],
     settings: ["caravan", "roadside", "lesson"], timeOfDay: ["morning", "day"],
     styleTags: ["curious", "measured", "warm"], avoid: ["battle", "grief", "chase"],
-    scenePhrases: ["abenthy taught", "lessons in sympathy", "sympathetic link"]
+    scenePhrases: ["abenthy taught", "lessons in sympathy", "sympathetic link"],
+    sceneSignals: [
+      [["alar", "sympathy"], ["lesson", "taught", "showed", "explained", "experiment", "demonstration", "stones"]]
+    ]
   },
   {
     slug: "a-verse-half-remembered", title: "A Verse Half Remembered", bpm: 57, meter: "3/4", mode: "A Aeolian", duration: 37.895,
@@ -80,7 +90,10 @@ const entries = [
     moods: ["tense", "dark", "adventure"], scenes: ["pursuit", "escape", "running", "street fight"],
     settings: ["tarbean", "alleyway", "cobblestones", "rooftop"], timeOfDay: ["evening", "night"],
     styleTags: ["clipped", "restless", "urgent"], avoid: ["repose", "celebration", "study"],
-    scenePhrases: ["footsteps behind", "through the alley", "chased through"]
+    scenePhrases: ["footsteps behind", "through the alley", "chased through"],
+    sceneSignals: [
+      [["tarbean", "alley", "alleyway", "cobblestones", "rooftop"], ["attacker", "assailant", "chase", "pursue", "flee", "lunged"]]
+    ]
   },
   {
     slug: "road-to-the-university", title: "Road to the University", bpm: 76, meter: "4/4", mode: "D Mixolydian", duration: 37.895,
@@ -89,7 +102,10 @@ const entries = [
     moods: ["adventure", "peaceful", "joyful"], scenes: ["departure", "journey", "hope", "approach"],
     settings: ["university road", "bridge", "crossroads"], timeOfDay: ["morning", "day"],
     styleTags: ["open", "steady", "hopeful"], avoid: ["grief", "stealth", "confrontation"],
-    scenePhrases: ["road to the university", "on the great stone road", "across the bridge"]
+    scenePhrases: ["road to the university", "on the great stone road", "across the bridge"],
+    sceneSignals: [
+      [["university", "imre"], ["road", "journey", "bridge"], ["toward", "across", "followed", "headed", "approached"]]
+    ]
   },
   {
     slug: "a-place-at-the-table", title: "A Place at the Table", bpm: 68, meter: "3/4", mode: "A Dorian", duration: 42.353,
@@ -98,7 +114,10 @@ const entries = [
     moods: ["tense", "mysterious", "peaceful"], scenes: ["admissions", "examination", "negotiation", "interview"],
     settings: ["university", "masters", "admissions hall"], timeOfDay: ["morning", "day", "afternoon"],
     styleTags: ["contained", "uncertain", "attentive"], avoid: ["festival", "brawl", "revelry"],
-    scenePhrases: ["admissions interview", "board of masters", "master linguist"]
+    scenePhrases: ["admissions interview", "board of masters", "master linguist"],
+    sceneSignals: [
+      [["university", "masters", "admissions hall"], ["admission", "admissions", "tuition", "examination", "interview"]]
+    ]
   },
   {
     slug: "lamps-in-the-stacks", title: "Lamps in the Stacks", bpm: 55, meter: "4/4", mode: "G Aeolian", duration: 34.909,
@@ -107,7 +126,10 @@ const entries = [
     moods: ["peaceful", "mysterious", "magical"], scenes: ["research", "cataloguing", "searching shelves"],
     settings: ["archives", "stacks", "bookshelves", "tomes"], timeOfDay: ["day", "evening"],
     styleTags: ["studious", "hushed", "spacious"], avoid: ["chase", "festival", "battle"],
-    scenePhrases: ["archives stacks", "rows of shelves", "tomes and scrolls"]
+    scenePhrases: ["archives stacks", "rows of shelves", "tomes and scrolls"],
+    sceneSignals: [
+      [["archives", "tomes", "bookshelves"], ["shelves", "book", "read", "reading", "volume", "research", "catalogue"]]
+    ]
   },
   {
     slug: "brass-and-binding", title: "Brass and Binding", bpm: 82, meter: "4/4", mode: "E Dorian", duration: 46.829,
@@ -116,7 +138,10 @@ const entries = [
     moods: ["magical", "adventure", "joyful"], scenes: ["artificing", "crafting", "workshop", "calibration"],
     settings: ["fishery", "workbench", "forge", "artificery"], timeOfDay: ["day", "afternoon"],
     styleTags: ["precise", "nimble", "focused"], avoid: ["bereavement", "repose", "romance"],
-    scenePhrases: ["the fishery", "artificer's workshop", "sympathy lamp"]
+    scenePhrases: ["the fishery", "artificer's workshop", "sympathy lamp"],
+    sceneSignals: [
+      [["fishery", "workbench", "artificery"], ["forge", "wire", "lamp", "glass", "metal", "kilvin", "tools"]]
+    ]
   },
   {
     slug: "the-weight-of-a-promise", title: "The Weight of a Promise", bpm: 64, meter: "4/4", mode: "B Aeolian", duration: 30.0,
@@ -134,7 +159,10 @@ const entries = [
     moods: ["joyful", "peaceful", "romantic"], scenes: ["supper", "companionship", "banter", "socializing"],
     settings: ["common room", "inn table", "alehouse"], timeOfDay: ["afternoon", "evening"],
     styleTags: ["companionable", "rustic", "easygoing"], avoid: ["grief", "silence", "horror"],
-    scenePhrases: ["shared a drink", "common room buzzed", "mugs of ale"]
+    scenePhrases: ["shared a drink", "common room buzzed", "mugs of ale"],
+    sceneSignals: [
+      [["common room", "alehouse", "inn table"], ["laugh", "banter", "mug", "supper", "ale"]]
+    ]
   },
   {
     slug: "before-the-first-chord", title: "Before the First Chord", bpm: 61, meter: "3/4", mode: "E Aeolian", duration: 47.213,
@@ -143,7 +171,11 @@ const entries = [
     moods: ["tense", "mysterious", "romantic"], scenes: ["anticipation", "audition", "tuning", "preparation"],
     settings: ["backstage", "eolian", "stage"], timeOfDay: ["evening", "night"],
     styleTags: ["poised", "expectant", "suspended"], avoid: ["street fight", "battle", "grief"],
-    scenePhrases: ["tuned his lute", "waited to play", "take the stage"]
+    scenePhrases: ["tuned his lute", "waited to play", "take the stage"],
+    sceneSignals: [
+      [["eolian", "music hall", "backstage"], ["tuning", "tuned", "waiting", "audition", "nervous", "instrument case"]]
+    ],
+    repeatedSettings: ["eolian"]
   },
   {
     slug: "the-second-voice", title: "The Second Voice", bpm: 71, meter: "4/4", mode: "G Ionian", duration: 40.563,
@@ -152,7 +184,11 @@ const entries = [
     moods: ["romantic", "joyful", "peaceful"], scenes: ["duet", "recital", "performance", "applause"],
     settings: ["eolian", "stage", "music hall"], timeOfDay: ["evening", "night"],
     styleTags: ["lyrical", "expressive", "warm"], avoid: ["brawl", "horror", "ambush"],
-    scenePhrases: ["second singer", "sang in harmony", "silver pipes"]
+    scenePhrases: ["second singer", "sang in harmony", "silver pipes"],
+    sceneSignals: [
+      [["eolian", "music hall", "stage", "audience"], ["lute", "fiddle", "lyre", "strings", "singer", "melody"],
+        ["applause", "applauded", "sang", "singing", "playing", "played", "performed", "strummed", "duet"]]
+    ]
   },
   {
     slug: "on-the-far-bank", title: "On the Far Bank", bpm: 56, meter: "4/4", mode: "D Ionian", duration: 34.286,
@@ -188,7 +224,11 @@ const entries = [
     moods: ["tense", "dark", "epic"], scenes: ["peril", "fire", "flight", "emergency"],
     settings: ["trebon", "ridge", "ravine", "burning village"], timeOfDay: ["evening", "night"],
     styleTags: ["pressing", "urgent", "insistent"], avoid: ["meditation", "study", "romance"],
-    scenePhrases: ["draccus charged", "draccus roared", "buildings were burning"]
+    scenePhrases: ["draccus charged", "draccus roared", "buildings were burning"],
+    sceneSignals: [
+      [["trebon", "draccus"], ["flames", "burning", "charged", "stampede"]],
+      [["burning village"], ["flee", "fire", "screamed"]]
+    ]
   }
 ];
 
@@ -222,11 +262,17 @@ export function rankAcousticTracks(tracks, context = {}, bookProfile = {}) {
     const phraseCount = (track.scenePhrases || []).filter(phrase =>
       pageTerms.count(phrase, {limit:1}) || titleTerms.count(phrase, {limit:1})).length;
     const sceneMatches = matchedTerms([...track.scenes,...track.settings]);
+    // Each signal requires independent groups, such as a venue, instrument, and performance.
+    const supportedScene = track.sceneSignals?.some(groups =>
+      groups.every(terms => terms.some(term => pageTerms.count(term, {limit:1}))));
+    const repeatedSetting = track.repeatedSettings?.some(term => pageTerms.count(term, {limit:2}) === 2);
+    const sceneEvidence = supportedScene ? 42 : repeatedSetting ? 34 : 0;
     const scores = {
       mood: mood === track.moods[0] ? 22 : track.moods.includes(mood) ? 12 : 0,
       scene: Math.min(21, 7 * sceneMatches),
       scenePhrase: phraseCount ? Math.min(48, 27 + 7 * phraseCount) : 0,
-      specificity: track.scenePhrases?.length && !phraseCount && sceneMatches < 2 ? -10 : 0,
+      sceneEvidence,
+      specificity: track.scenePhrases?.length && !phraseCount && !sceneEvidence && sceneMatches < 2 ? -10 : 0,
       style: Math.min(12, 3 * matches(style, track.tags)),
       energy: -4 * Math.abs(track.energy - (Number.isFinite(energy) ? energy : 1)),
       intensity: -1.5 * Math.abs(track.intensity - (Number.isFinite(intensity) ? intensity : 1)),
@@ -239,18 +285,26 @@ export function rankAcousticTracks(tracks, context = {}, bookProfile = {}) {
 }
 
 
-/** Recency breaks close matches; it never overrides a strong scene fit or an exclusion. */
-export function chooseAcousticTrack(tracks, context = {}, profile = {}, recent = new Map()) {
-  const ranked = rankAcousticTracks(tracks, context, profile);
-  if (!ranked.length) return null;
+function chooseRankedAcousticTrack(ranked, recent) {
   const best = ranked[0];
+  if (!best || !recent.size) return best?.track ?? null;
   const close = ranked.filter(candidate =>
-    candidate.score >= best.score - 6 && candidate.scores.avoid >= best.scores.avoid
+    candidate.score >= best.score - 6 &&
+    candidate.scores.avoid >= best.scores.avoid &&
+    candidate.scores.scenePhrase >= best.scores.scenePhrase &&
+    candidate.scores.sceneEvidence >= best.scores.sceneEvidence &&
+    Math.abs(candidate.track.energy - best.track.energy) <= 1 &&
+    Math.abs(candidate.track.tension - best.track.tension) <= 1
   );
   return close.sort((a,b) =>
     (recent.get(a.track.id) ?? -1) - (recent.get(b.track.id) ?? -1) ||
     b.score - a.score || a.track.id.localeCompare(b.track.id,'en')
   )[0].track;
+}
+
+/** Recency breaks close matches while preserving distinctive scene evidence and exclusions. */
+export function chooseAcousticTrack(tracks, context = {}, profile = {}, recent = new Map()) {
+  return chooseRankedAcousticTrack(rankAcousticTracks(tracks, context, profile), recent);
 }
 
 // Deliberate actions, not weapon names: packing a sword or talking about
@@ -269,21 +323,34 @@ function getLiveConflict(text) {
 /**
  * Plan cues for the rendered pages once, in reading order. A normal change
  * needs the same better fit on two successive pages. Clear action can cut in
- * immediately. Neither page navigation nor playback history changes the plan.
+ * immediately. Recent chapter assignments break ties at the opening only.
  */
-export function planAcousticCues(tracks, sections, chapter = {}, profile = {}) {
-  const fallback = rankAcousticTracks(tracks, chapter, profile)[0]?.track ?? null;
-  if (!sections.length) return fallback ? [fallback] : [];
-  const suspense = tracks.filter(track => track.moods.includes('dark') || track.moods.includes('tense'));
-  const actionTrack = [...tracks].filter(track => track.scenes.includes('battle'))
+export function planAcousticCues(tracks, sections, chapter = {}, profile = {}, recent = new Map()) {
+  if (!sections.length) {
+    const fallback = chooseAcousticTrack(tracks, chapter, profile, recent);
+    return fallback ? [fallback] : [];
+  }
+  const actionTracks = tracks.filter(track => track.tension >= 4 && track.moods.includes('tense'));
+  const actionFallback = actionTracks.filter(track => track.scenes.includes('battle'))
     .sort((a,b) => b.tension - a.tension || a.id.localeCompare(b.id, 'en'))[0];
-  let current = fallback;
+  let current = null;
   let pending = null;
   return sections.map((page, i) => {
+    if (!i && page.acousticOpeningCueId) {
+      const openingCue = tracks.find(track => track.id === page.acousticOpeningCueId);
+      if (openingCue) return current = openingCue;
+    }
     const text = page.sceneText || '';
-    if (actionTrack && getLiveConflict(text)) {
-      pending = null;
-      return current = actionTrack;
+    if (actionTracks.length && getLiveConflict(text)) {
+      const contested = rankAcousticTracks(actionTracks, {
+        ...page, toMood:'tense', energy:4, moodIntensity:4
+      }, profile);
+      const leading = contested[0];
+      const action = leading.scores.scenePhrase || leading.scores.sceneEvidence ? leading.track : actionFallback;
+      if (action) {
+        pending = null;
+        return current = action;
+      }
     }
     // An “epic” hit can come from titles or military vocabulary alone.
     const localMood = page.lead > 0 && page.pageMood !== 'epic' ? page.pageMood : '';
@@ -292,9 +359,12 @@ export function planAcousticCues(tracks, sections, chapter = {}, profile = {}) {
       ...(localMood ? {} : {energy:2, moodIntensity:2, tempo:null})};
     const ranked = rankAcousticTracks(tracks, context, profile);
     const ominous = localMood === 'dark' || localMood === 'mysterious';
-    const best = (ominous && page.lead >= 2 && !ranked[0]?.scores.scenePhrase
-      ? ranked.find(candidate => suspense.includes(candidate.track)) : null) || ranked[0];
-    if (!i) return current = best?.track ?? fallback;
+    const lead = ranked[0];
+    const suspense = ominous && page.lead >= 2 && lead && !lead.scores.scenePhrase && !lead.scores.sceneEvidence
+      ? ranked.filter(({track}) => track.moods.includes('dark') || track.moods.includes('tense')) : [];
+    const candidates = suspense.length ? suspense : ranked;
+    if (!i) return current = chooseRankedAcousticTrack(candidates, recent);
+    const best = candidates[0];
     const activeScore = ranked.find(candidate => candidate.track === current)?.score ?? -Infinity;
     if (!best || best.track === current || best.score - activeScore < 7) {
       pending = null;
