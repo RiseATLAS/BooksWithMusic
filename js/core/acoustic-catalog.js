@@ -53,7 +53,8 @@ const entries = [
     styleTags: ["curious", "measured", "warm"], avoid: ["battle", "grief", "chase"],
     scenePhrases: ["abenthy taught", "lessons in sympathy", "sympathetic link"],
     sceneSignals: [
-      [["alar", "sympathy"], ["lesson", "taught", "showed", "explained", "experiment", "demonstration", "stones"]]
+      [["alar", "sympathy"], ["lesson", "taught", "showed", "explained", "experiment", "demonstration"]],
+      [["alar"], ["belief", "believe", "believed", "stone"]]
     ]
   },
   {
@@ -104,19 +105,22 @@ const entries = [
     styleTags: ["open", "steady", "hopeful"], avoid: ["grief", "stealth", "confrontation"],
     scenePhrases: ["road to the university", "on the great stone road", "across the bridge"],
     sceneSignals: [
-      [["university", "imre"], ["road", "journey", "bridge"], ["toward", "across", "followed", "headed", "approached"]]
+      [["university", "imre"], ["road", "journey", "bridge"],
+        ["toward", "towards", "across", "followed", "headed", "approached", "walked", "walking", "crossed"]]
     ]
   },
   {
     slug: "a-place-at-the-table", title: "A Place at the Table", bpm: 68, meter: "3/4", mode: "A Dorian", duration: 42.353,
     energy: 2, intensity: 3, tension: 3, valence: 3, tempo: "moderate",
     texture: "A restrained three-beat question and answer over a hesitant bass",
-    moods: ["tense", "mysterious", "peaceful"], scenes: ["admissions", "examination", "negotiation", "interview"],
-    settings: ["university", "masters", "admissions hall"], timeOfDay: ["morning", "day", "afternoon"],
+    moods: ["tense", "mysterious", "peaceful"], scenes: ["admissions", "examination", "negotiation", "interview", "hearing"],
+    settings: ["university", "masters", "admissions hall", "masters hall"], timeOfDay: ["morning", "day", "afternoon"],
     styleTags: ["contained", "uncertain", "attentive"], avoid: ["festival", "brawl", "revelry"],
     scenePhrases: ["admissions interview", "board of masters", "master linguist"],
     sceneSignals: [
-      [["university", "masters", "admissions hall"], ["admission", "admissions", "tuition", "examination", "interview"]]
+      [["university", "masters", "admissions hall"], ["admission", "admissions", "tuition", "examination", "interview"]],
+      [["masters hall", "masters", "chancellor", "university"],
+        ["accused", "accusation", "charge", "complaint", "grievance", "hearing", "vote", "expulsion", "official rules"]]
     ]
   },
   {
@@ -128,7 +132,8 @@ const entries = [
     styleTags: ["studious", "hushed", "spacious"], avoid: ["chase", "festival", "battle"],
     scenePhrases: ["archives stacks", "rows of shelves", "tomes and scrolls"],
     sceneSignals: [
-      [["archives", "tomes", "bookshelves"], ["shelves", "book", "read", "reading", "volume", "research", "catalogue"]]
+      [["archives", "tomes", "bookshelves"],
+        ["shelves", "read", "reading", "research", "catalogue", "opened a book", "turned the page", "shelved"]]
     ]
   },
   {
@@ -197,7 +202,11 @@ const entries = [
     moods: ["romantic", "peaceful", "sad"], scenes: ["courtship", "parting", "reunion", "private conversation"],
     settings: ["riverbank", "stream", "willow tree"], timeOfDay: ["afternoon", "evening"],
     styleTags: ["tender", "uncertain", "unhurried"], avoid: ["conflict", "danger", "chase"],
-    scenePhrases: ["sat beside the river", "by the riverbank", "walked with denna"]
+    scenePhrases: ["sat beside the river", "by the riverbank", "walked with denna"],
+    sceneSignals: [
+      [["denna", "riverbank", "willow tree"], ["gentle breath", "held her hand", "leaned against", "against my arm"],
+        ["closeness", "lay awake", "quiet", "whisper", "smile", "parting"]]
+    ]
   },
   {
     slug: "a-village-gone-quiet", title: "A Village Gone Quiet", bpm: 53, meter: "4/4", mode: "D Phrygian", duration: 36.226,
@@ -261,7 +270,10 @@ export function rankAcousticTracks(tracks, context = {}, bookProfile = {}) {
     // Distinctive scene phrases carry more weight than a generic mood hit.
     const phraseCount = (track.scenePhrases || []).filter(phrase =>
       pageTerms.count(phrase, {limit:1}) || titleTerms.count(phrase, {limit:1})).length;
-    const sceneMatches = matchedTerms([...track.scenes,...track.settings]);
+    const sceneTerms = [...new Set([...track.scenes,...track.settings])];
+    const pageSceneTerms = sceneTerms.filter(term => pageTerms.count(term, {limit:1}));
+    const sceneMatches = sceneTerms.filter(term =>
+      pageSceneTerms.includes(term) || cueTerms.count(term, {limit:1})).length;
     // Each signal requires independent groups, such as a venue, instrument, and performance.
     const supportedScene = track.sceneSignals?.some(groups =>
       groups.every(terms => terms.some(term => pageTerms.count(term, {limit:1}))));
@@ -280,7 +292,7 @@ export function rankAcousticTracks(tracks, context = {}, bookProfile = {}) {
       time: track.timeOfDay.includes(words(context.timeOfDay)) ? 2 : 0,
       avoid: -9 * matchedTerms(track.avoid)
     };
-    return {track,scores,score:Object.values(scores).reduce((a,b)=>a+b,0)};
+    return {track,scores,score:Object.values(scores).reduce((a,b)=>a+b,0), onPageScene:pageSceneTerms.length > 0};
   }).sort((a,b)=>b.score-a.score || a.track.id.localeCompare(b.track.id, 'en'));
 }
 
@@ -322,8 +334,9 @@ function getLiveConflict(text) {
 
 /**
  * Plan cues for the rendered pages once, in reading order. A normal change
- * needs the same better fit on two successive pages. Clear action can cut in
- * immediately. Recent chapter assignments break ties at the opening only.
+ * needs the same better fit on two successive pages with scene evidence or a
+ * clear mood signal. Action can cut in immediately. Recent chapter
+ * assignments break ties at the opening only.
  */
 export function planAcousticCues(tracks, sections, chapter = {}, profile = {}, recent = new Map()) {
   if (!sections.length) {
@@ -366,7 +379,10 @@ export function planAcousticCues(tracks, sections, chapter = {}, profile = {}, r
     if (!i) return current = chooseRankedAcousticTrack(candidates, recent);
     const best = candidates[0];
     const activeScore = ranked.find(candidate => candidate.track === current)?.score ?? -Infinity;
-    if (!best || best.track === current || best.score - activeScore < 7) {
+    const sceneSupportsChange = best?.onPageScene || best?.scores.sceneEvidence || best?.scores.scenePhrase;
+    const moodSupportsChange = best?.scores.mood > 0 && page.signal >= 5 && page.lead >= 3;
+    if (!best || best.track === current || best.score - activeScore < 7 ||
+        (!sceneSupportsChange && !moodSupportsChange)) {
       pending = null;
     } else if (pending === best.track) {
       current = best.track;

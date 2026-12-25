@@ -95,6 +95,44 @@ test('live conflict uses a setting-specific cue when the page supports it', () =
     [shorthand.candle,'a-heel-on-the-cobblestones','a-heel-on-the-cobblestones',shorthand.candle]);
 });
 
+test('the Alar lesson holds through incidental smiles and can still give way to a festival', () => {
+  const pages = [
+    joyfulPage('Abenthy taught a lesson in sympathy. He held up a pebble.'),
+    joyfulPage('She smiled and explained that Alar came from belief. Then she dropped the stone.'),
+    {...joyfulPage('She smiled while waiting for his answer.'), signal:2, lead:2},
+    {...joyfulPage('He smiled again and continued.'), signal:2, lead:2},
+    joyfulPage('At the village festival they danced in the market square.'),
+    joyfulPage('The festival filled the market square with dancing and music.')
+  ];
+  assert.deepEqual(planAcousticCues(ACOUSTIC_TRACKS, pages, {}, bookProfile).map(cue => cue.slug), [
+    'lessons-on-the-road', 'lessons-on-the-road', 'lessons-on-the-road', 'lessons-on-the-road',
+    'lessons-on-the-road', 'market-at-first-light'
+  ]);
+});
+
+test('a strong mood shift can still change cues without an explicit setting', () => {
+  const tracks = ACOUSTIC_TRACKS.filter(cue => [shorthand.candle,'under-the-abbey'].includes(cue.slug));
+  const quietPage = {sceneText:calm, pageMood:'peaceful', lead:3, energy:1, moodIntensity:1, tempo:'slow'};
+  const frightenedPage = {
+    sceneText:'Terror turned to panic. She fought for breath.',
+    pageMood:'dark', signal:8, lead:4, energy:1, moodIntensity:3, tempo:'slow'
+  };
+  const cues = planAcousticCues(tracks, [quietPage,frightenedPage,frightenedPage]);
+  assert.deepEqual(cues.map(cue => cue.slug), [shorthand.candle,shorthand.candle,'under-the-abbey']);
+});
+
+test('travel, a Masters hearing, and an intimate moment use their scene cues', () => {
+  const cases = [
+    ['He left Imre and walked west to the University. The road crossed a river. He could see the Archives and thought about its books.', 'road-to-the-university'],
+    ['She stood in the Masters’ Hall. The Chancellor read the charges and called for a vote.', 'a-place-at-the-table'],
+    ['He lay awake beside Denna. Her gentle breath and their closeness kept him from sleeping.', 'on-the-far-bank']
+  ];
+  for (const [text, expected] of cases) {
+    const [cue] = planAcousticCues(ACOUSTIC_TRACKS, [joyfulPage(text)], {}, bookProfile);
+    assert.equal(cue.slug, expected, text);
+  }
+});
+
 test('recent chapter assignments break opening ties without causing page-turn changes', () => {
   const opening = ACOUSTIC_TRACKS[0];
   const alternate = {...opening, id:'quiet-alternate', intensity:opening.intensity + 1};
