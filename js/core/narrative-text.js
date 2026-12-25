@@ -50,7 +50,7 @@ const termCache = new Map();
 
 function compileTerm(term) {
   if (!termCache.has(term)) {
-    const tokens = splitWords(term).filter(token => !punctuation.test(token));
+    const tokens = splitWords(term).filter(token => !punctuation.test(token)).map(wordForm);
     termCache.set(term, tokens.map((token,i) => i === tokens.length-1 ? termForms(token) : new Set([token])));
   }
   return termCache.get(term);
