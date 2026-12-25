@@ -507,7 +507,15 @@
 
     <!-- Load TextLayoutEngine first (non-module script) -->
     <script src="js/core/text-layout-engine.js"></script>
-    
+
+    <script type="importmap">
+        {
+            "imports": {
+                "./js/core/acoustic-catalog.js": "./js/core/acoustic-catalog.js?v=v20261225-acoustic-travel"
+            }
+        }
+    </script>
+
     <!-- Then load app modules -->
     <script type="module" src="js/main.js"></script>
 </body>

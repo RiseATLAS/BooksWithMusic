@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SERVICE_WORKER_PATH = path.join(__dirname, 'service-worker.js');
+const READER_PATH = path.join(__dirname, 'reader.html');
 
 // Generate version based on current timestamp (YYYYMMDD-HHMM format)
 const now = new Date();
@@ -28,5 +29,9 @@ content = content.replace(
 // Write back
 fs.writeFileSync(SERVICE_WORKER_PATH, content, 'utf8');
 
-console.log(`✅ Updated service-worker.js with version: ${version}`);
+const reader = fs.readFileSync(READER_PATH, 'utf8');
+const versionedReader = reader.replace(/(\.\/js\/core\/acoustic-catalog\.js\?v=)[^"]+/, `$1${version}`);
+fs.writeFileSync(READER_PATH, versionedReader, 'utf8');
+
+console.log(`✅ Updated service-worker.js and the reader's soundtrack import to ${version}`);
 console.log(`   Users will be notified to reload on next visit`);
