@@ -133,6 +133,22 @@ test('travel, a Masters hearing, and an intimate moment use their scene cues', (
   }
 });
 
+test('a passing reference to the Chandrian leaves travel on its own cue', () => {
+  const texts = [
+    'Leaving Imre, he made his way to the University. As he walked he thought of a story about the Chandrian and the books in the Archives.',
+    'Farther on he crossed the bridge. He hoped the University would have a record of the Chandrian.',
+    'He walked up to the University and saw the windows of the Archives.'
+  ];
+  const pages = texts.map(sceneText => ({
+    sceneText, pageMood:'mysterious', lead:3, signal:5, energy:2, moodIntensity:2, tempo:'slow'
+  }));
+  const cues = planAcousticCues(ACOUSTIC_TRACKS, pages, {}, bookProfile);
+  assert.deepEqual(cues.map(cue => cue.slug), Array(3).fill('road-to-the-university'));
+
+  const lore = {...pages[0], sceneText:'Around the fire, a storyteller told the children a legend about the Chandrian.'};
+  assert.equal(planAcousticCues(ACOUSTIC_TRACKS, [lore], {}, bookProfile)[0].slug, 'a-verse-half-remembered');
+});
+
 test('recent chapter assignments break opening ties without causing page-turn changes', () => {
   const opening = ACOUSTIC_TRACKS[0];
   const alternate = {...opening, id:'quiet-alternate', intensity:opening.intensity + 1};

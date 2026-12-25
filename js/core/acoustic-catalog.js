@@ -64,7 +64,11 @@ const entries = [
     moods: ["mysterious", "magical", "dark"], scenes: ["folklore", "legend", "rhyme", "oral history"],
     settings: ["firelight", "story circle", "camp"], timeOfDay: ["evening", "night"],
     styleTags: ["old ballad", "uneasy", "haunting"], avoid: ["market", "pursuit", "celebration"],
-    scenePhrases: ["children's rhyme", "blue flame", "the chandrian"]
+    scenePhrases: ["children's rhyme", "blue flame"],
+    sceneSignals: [
+      [["chandrian", "legend", "folklore", "old tale"],
+        ["storyteller", "told a story", "told us", "told the tale", "recited", "sang about", "old rhyme", "passed down"]]
+    ]
   },
   {
     slug: "where-the-fire-went-out", title: "Where the Fire Went Out", bpm: 52, meter: "4/4", mode: "D Aeolian", duration: 36.923,
@@ -106,7 +110,8 @@ const entries = [
     scenePhrases: ["road to the university", "on the great stone road", "across the bridge"],
     sceneSignals: [
       [["university", "imre"], ["road", "journey", "bridge"],
-        ["toward", "towards", "across", "followed", "headed", "approached", "walked", "walking", "crossed"]]
+        ["toward", "towards", "across", "followed", "headed", "approached", "walked", "walking", "crossed"]],
+      [["imre"], ["university"], ["made my way", "set out", "walked", "walking", "headed"]]
     ]
   },
   {
