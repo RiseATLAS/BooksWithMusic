@@ -50,3 +50,69 @@ test('the quiet prologue gets a sparse cue even when the mood scan reads joyful'
   const [cue] = planAcousticCues(ACOUSTIC_TRACKS, [page], chapter);
   assert.equal(cue.slug, 'a-hearth-gone-cold');
 });
+
+const joyfulPage = sceneText => ({
+  sceneText, pageMood:'joyful', lead:3, energy:3, moodIntensity:2, tempo:'upbeat'
+});
+const bookProfile = {bookVibeKeywords:['dark','atmospheric']};
+
+test('Eolian arrival and performance receive different cues even with a joyful mood', () => {
+  const arrival = joyfulPage('They reached the Eolian before dark. Outside the Eolian, friends laughed in the street.');
+  const waiting = joyfulPage('Inside the Eolian, the audience faced an empty stage and waited for the first song.');
+  const recital = joyfulPage('At the Eolian, the audience broke into applause as she stopped playing her lute.');
+  const encore = joyfulPage('The singer took the stage and sang. The audience cheered when the last note faded.');
+  const cues = planAcousticCues(ACOUSTIC_TRACKS, [arrival,waiting,recital,encore], {}, bookProfile);
+  assert.deepEqual(cues.map(cue => cue.slug), [
+    'before-the-first-chord', 'before-the-first-chord', 'before-the-first-chord', 'the-second-voice'
+  ]);
+  assert.equal(planAcousticCues(ACOUSTIC_TRACKS, [recital], {}, bookProfile)[0].slug, 'the-second-voice');
+});
+
+test('a single mention of the Eolian leaves an unrelated village festival on its own cue', () => {
+  const village = joyfulPage('At the village festival they laughed and danced. A merchant mentioned the Eolian.');
+  assert.equal(planAcousticCues(ACOUSTIC_TRACKS, [village], {}, bookProfile)[0].slug, 'market-at-first-light');
+});
+
+test('paired scene evidence distinguishes the inn, University admissions, Archives and workshop', () => {
+  const cases = [
+    ['Silence lay over the empty inn. He listened by the hearth.', 'a-hearth-gone-cold'],
+    ['Chronicler spoke again. Kvothe set his papers on the table.', 'a-room-above-the-inn'],
+    ['They laughed in the common room as the friends ate supper.', 'across-the-common-room'],
+    ['They followed the road toward the University as the morning warmed.', 'road-to-the-university'],
+    ['At the University the masters considered her tuition after the examination.', 'a-place-at-the-table'],
+    ['He searched the shelves of the Archives for a particular book.', 'lamps-in-the-stacks'],
+    ['At the workbench Kilvin picked up his tools and inspected the glass.', 'brass-and-binding']
+  ];
+  for (const [sceneText, expected] of cases) {
+    const [cue] = planAcousticCues(ACOUSTIC_TRACKS, [joyfulPage(sceneText)], {}, bookProfile);
+    assert.equal(cue.slug, expected, sceneText);
+  }
+});
+
+test('live conflict uses a setting-specific cue when the page supports it', () => {
+  const scene = 'The assailant lunged in the Tarbean alley. She parried and fled.';
+  assert.deepEqual(plan([camp,scene,calm,calm], 0),
+    [shorthand.candle,'a-heel-on-the-cobblestones','a-heel-on-the-cobblestones',shorthand.candle]);
+});
+
+test('recent chapter assignments break opening ties without causing page-turn changes', () => {
+  const opening = ACOUSTIC_TRACKS[0];
+  const alternate = {...opening, id:'quiet-alternate', intensity:opening.intensity + 1};
+  const tracks = [opening, alternate];
+  const sections = Array(3).fill({
+    sceneText:calm, pageMood:'peaceful', lead:2, energy:1, moodIntensity:1, tempo:'slow'
+  });
+  assert.deepEqual(planAcousticCues(tracks, sections), [opening,opening,opening]);
+  assert.deepEqual(planAcousticCues(tracks, sections, {}, {}, new Map([[opening.id,0]])),
+    [alternate,alternate,alternate]);
+  const withOpeningCue = id => [{...sections[0], acousticOpeningCueId:id}, ...sections.slice(1)];
+  assert.deepEqual(planAcousticCues(tracks, withOpeningCue(alternate.id)), [alternate,alternate,alternate]);
+  assert.equal(planAcousticCues(tracks, withOpeningCue('unknown-cue'))[0], opening);
+  const harsher = {...alternate, id:'high-tension-alternate', tension:opening.tension + 3};
+  assert.equal(planAcousticCues([opening,harsher], sections, {}, {}, new Map([[opening.id,0]]))[0], opening);
+
+  const recital = joyfulPage('The audience broke into applause when the singer stopped playing his lute.');
+  const performance = ACOUSTIC_TRACKS.find(cue => cue.slug === 'the-second-voice');
+  const [chosen] = planAcousticCues(ACOUSTIC_TRACKS, [recital], {}, bookProfile, new Map([[performance.id,0]]));
+  assert.equal(chosen, performance);
+});

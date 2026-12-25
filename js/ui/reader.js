@@ -1,4 +1,5 @@
 import { stripNarrativeMarkup } from '../core/narrative-text.js';
+import { ACOUSTIC_TRACKS, planAcousticCues } from '../core/acoustic-catalog.js';
 import { EPUBParser } from '../core/epub-parser.js';
 import { MusicManager } from '../core/music-manager.js';
 import { SpotifyMusicManager } from '../core/spotify-music-manager.js';
@@ -47,6 +48,8 @@ export class ReaderUI {
     this._isTurningPage = false;
     this._pageGapPx = 48;
     this._musicInitPromise = null;
+    this.acousticChapterVisit = null;
+    this.acousticChapterHistory = [];
     this._layoutChangedHandler = null;
     this._chapterLayoutToken = 0;
 
@@ -1942,6 +1945,23 @@ export class ReaderUI {
     const maxShifts = Math.max(0, desiredTrackCount - 1);
     
     this.currentChapterShiftPoints = this.moodProcessor.analyzeRenderedPages(pageTexts, chapterMood, maxShifts);
+    const [openingPage] = this.currentChapterShiftPoints.sections;
+    if (chapterIndex === this.currentChapterIndex && openingPage && chapterAnalysis &&
+        this.musicManager.getMusicSource?.() === 'acoustic') {
+      // Reflow uses the same recent-chapter snapshot as the initial plan.
+      const isNewVisit = this.acousticChapterVisit?.chapterIndex !== chapterIndex;
+      const previousChapters = this.acousticChapterHistory.filter(entry => entry.chapterIndex !== chapterIndex);
+      const recent = isNewVisit
+        ? new Map(previousChapters.map(({trackId}, index) => [trackId, index]))
+        : this.acousticChapterVisit.recent;
+      const [cue] = planAcousticCues(ACOUSTIC_TRACKS, [openingPage], chapterAnalysis,
+        this.musicManager.getBookProfile(), recent);
+      openingPage.acousticOpeningCueId = cue.id;
+      if (isNewVisit) {
+        this.acousticChapterVisit = {chapterIndex, recent};
+        this.acousticChapterHistory = [...previousChapters, {chapterIndex, trackId:cue.id}].slice(-4);
+      }
+    }
   }
 
   _refreshAcousticAfterLayoutChange() {
