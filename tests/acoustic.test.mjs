@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ACOUSTIC_TRACKS, rankAcousticTracks } from '../js/core/acoustic-catalog.js';
 
-test('five distinct versioned cues, acoustic credits, assets, and matching metadata', async () => {
-  assert.deepEqual(ACOUSTIC_TRACKS.map(t => t.bpm), [60,84,54,75,90]);
-  assert.equal(new Set(ACOUSTIC_TRACKS.map(t => t.id)).size, 5);
+test('25 distinct versioned cues with acoustic credits, assets, and matching metadata', async () => {
+  assert.equal(ACOUSTIC_TRACKS.length, 25);
+  assert.deepEqual(ACOUSTIC_TRACKS.slice(0, 5).map(t => t.bpm), [60,84,54,75,90]);
+  assert.equal(new Set(ACOUSTIC_TRACKS.map(t => t.id)).size, 25);
   for (const cue of ACOUSTIC_TRACKS) {
     assert.equal(cue.loop, true);
     assert.equal(cue.instrumental, true);
@@ -14,6 +15,17 @@ test('five distinct versioned cues, acoustic credits, assets, and matching metad
     const ogg = await readFile(new URL(cue.url));
     assert.equal(ogg.subarray(0,4).toString(), 'OggS');
     assert.ok(ogg.includes(Buffer.from('OpusHead')));
+  }
+});
+
+test('scene phrases make all 20 additional cues discoverable without relying on a book ID', () => {
+  for (const cue of ACOUSTIC_TRACKS.slice(5)) {
+    assert.ok(cue.scenePhrases.every(phrase => phrase.includes(' ')));
+    for (const phrase of cue.scenePhrases) {
+      const [match] = rankAcousticTracks(ACOUSTIC_TRACKS, {sceneText:phrase});
+      assert.equal(match.track.id, cue.id, phrase);
+      assert.ok(match.scores.scenePhrase > 0, phrase);
+    }
   }
 });
 

@@ -40,3 +40,13 @@ test('fallback honors the chapter when rendered pages are not available', () => 
   const [cue] = planAcousticCues(ACOUSTIC_TRACKS, [], {primaryMood:'mysterious', scene:'investigation', energy:1});
   assert.equal(cue.slug, 'under-the-abbey');
 });
+
+test('the quiet prologue gets a sparse cue even when the mood scan reads joyful', () => {
+  const chapter = {chapterTitle:'Prologue - A Silence of Three Parts', primaryMood:'joyful'};
+  const page = {
+    pageMood:'joyful', lead:3, energy:3, tempo:'upbeat',
+    sceneText:'At night the Waystone Inn was still. No music or laughter disturbed the silence.',
+  };
+  const [cue] = planAcousticCues(ACOUSTIC_TRACKS, [page], chapter);
+  assert.equal(cue.slug, 'a-hearth-gone-cold');
+});
