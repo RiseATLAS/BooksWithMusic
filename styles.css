@@ -666,6 +666,7 @@ body.reader-page::-webkit-scrollbar {
   position: relative;
   width: 100%; /* Always use full width */
   max-width: calc(100% - 160px); /* Leave space for nav buttons */
+  margin-inline: auto;
   height: 100%;
   min-height: 100%;
   overflow: hidden; /* No scrollbar - pages should fit */
@@ -710,22 +711,22 @@ body.reader-page::-webkit-scrollbar {
   background: rgba(0, 0, 0, 0.3);
 }
 
-/* Page flip animations - Include horizontal centering offset */
+/* Page flip animations */
 @keyframes pageFlipNext {
   0% {
-    transform: translate3d(var(--text-center-offset, 0px), 0, 0) rotateY(90deg);
+    transform: rotateY(90deg);
     opacity: 1;
     z-index: 20;
     box-shadow: 20px 0 40px rgba(0, 0, 0, 0.4);
   }
   99% {
-    transform: translate3d(var(--text-center-offset, 0px), 0, 0) rotateY(0deg);
+    transform: rotateY(0deg);
     opacity: 1;
     z-index: 20;
     box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
   }
   100% {
-    transform: translate3d(var(--text-center-offset, 0px), 0, 0);
+    transform: translateZ(0);
     opacity: 1;
     z-index: 1;
     box-shadow: none;
@@ -734,19 +735,19 @@ body.reader-page::-webkit-scrollbar {
 
 @keyframes pageFlipPrev {
   0% {
-    transform: translate3d(var(--text-center-offset, 0px), 0, 0) rotateY(-90deg);
+    transform: rotateY(-90deg);
     opacity: 1;
     z-index: 20;
     box-shadow: -20px 0 40px rgba(0, 0, 0, 0.4);
   }
   99% {
-    transform: translate3d(var(--text-center-offset, 0px), 0, 0) rotateY(0deg);
+    transform: rotateY(0deg);
     opacity: 1;
     z-index: 20;
     box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
   }
   100% {
-    transform: translate3d(var(--text-center-offset, 0px), 0, 0);
+    transform: translateZ(0);
     opacity: 1;
     z-index: 1;
     box-shadow: none;
@@ -771,9 +772,7 @@ body.reader-page::-webkit-scrollbar {
   height: auto;
   min-height: calc(100% - (var(--page-gap, 120px) * 2) - var(--safe-area-top) - var(--safe-area-bottom));
   box-sizing: border-box; /* Include padding in width */
-  /* Force BOTH pages onto GPU layer for consistent rendering */
-  /* Dynamic horizontal centering based on text width percentage */
-  transform: translate3d(var(--text-center-offset, 0px), 0, 0);
+  transform: translateZ(0);
   backface-visibility: hidden;
   /* Consistent text rendering */
   text-align: left;
@@ -1749,10 +1748,9 @@ html:-ms-fullscreen .page-indicator,
     padding: 0;
   }
 
-  /* Chapter text - use percentage-based padding for better mobile space usage */
+  /* Use matching gutters around the text, including space for device cutouts. */
   .chapter-text {
-    /* Use full vertical space on mobile; keep only horizontal breathing room */
-    padding: 0 3%;
+    padding: 0 max(12px, var(--safe-area-right)) 0 max(12px, var(--safe-area-left));
     font-size: var(--reader-font-size, 16px);
     top: calc(3vh + var(--safe-area-top));
     top: calc(3dvh + var(--safe-area-top));
@@ -1763,13 +1761,14 @@ html:-ms-fullscreen .page-indicator,
   /* Reduce page gaps on mobile to maximize text area */
   .page-viewport {
     max-width: 100%;
-    translate: 10px 0px;
     padding: 0;
   }
 
   /* Fullscreen mode - maximize space for text */
   :fullscreen .chapter-text,
   :-webkit-full-screen .chapter-text {
+    padding-left: max(12px, var(--safe-area-left)) !important;
+    padding-right: max(12px, var(--safe-area-right)) !important;
     top: calc(2vh + var(--safe-area-top));
     top: calc(2dvh + var(--safe-area-top));
     bottom: calc(2vh + var(--safe-area-bottom));
@@ -1997,7 +1996,7 @@ html:-ms-fullscreen .page-indicator,
   }
 
   .chapter-text {
-    padding: 20px 15px 50px;
+    padding-block: 20px 50px;
     font-size: var(--reader-font-size, 14px);
   }
 
@@ -2045,12 +2044,18 @@ html:-ms-fullscreen .page-indicator,
     max-height: 85vh;
     bottom: -85vh;
   }
+}
 
+@media (max-width: 768px) and (orientation: landscape),
+       (pointer: coarse) and (max-height: 540px) and (orientation: landscape) {
   .chapter-text {
-    padding: 20px 30px 40px;
+    padding-block: 20px 40px;
+    padding-left: max(12px, var(--safe-area-left));
+    padding-right: max(12px, var(--safe-area-right));
   }
 
   .page-viewport {
+    max-width: 100%;
     --page-gap: 60px;
     padding-top: 60px;
     padding-bottom: 60px;
@@ -2223,15 +2228,13 @@ html:-ms-fullscreen .page-indicator,
 
 /* Layout Engine Page Styles */
 .page-lines {
-  /* Container for JS-controlled text layout */
   position: relative;
-  width: 100%;
+  width: var(--reader-text-width, 100%);
+  margin-inline: auto;
   height: 100%;
-  /* Left-align content */
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  /* Remove all CSS that could affect text measurement */
+  align-items: stretch;
   box-sizing: border-box;
   word-spacing: normal;
   letter-spacing: normal;
@@ -2282,31 +2285,18 @@ html:-ms-fullscreen .page-indicator,
   padding: 0;
 }
 
+.page-lines .h4 { font-size: 1em; }
+.page-lines .h5 { font-size: 0.83em; }
+.page-lines .h6 { font-size: 0.67em; }
+
+.page-lines > :not(.line-spacing) {
+  flex: 0 0 auto;
+}
+
 .page-lines .line-spacing {
   /* Match one real text line so pagination math and rendered spacing stay aligned */
   height: calc(var(--reader-font-size, 18px) * var(--reader-line-height, 1.8));
   flex: 0 0 auto;
-}
-
-/* Paragraphs - default book-style indent */
-.page-lines p {
-  margin: 0;
-  padding: 0;
-}
-
-/* First paragraph after heading should not be indented */
-.page-lines .h1 + .line-spacing + p,
-.page-lines .h2 + .line-spacing + p,
-.page-lines .h3 + .line-spacing + p,
-.page-lines p.after-heading {
-  text-indent: 0;
-}
-
-.page-lines .h1 + .line-spacing + p .text-line.first-line,
-.page-lines .h2 + .line-spacing + p .text-line.first-line,
-.page-lines .h3 + .line-spacing + p .text-line.first-line,
-.page-lines p.after-heading .text-line.first-line {
-  text-indent: 0 !important;
 }
 
 /* Text lines within paragraphs - each line is a span displayed as block */
@@ -2315,17 +2305,17 @@ html:-ms-fullscreen .page-indicator,
   white-space: nowrap;
   overflow: hidden;
   text-indent: 0;
-  /* No margins - spacing is controlled by parent paragraph */
+  min-height: calc(var(--reader-font-size, 18px) * var(--reader-line-height, 1.8));
+  min-height: 1lh;
 }
 
-/* ONLY the very first line of a paragraph gets indented (marked with first-line class) */
-.page-lines p .text-line.first-line {
+/* Indent the first line of a prose paragraph when the layout marks it. */
+.page-lines p .text-line.indented {
   text-indent: 2em;
 }
 
-/* All other lines have no indent (including continuation lines on new pages) */
-.page-lines p .text-line:not(.first-line) {
-  text-indent: 0;
+.page-lines p .text-line:not(.last-line) {
+  text-align-last: var(--reader-text-align, left);
 }
 
 /* Update Notification */

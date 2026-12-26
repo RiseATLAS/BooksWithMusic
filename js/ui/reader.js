@@ -961,11 +961,6 @@ export class ReaderUI {
         return;
       }
       
-      // Apply text centering offset for text width changes
-      if (reason === 'textWidth') {
-        this._applyTextCenteringOffset();
-      }
-      
       // Settings that affect pagination
       const paginationAffectingChanges = ['fontSize', 'lineHeight', 'fontFamily', 'textAlign', 'pageWidth', 'textWidth', 'pageDensity', 'calibration'];
       
@@ -1016,7 +1011,7 @@ export class ReaderUI {
     // Keep threshold low so pagination tracks those changes and avoids clipped text.
     const threshold = isMobileViewport ? 4 : 20;
 
-    if (deltaW < threshold && deltaH < threshold) {
+    if (deltaW < 1 && deltaH < threshold) {
       return;
     }
 
@@ -1195,11 +1190,7 @@ export class ReaderUI {
       
       // Get layout dimensions from DOM (page structure must exist)
       const dimensions = this._getLayoutDimensions();
-      const { textWidth, maxLinesPerPage, fontSize, lineHeight } = dimensions;
-      
-      // Get font family from settings
-      const settings = window.settingsManager?.settings || {};
-      const fontFamily = settings.fontFamily || 'Georgia, "Times New Roman", serif';
+      const { textWidth, maxLinesPerPage, fontSize, fontFamily, lineHeight } = dimensions;
       
       // Validate
       if (maxLinesPerPage < 5) {
@@ -1251,61 +1242,35 @@ export class ReaderUI {
     tempDiv.innerHTML = chapterContent;
     
     // Get all content elements
-    const elements = Array.from(tempDiv.querySelectorAll('p, h1, h2, h3, h4, h5, h6, div, section, article, blockquote, pre'));
-    
+    const elements = tempDiv.querySelectorAll('p, h1, h2, h3, h4, h5, h6, div, section, article, blockquote, pre, hr');
+
     for (const element of elements) {
-      // Determine block type
       const tagName = element.tagName.toLowerCase();
-      const type = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(tagName) ? tagName : 'p';
-      
-      // Skip container elements that have nested paragraphs or other block elements
-      const hasNestedBlocks = element.querySelector('p, h1, h2, h3, h4, h5, h6, div, section, article');
-      if (hasNestedBlocks) {
-        continue; // This is a container, not actual content
-      }
-      
-      // Skip elements that don't have direct text content
-      const hasDirectText = element.textContent && element.textContent.trim().length > 0;
-      if (!hasDirectText) {
+      if (tagName === 'hr') {
+        blocks.push({ type: 'break' });
         continue;
       }
-      
-      // Handle <br> tags by splitting into multiple blocks
-      const BREAK_MARKER = '<<<BR_BREAK>>>';
-      const htmlWithMarkers = element.innerHTML
-        .replace(/<br\s*\/?>/gi, BREAK_MARKER);
-      
-      const temp = document.createElement('div');
-      temp.innerHTML = htmlWithMarkers;
-      
-      const textWithMarkers = temp.textContent || '';
-      const segments = textWithMarkers.split(BREAK_MARKER);
-      
-      // Add each segment as a separate block
-      for (const segment of segments) {
-        let text = segment
-          .replace(/\s+/g, ' ')
-          .trim();
-        
-        if (!text) continue;
-        
-        // Skip duplicate headings (case-insensitive)
-        if (type !== 'p') {
-          const textKey = `${type}:${text.toLowerCase()}`;
-          if (seenTexts.has(textKey)) {
-            continue; // Skip duplicate heading
-          }
-          seenTexts.add(textKey);
-        }
-        
-        blocks.push({
-          type: type,
-          text: text,
-          htmlTag: tagName === 'div' ? 'p' : tagName
-        });
+      if (element.querySelector('p, h1, h2, h3, h4, h5, h6, div, section, article, blockquote, pre, hr')) {
+        continue;
       }
+      if (!element.textContent.trim()) continue;
+
+      const textElement = element.cloneNode(true);
+      textElement.querySelectorAll('br').forEach(br => br.replaceWith(document.createTextNode('\u2028')));
+      const separator = tagName === 'pre' ? /[\u2028\n]/ : '\u2028';
+      const text = textElement.textContent.split(separator)
+        .map(segment => segment.replace(/\s+/g, ' ').trim()).join('\n').trim();
+      if (!text) continue;
+
+      const type = /^h[1-6]$/.test(tagName) ? tagName : 'p';
+      if (type !== 'p') {
+        const textKey = `${type}:${text.toLowerCase()}`;
+        if (seenTexts.has(textKey)) continue;
+        seenTexts.add(textKey);
+      }
+      blocks.push({ type, text, htmlTag: type });
     }
-    
+
     return blocks;
   }
 
@@ -1320,7 +1285,7 @@ export class ReaderUI {
       <div class="page-container">
         <div class="page-viewport">
           <div class="chapter-text">
-            <p>Loading...</p>
+            <div class="page-lines"><p>Loading...</p></div>
           </div>
         </div>
       </div>
@@ -1328,59 +1293,6 @@ export class ReaderUI {
     
     // Force layout reflow so dimensions are available
     void contentEl.offsetHeight;
-  }
-
-  /**
-   * Calculate and apply text centering offset based on text width percentage
-   * Formula: Apply half the percentage reduction as the centering offset
-   * - Mobile: No offset (always left-aligned regardless of text width)
-   * - Desktop 100% width = 0% offset (left-aligned)
-   * - Desktop 70% width = 15% offset (30% reduction → 15% offset)
-   * - Desktop 50% width = 25% offset (50% reduction → 25% offset)
-   * - Desktop 30% width = 35% offset (70% reduction → 35% offset)
-   * 
-   * Ensures text never extends beyond viewport boundaries
-   * MUST account for CSS padding on .chapter-text
-   */
-  _applyTextCenteringOffset() {
-    const settings = window.settingsManager?.settings || {};
-    const textWidthPercent = settings.textWidth || 100;
-    
-    // No centering on mobile - always left-aligned
-    const isMobile = window.settingsManager?.isMobile || false;
-    if (isMobile) {
-      document.documentElement.style.setProperty('--text-center-offset', '0px');
-      return;
-    }
-    
-    // No offset needed at 100% width on desktop
-    if (textWidthPercent >= 100) {
-      document.documentElement.style.setProperty('--text-center-offset', '0px');
-      return;
-    }
-    
-    // Calculate the percentage reduction
-    const widthReduction = 100 - textWidthPercent;
-    
-    // Apply half of the reduction as offset percentage
-    const offsetPercent = widthReduction / 2;
-    
-    // Get viewport width to convert percentage to pixels
-    const pageViewport = document.querySelector('.page-viewport');
-    if (pageViewport) {
-      const viewportWidth = pageViewport.clientWidth;
-      const offsetPx = (offsetPercent / 100) * viewportWidth;
-      
-      // Ensure text + offset doesn't exceed viewport width
-      const maxSafeOffset = ((100 - textWidthPercent) / 100) * viewportWidth;
-      const safeOffset = Math.min(offsetPx, maxSafeOffset);
-      
-      // Apply to CSS custom property
-      document.documentElement.style.setProperty('--text-center-offset', `${safeOffset}px`);
-    } else {
-      // Fallback: use percentage-based offset
-      document.documentElement.style.setProperty('--text-center-offset', `${offsetPercent}%`);
-    }
   }
 
   /**
@@ -1399,23 +1311,22 @@ export class ReaderUI {
         pageHeight: 765,
         maxLinesPerPage: 24,
         fontSize: 18,
+        fontFamily: 'Georgia, "Times New Roman", serif',
         lineHeight: 28.8
       };
     }
     
     // Get settings
     const settings = window.settingsManager?.settings || {};
-    const fontSize = settings.fontSize || 18;
-    const lineHeightMultiplier = settings.lineHeight || 1.6;
-    const lineHeight = fontSize * lineHeightMultiplier;
-    const textWidthPercent = (settings.textWidth || 100) / 100;
-    
-    // Detect mobile (used for text-width centering behavior)
+    // Detect mobile for the visible-height calculation.
     const isMobile = window.settingsManager?.isMobile || false;
     const chapterText = pageViewport.querySelector('.chapter-text');
     const measureEl = chapterText || pageViewport;
     const measureStyles = window.getComputedStyle(measureEl);
     const viewportStyles = window.getComputedStyle(pageViewport);
+    const fontSize = parseFloat(measureStyles.fontSize) || 18;
+    const fontFamily = measureStyles.fontFamily;
+    const lineHeight = fontSize * (settings.lineHeight || 1.6);
 
     const paddingLeft = parseFloat(measureStyles.paddingLeft) || 0;
     const paddingRight = parseFloat(measureStyles.paddingRight) || 0;
@@ -1458,7 +1369,13 @@ export class ReaderUI {
       }
     }
 
-    availableWidth = Math.max(200, availableWidth);
+    availableWidth = Math.max(1, availableWidth);
+    // Offer only widths that produce a distinct, usable column at this viewport.
+    const minPercent = Math.min(100, Math.max(10, Math.ceil((200 / availableWidth) * 20) * 5));
+    const widthPercent = window.settingsManager?.syncTextWidthControl?.(minPercent) ?? 100;
+    document.documentElement.style.setProperty('--reader-text-width', `${widthPercent}%`);
+    const textWidth = measureEl.querySelector('.page-lines')?.getBoundingClientRect().width
+      || availableWidth * widthPercent / 100;
     // Mobile should use the full available vertical space by default.
     // Any real collision risk is handled by dynamic safety padding + overflow guard.
     const baseSafetyPx = isMobile
@@ -1467,33 +1384,14 @@ export class ReaderUI {
     const dynamicSafetyPx = Math.max(0, Math.min(72, Number(this._layoutSafetyPaddingPx) || 0));
     availableHeight = Math.max(effectiveLineHeight * 5, availableHeight - baseSafetyPx - dynamicSafetyPx);
 
-    // Apply text width setting to the actual available content width.
-    let textWidth = availableWidth * textWidthPercent;
-    
-    // Calculate centering offset (only on desktop, never on mobile)
-    let horizontalOffset = 0;
-    if (!isMobile && textWidthPercent < 1) {
-      // Apply half of the reduction as offset
-      const widthReduction = 1 - textWidthPercent;
-      horizontalOffset = (widthReduction / 2) * availableWidth;
-    }
-    
-    // Ensure text doesn't exceed available space
-    textWidth = Math.min(textWidth, availableWidth - horizontalOffset);
-    
-    // Ensure minimum readable width
-    textWidth = Math.max(200, textWidth);
-    
-    const linePackingBiasPx = 0;
-    const adjustedAvailableHeight = availableHeight + linePackingBiasPx;
-
     // Calculate max lines per page
-    const maxLinesPerPage = Math.floor(adjustedAvailableHeight / effectiveLineHeight);
+    const maxLinesPerPage = Math.floor(availableHeight / effectiveLineHeight);
     const dimensions = {
       textWidth, 
       pageHeight: measureEl.clientHeight || pageViewport.clientHeight, 
       maxLinesPerPage: Math.max(5, maxLinesPerPage), 
-      fontSize, 
+      fontSize,
+      fontFamily,
       lineHeight: effectiveLineHeight
     };
 
@@ -1524,9 +1422,6 @@ export class ReaderUI {
       document.documentElement.style.setProperty('--page-width', '100%');
       document.documentElement.style.setProperty('--page-gap', `${pageGap}px`);
       
-      // Apply text centering offset based on text width
-      this._applyTextCenteringOffset();
-
       // First, render an empty page structure to ensure DOM elements exist
       if (!this.chapterPages[index]) {
         this._renderEmptyPageStructure();

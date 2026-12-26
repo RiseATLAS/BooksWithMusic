@@ -11,7 +11,8 @@ class TextLayoutEngine {
     this.measurementElement = document.createElement('span');
     this.measurementElement.style.position = 'absolute';
     this.measurementElement.style.visibility = 'hidden';
-    this.measurementElement.style.whiteSpace = 'nowrap';
+    // A standalone space collapses under nowrap and would be measured as zero.
+    this.measurementElement.style.whiteSpace = 'pre';
     this.measurementElement.style.left = '-9999px';
     this.measurementElement.style.top = '-9999px';
     // Apply same text rendering properties as .chapter-text
@@ -34,8 +35,8 @@ class TextLayoutEngine {
    * Measure exact pixel width of text with given font
    * Uses DOM element for accurate measurement matching actual rendering
    */
-  measureText(text, fontSize, fontFamily) {
-    const cacheKey = `${text}|${fontSize}|${fontFamily}`;
+  measureText(text, fontSize, fontFamily, fontWeight = 'normal') {
+    const cacheKey = `${text}|${fontSize}|${fontFamily}|${fontWeight}`;
     
     if (this.measurementCache.has(cacheKey)) {
       return this.measurementCache.get(cacheKey);
@@ -44,6 +45,7 @@ class TextLayoutEngine {
     // Set font properties on measurement element
     this.measurementElement.style.fontSize = `${fontSize}px`;
     this.measurementElement.style.fontFamily = fontFamily;
+    this.measurementElement.style.fontWeight = fontWeight;
     this.measurementElement.textContent = text;
     
     // Get actual rendered width with sub-pixel precision
@@ -109,7 +111,7 @@ class TextLayoutEngine {
     return this._layoutParagraphLines(text, maxWidth, fontSize, fontFamily).map(line => line.text);
   }
 
-  _layoutParagraphLines(text, maxWidth, fontSize, fontFamily) {
+  _layoutParagraphLines(text, maxWidth, fontSize, fontFamily, indentWidth = 2 * fontSize, fontWeight = 'normal') {
     // Handle empty/invalid text
     if (!text || typeof text !== 'string') {
       return [{ text: '', sourceOffset: 0 }];
@@ -120,10 +122,7 @@ class TextLayoutEngine {
     let currentLine = [];
     let currentWidth = 0;
     
-    const spaceWidth = this.measureText(' ', fontSize, fontFamily);
-    
-    // Calculate indent width (2em = 2 * fontSize)
-    const indentWidth = 2 * fontSize;
+    const spaceWidth = this.measureText(' ', fontSize, fontFamily, fontWeight);
     
     for (let i = 0; i < tokens.length; i++) {
       const token = tokens[i];
@@ -138,26 +137,27 @@ class TextLayoutEngine {
       }
       
       // It's a word
-      const wordWidth = this.measureText(token.text, fontSize, fontFamily);
+      const wordWidth = this.measureText(token.text, fontSize, fontFamily, fontWeight);
       
       // First line has reduced width due to 2em indent
       // Subsequent lines use full width
       const availableWidth = lines.length === 0 ? maxWidth - indentWidth : maxWidth;
       
       // Check if word fits on current line
-      if (currentWidth + wordWidth <= availableWidth || currentLine.length === 0) {
+      if (currentWidth + wordWidth <= availableWidth) {
         currentLine.push(token);
         currentWidth += wordWidth;
       } else {
         // Word doesn't fit - check if it's too long for any line
-        if (wordWidth > availableWidth) {
+        if (!currentLine.length || wordWidth > maxWidth) {
           // Word is too long - need to break it
-          const brokenWord = this.breakLongWord(token.text, availableWidth - currentWidth, maxWidth, fontSize, fontFamily);
+          const remainingWidth = Math.max(0, availableWidth - currentWidth);
+          const brokenWord = this.breakLongWord(token.text, remainingWidth, maxWidth, fontSize, fontFamily, fontWeight);
           let sourceOffset = token.sourceOffset;
           
           // Add first part to current line
-          if (brokenWord.first && currentLine.length > 0) {
-            currentLine.push({ type: 'word', text: brokenWord.first });
+          if (brokenWord.first) {
+            currentLine.push({ type: 'word', text: brokenWord.first, sourceOffset });
             // The hyphen was added for display and consumes no source text.
             sourceOffset += brokenWord.first.length - 1;
           }
@@ -180,7 +180,7 @@ class TextLayoutEngine {
           // Start new line with remaining part
           if (brokenWord.last) {
             currentLine = [{ type: 'word', text: brokenWord.last, sourceOffset }];
-            currentWidth = this.measureText(brokenWord.last, fontSize, fontFamily);
+            currentWidth = this.measureText(brokenWord.last, fontSize, fontFamily, fontWeight);
           }
         } else {
           // Normal case - start new line with this word
@@ -203,7 +203,7 @@ class TextLayoutEngine {
    * Break a long word that doesn't fit on a single line
    * Returns { first: string, middle: string[], last: string }
    */
-  breakLongWord(word, availableWidth, maxWidth, fontSize, fontFamily) {
+  breakLongWord(word, availableWidth, maxWidth, fontSize, fontFamily, fontWeight = 'normal') {
     const result = { first: '', middle: [], last: '' };
     
     // Validate inputs
@@ -222,7 +222,7 @@ class TextLayoutEngine {
       let chars = '';
       for (let i = 0; i < word.length; i++) {
         const testChars = chars + word[i];
-        const width = this.measureText(testChars + '-', fontSize, fontFamily);
+        const width = this.measureText(testChars + '-', fontSize, fontFamily, fontWeight);
         if (width <= availableWidth) {
           chars = testChars;
         } else {
@@ -242,7 +242,7 @@ class TextLayoutEngine {
         const testChars = chars + word[i];
         const needsHyphen = i < word.length - 1;
         const testString = needsHyphen ? testChars + '-' : testChars;
-        const width = this.measureText(testString, fontSize, fontFamily);
+        const width = this.measureText(testString, fontSize, fontFamily, fontWeight);
         
         if (width <= maxWidth) {
           chars = testChars;
@@ -299,18 +299,36 @@ class TextLayoutEngine {
     
     for (let blockIndex = 0; blockIndex < contentBlocks.length; blockIndex++) {
       const block = contentBlocks[blockIndex];
-      
-      // Skip invalid blocks
+      if (block?.type === 'break') {
+        if (currentPage.lines.length && currentPage.spaceUsed + 1 <= maxLinesPerPage) {
+          currentPage.lines.push({ type: 'spacing', text: '' });
+          currentPage.spaceUsed += 1;
+        }
+        continue;
+      }
+
       if (!block || !block.text) {
         continue;
       }
       
-      // Check if previous block was a heading (for indent suppression)
       const prevBlock = blockIndex > 0 ? contentBlocks[blockIndex - 1] : null;
-      const isAfterHeading = prevBlock && ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(prevBlock.type);
-      
-      // Layout this block into lines
-      const blockLines = this._layoutParagraphLines(block.text, maxWidth, fontSize, fontFamily);
+      const indented = block.type === 'p' && prevBlock?.type === 'p';
+      const heading = /^h[1-6]$/.test(block.type);
+      const lineMultiplier = this.getLineHeightMultiplier(block.type);
+      const blockFontSize = fontSize * lineMultiplier;
+      let segmentOffset = 0;
+      const blockLines = block.text.split('\n').flatMap((segment, index) => {
+        const indentWidth = index === 0 && indented ? 2 * fontSize : 0;
+        const lines = this._layoutParagraphLines(segment, maxWidth, blockFontSize, fontFamily,
+          indentWidth, heading ? 'bold' : 'normal');
+        const positioned = lines.map((line, i) => ({
+          text: line.text,
+          sourceOffset: segmentOffset + line.sourceOffset,
+          lastLine: i === lines.length - 1
+        }));
+        segmentOffset += segment.length + 1;
+        return positioned;
+      });
       
       // Add spacing before block (except for first block on page)
       const spacingBefore = this.getSpacingBefore(block.type, currentPage.lines.length === 0);
@@ -333,9 +351,6 @@ class TextLayoutEngine {
       
       // Add block lines to current page
       for (let lineIndex = 0; lineIndex < blockLines.length; lineIndex++) {
-        // Calculate how much space this line actually takes
-        const lineMultiplier = this.getLineHeightMultiplier(block.type);
-        
         // Check if adding this line would exceed the page capacity
         // For headings, they count as multiple lines due to larger font size
         if (currentPage.spaceUsed + lineMultiplier > maxLinesPerPage) {
@@ -359,7 +374,8 @@ class TextLayoutEngine {
           lineInBlock: lineIndex,
           htmlTag: block.htmlTag || 'p',
           isFirstLineOfBlockOnPage: isFirstLineOfBlockOnPage, // Track for indent handling
-          isAfterHeading: isAfterHeading && lineIndex === 0, // Mark first line if paragraph after heading
+          indented: indented && lineIndex === 0,
+          lastLine: blockLines[lineIndex].lastLine,
           lineMultiplier: lineMultiplier // Track space this line occupies
         });
         
@@ -400,9 +416,7 @@ class TextLayoutEngine {
    * Headings are larger and take up more vertical space
    */
   getLineHeightMultiplier(blockType) {
-    // Line packing should reflect actual rendered line boxes.
-    // With fixed reader line-height, all block lines consume one line slot.
-    return 1.0;
+    return { h1: 2, h2: 1.5, h3: 1.17, h4: 1, h5: 0.83, h6: 0.67 }[blockType] || 1;
   }
 
   /**
@@ -431,7 +445,7 @@ class TextLayoutEngine {
         return 1; // One blank line before minor headings
       case 'p':
       default:
-        return 0; // No spacing before paragraphs (handled by spacing after)
+        return 0;
     }
   }
 
@@ -439,16 +453,7 @@ class TextLayoutEngine {
    * Get spacing lines after a block type
    */
   getSpacingAfter(blockType) {
-    switch (blockType) {
-      case 'h1':
-      case 'h2':
-      case 'h3':
-      case 'h4':
-        return 1; // One blank line after headings
-      case 'p':
-      default:
-        return 1; // One blank line after paragraphs
-    }
+    return /^h[1-6]$/.test(blockType) ? 1 : 0;
   }
 
   /**
@@ -464,7 +469,6 @@ class TextLayoutEngine {
     
     let currentBlock = null;
     let currentBlockLines = [];
-    let isAfterHeading = false;
     
     for (const line of page.lines) {
       // Skip invalid lines
@@ -473,10 +477,9 @@ class TextLayoutEngine {
       if (line.type === 'spacing') {
         // Close current block if any
         if (currentBlock !== null && currentBlockLines.length > 0) {
-          html += this.wrapBlockLines(currentBlockLines, currentBlock.htmlTag, isAfterHeading);
+          html += this.wrapBlockLines(currentBlockLines, currentBlock.htmlTag);
           currentBlockLines = [];
           currentBlock = null;
-          isAfterHeading = false;
         }
         // Add spacing
         html += '<div class="line-spacing"></div>';
@@ -488,9 +491,8 @@ class TextLayoutEngine {
           
           // Close previous block if any
           if (currentBlock !== null && currentBlockLines.length > 0) {
-            html += this.wrapBlockLines(currentBlockLines, currentBlock.htmlTag, isAfterHeading);
+            html += this.wrapBlockLines(currentBlockLines, currentBlock.htmlTag);
             currentBlockLines = [];
-            isAfterHeading = false;
           }
           
           // Start new block
@@ -499,23 +501,15 @@ class TextLayoutEngine {
             htmlTag: line.htmlTag
           };
           
-          // Track if this paragraph comes after a heading
-          if (line.isAfterHeading) {
-            isAfterHeading = true;
-          }
         }
         
-        // Store line with metadata about whether it's the first line of the paragraph
-        currentBlockLines.push({
-          text: line.text,
-          lineInBlock: line.lineInBlock
-        });
+        currentBlockLines.push(line);
       }
     }
     
     // Close final block
     if (currentBlock !== null && currentBlockLines.length > 0) {
-      html += this.wrapBlockLines(currentBlockLines, currentBlock.htmlTag, isAfterHeading);
+      html += this.wrapBlockLines(currentBlockLines, currentBlock.htmlTag);
     }
     
     html += '</div>';
@@ -526,30 +520,15 @@ class TextLayoutEngine {
    * Wrap lines in appropriate HTML tag
    * All lines from the same block are wrapped in a single tag, with each line as a span
    */
-  wrapBlockLines(lines, htmlTag, isAfterHeading = false) {
-    const classNames = [];
-    
-    if (htmlTag !== 'p') {
-      classNames.push(htmlTag);
-    }
-    
-    if (isAfterHeading && htmlTag === 'p') {
-      classNames.push('after-heading');
-    }
-    
-    const className = classNames.length > 0 ? ' class="' + classNames.join(' ') + '"' : '';
-    
-    // Wrap all lines in a single block element
-    // Each line is a span with display: block for proper line breaks
-    // Mark only the FIRST line of the paragraph (lineInBlock === 0) for indenting
-    const lineSpans = lines.map(lineData => {
-      const text = typeof lineData === 'string' ? lineData : lineData.text;
-      const lineInBlock = typeof lineData === 'object' ? lineData.lineInBlock : undefined;
-      
-      // Only the very first line of the paragraph gets the 'first-line' class
-      const lineClass = lineInBlock === 0 ? ' class="text-line first-line"' : ' class="text-line"';
-      return `<span${lineClass}>${text}</span>`;
-    }).join('');
+  wrapBlockLines(lines, htmlTag) {
+    const className = htmlTag === 'p' ? '' : ` class="${htmlTag}"`;
+    const lineSpans = lines.map(line => {
+      const classes = ['text-line'];
+      if (line.indented) classes.push('indented');
+      if (line.lastLine) classes.push('last-line');
+      const text = line.text.replace(/[&<>]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[char]);
+      return `<span class="${classes.join(' ')}">${text}</span>`;
+    }).join('\n');
     
     const result = `<${htmlTag}${className}>${lineSpans}</${htmlTag}>`;
     
