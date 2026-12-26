@@ -287,7 +287,11 @@ const entries = [
     moods:['adventure','peaceful','joyful'], scenes:['ferry crossing','river travel','voyage','boat journey','sailing'],
     settings:['reed bank','river ferry','ferry landing','waterway','river port'], timeOfDay:['morning','day'],
     styleTags:['river','lilting','flowing','woodwind','wandering','open air'], avoid:['battle','horror','shipwreck','stealth','funeral'],
-    scenePhrases:['ferryman took the pole','boarded the ferry','boat slipped downstream','oars dipped into the water']
+    scenePhrases:['ferryman took the pole','boarded the ferry','boat slipped downstream','oars dipped into the water'],
+    currentSceneOnly:true,
+    sceneSignals:[
+      [['ferryman','ferry','boat','hull'],['pushed off','carried them','crossing','oars','pole','rowed'],['pier','shore','river','reed','current','water']]
+    ]
   },
   {
     slug:'ribbons-at-the-fair', title:'Ribbons at the Fair', bpm:102, meter:'4/4', mode:'G Mixolydian', duration:37.647,
@@ -336,29 +340,44 @@ export const ACOUSTIC_TRACKS = entries.map(({slug, ...details}) => {
 const words = value => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const matches = (text, terms) => terms.filter(term => text.includes(' ' + words(term) + ' ')).length;
 
+// High-specificity cues may opt in to current-scene evidence. A brief recalled
+// event is not the same as a present scene; preserve subsequent affirmative
+// clauses so a memory does not suppress a new event elsewhere on the page.
+function currentSceneText(text) {
+  const retrospective = /\b(?:remember(?:ed|s|ing)? (?:how|that|when|the time)|recalled|recollected|(?:years?|months?|weeks?|days?|hours?) ago|back then|used to)\b/i;
+  return text.split(/[.!?;]+|\b(?:but|yet|however)\b/gi)
+    .filter(clause => !retrospective.test(clause)).join(' ; ');
+}
+
 export function rankAcousticTracks(tracks, context = {}, bookProfile = {}) {
   const mood = words(context.toMood || context.primaryMood || context.mood);
   const energy = Number(context.energy ?? 1);
   const intensity = Number(context.moodIntensity ?? context.intensity ?? energy);
   const cueTerms = narrativeIndex([context.scene, context.setting, context.chapterTitle,
     ...(context.keywords || []), ...(context.musicTags || []), ...(context.environmentTags || [])].join(' ; '));
-  const pageTerms = narrativeIndex(String(context.sceneText || ''));
+  const sceneText = String(context.sceneText || '');
+  const pageTerms = narrativeIndex(sceneText);
+  const currentPageTerms = narrativeIndex(currentSceneText(sceneText));
   const titleTerms = narrativeIndex(String(context.chapterTitle || ''));
   const matchedTerms = terms => [...new Set(terms)].filter(term =>
     cueTerms.count(term, {limit:1}) || pageTerms.count(term, {limit:1})).length;
   const style = ' ' + words([...(bookProfile.bookVibeKeywords || []), ...(context.styleTags || [])].join(' ')) + ' ';
   return tracks.map(track => {
+    const evidence = track.currentSceneOnly ? currentPageTerms : pageTerms;
+    // With rendered text, an opt-in cue must be supported by the current page,
+    // not by chapter-level keywords or a heading about an earlier event.
+    const pageRequired = track.currentSceneOnly && !!sceneText.trim();
     // Distinctive scene phrases carry more weight than a generic mood hit.
     const phraseCount = (track.scenePhrases || []).filter(phrase =>
-      pageTerms.count(phrase, {limit:1}) || titleTerms.count(phrase, {limit:1})).length;
+      evidence.count(phrase, {limit:1}) || (!pageRequired && titleTerms.count(phrase, {limit:1}))).length;
     const sceneTerms = [...new Set([...track.scenes,...track.settings])];
-    const pageSceneTerms = sceneTerms.filter(term => pageTerms.count(term, {limit:1}));
+    const pageSceneTerms = sceneTerms.filter(term => evidence.count(term, {limit:1}));
     const sceneMatches = sceneTerms.filter(term =>
-      pageSceneTerms.includes(term) || cueTerms.count(term, {limit:1})).length;
+      pageSceneTerms.includes(term) || (!pageRequired && cueTerms.count(term, {limit:1}))).length;
     // Each signal requires independent groups, such as a venue, instrument, and performance.
     const supportedScene = track.sceneSignals?.some(groups =>
-      groups.every(terms => terms.some(term => pageTerms.count(term, {limit:1}))));
-    const repeatedSetting = track.repeatedSettings?.some(term => pageTerms.count(term, {limit:2}) === 2);
+      groups.every(terms => terms.some(term => evidence.count(term, {limit:1}))));
+    const repeatedSetting = track.repeatedSettings?.some(term => evidence.count(term, {limit:2}) === 2);
     const sceneEvidence = supportedScene ? 42 : repeatedSetting ? 34 : 0;
     const scores = {
       mood: mood === track.moods[0] ? 22 : track.moods.includes(mood) ? 12 : 0,

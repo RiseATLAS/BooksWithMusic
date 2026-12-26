@@ -170,3 +170,25 @@ test('recent chapter assignments break opening ties without causing page-turn ch
   const [chosen] = planAcousticCues(ACOUSTIC_TRACKS, [recital], {}, bookProfile, new Map([[performance.id,0]]));
   assert.equal(chosen, performance);
 });
+
+test('ferry cue understands an active paraphrase without turning breakfast memories into travel', () => {
+  const library = 'She read quietly in the library beside the hearth.';
+  const memory1 = 'At breakfast she remembered how they boarded the ferry years ago. She buttered her bread and changed the subject.';
+  const memory2 = 'He remembered that they boarded the ferry only after sunset. At breakfast he poured another cup of tea.';
+  const active = 'The ferryman pushed off from the pier. Reeds brushed the hull as the current carried them to the far shore.';
+  const laterActive = 'At breakfast he remembered how they once boarded the ferry. Later the ferryman pushed off from the pier and the boat carried them toward the shore.';
+  const page = (sceneText, pageMood='peaceful') => ({
+    sceneText,pageMood,lead:4,signal:7,energy:2,moodIntensity:2
+  });
+  const slugs = (pages,chapter={}) => planAcousticCues(ACOUSTIC_TRACKS,pages,chapter).map(t=>t.slug);
+  assert.deepEqual(slugs([page(memory1)]),['candlelit-scriptorium']);
+  assert.deepEqual(slugs([page(library),page(memory1),page(memory2),page(library),page(library)]),
+    Array(5).fill('candlelit-scriptorium'));
+  assert.deepEqual(slugs([page(active,'adventure')]),['ferry-of-the-reed-banks']);
+  assert.deepEqual(slugs([page(laterActive,'adventure')]),['ferry-of-the-reed-banks']);
+  // The first page may still be quiet when the heading or global tags mention the ferry.
+  assert.deepEqual(slugs([{...page(memory1),keywords:['ferry crossing','river ferry','river travel']}],{chapterTitle:'Boarded the Ferry'}),
+    ['candlelit-scriptorium']);
+  assert.deepEqual(slugs([page(library),page(active,'adventure'),page(active,'adventure')]),
+    ['candlelit-scriptorium','candlelit-scriptorium','ferry-of-the-reed-banks']);
+});
