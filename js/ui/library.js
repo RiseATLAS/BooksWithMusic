@@ -26,7 +26,7 @@
  * 6. On open: Pass to ReaderUI via sessionStorage
  */
 
-import { db, auth } from '../config/firebase-config.js';
+import { auth } from '../config/firebase-config.js';
 import { 
     getUserBooks, 
     saveBook, 
@@ -38,11 +38,10 @@ import { DatabaseManager } from '../storage/indexeddb.js';
 import pako from 'https://cdn.jsdelivr.net/npm/pako@2.1.0/+esm';
 
 export class BookLibrary {
-    constructor() {
+    constructor(localDb = new DatabaseManager()) {
         this.books = [];
-        this.currentUser = null;
         this.parser = new EPUBParser();
-        this.localDb = new DatabaseManager();
+        this.localDb = localDb;
         this.cacheInitialized = false;
         this.eventListenersSetup = false;
         this.shownCacheMessage = false; // Track if we've shown the cache message
@@ -59,6 +58,8 @@ export class BookLibrary {
      * - nested: { progress: { currentChapter, currentPageInChapter, progress } }
      */
     _resolveReadingProgress(bookLike = {}, fallback = {}) {
+        const timestamp = book => Number(book.positionUpdatedAt ?? book.progress?.positionUpdatedAt) || 0;
+        if (timestamp(fallback) > timestamp(bookLike)) [bookLike, fallback] = [fallback, bookLike];
         const primaryNested = (bookLike && typeof bookLike.progress === 'object') ? bookLike.progress : null;
         const fallbackNested = (fallback && typeof fallback.progress === 'object') ? fallback.progress : null;
 
@@ -87,13 +88,15 @@ export class BookLibrary {
         return {
             currentChapter: Math.max(0, Math.floor(currentChapter)),
             currentPageInChapter: Math.max(1, Math.floor(currentPageInChapter)),
+            readingAnchor: bookLike.readingAnchor ?? primaryNested?.readingAnchor ?? null,
+            positionUpdatedAt: timestamp(bookLike),
             progress: Math.max(0, Math.min(100, progress))
         };
     }
 
     async init() {
         // Initialize local IndexedDB cache
-        await this.localDb.initialize();
+        if (!this.localDb.db) await this.localDb.initialize();
         this.cacheInitialized = true;
         
         await this.loadBooks();
@@ -112,8 +115,8 @@ export class BookLibrary {
             // First, load from local IndexedDB cache (instant)
             if (this.cacheInitialized) {
                 const cachedBooks = await this.localDb.getAllBooks();
-                if (cachedBooks && cachedBooks.length > 0) {
-                    this.books = cachedBooks;
+                this.books = cachedBooks;
+                if (cachedBooks.length > 0) {
                     this.displayBooks(); // Show cached books immediately
                     
                     // Show friendly message if signed out but have cached books
@@ -133,15 +136,18 @@ export class BookLibrary {
             
             // Then sync with Firestore if user is signed in
             const userId = auth.currentUser?.uid;
-            if (userId) {
-                const firestoreBooks = await getUserBooks();
-                
+            if (userId && navigator.onLine) {
+                const firestoreBooks = await getUserBooks(userId);
+                if (auth.currentUser?.uid !== userId) return this.books;
+
                 // Update local cache with Firestore data
                 if (this.cacheInitialized) {
                     await this.syncLocalCache(firestoreBooks);
                 }
                 
-                this.books = firestoreBooks;
+                if (auth.currentUser?.uid === userId) {
+                    this.books = await this.localDb.getAllBooks();
+                }
             }
             
             return this.books;
@@ -162,8 +168,8 @@ export class BookLibrary {
             // Get current cached book IDs
             const cachedBooks = await this.localDb.getAllBooks();
             const cachedById = new Map(cachedBooks.map(book => [book.id, book]));
-            const firestoreIds = new Set(firestoreBooks.map(b => b.id));
-            
+            const firestoreIds = new Set(firestoreBooks.map(book => book.id));
+
             // Add/update books from Firestore
             for (const book of firestoreBooks) {
                 const cachedBook = cachedById.get(book.id) || {};
@@ -205,36 +211,58 @@ export class BookLibrary {
             return;
         }
         
-        grid.innerHTML = this.books.map(book => {
-            // Extract progress percentage (handle both nested and flat structures)
-            const progressPercent = book.progress?.progress ?? book.progress ?? 0;
-            const hasProgress = progressPercent > 0;
-            
-            return `
-            <div class="book-card" data-book-id="${book.id}">
-                ${book.cover ? `<img src="${book.cover}" alt="${book.title}" class="book-cover">` : '<div class="book-cover-placeholder">📖</div>'}
-                <h3 class="book-title">${book.title}</h3>
-                <p class="book-author">${book.author}</p>
-                ${hasProgress ? `
-                <div class="book-progress">
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: ${progressPercent}%"></div>
-                    </div>
-                    <div class="progress-text">${Math.round(progressPercent)}% complete</div>
-                </div>
-                ` : ''}
-                <button class="delete-btn" data-book-id="${book.id}" title="Delete book">🗑️</button>
-            </div>
-        `;
-        }).join('');
-        
+        const cards = this.books.map(book => {
+            const card = document.createElement('div');
+            card.className = 'book-card';
+            card.dataset.bookId = book.id;
+            const title = document.createElement('h3');
+            title.className = 'book-title';
+            title.textContent = book.title;
+            const author = document.createElement('p');
+            author.className = 'book-author';
+            author.textContent = book.author;
+
+            const cover = document.createElement(book.cover ? 'img' : 'div');
+            if (book.cover) {
+                cover.className = 'book-cover';
+                cover.src = book.cover;
+                cover.alt = book.title;
+            } else {
+                cover.className = 'book-cover-placeholder';
+                cover.textContent = '📖';
+            }
+            card.append(cover, title, author);
+
+            const progress = Math.max(0, Math.min(100, Number(book.progress?.progress ?? book.progress) || 0));
+            if (progress) {
+                const completion = document.createElement('div');
+                completion.className = 'book-progress';
+                completion.innerHTML = '<div class="progress-bar"><div class="progress-fill"></div></div><div class="progress-text"></div>';
+                completion.querySelector('.progress-fill').style.width = progress + '%';
+                completion.querySelector('.progress-text').textContent = Math.round(progress) + '% complete';
+                card.append(completion);
+            }
+
+            const deleteButton = document.createElement('button');
+            deleteButton.type = 'button';
+            deleteButton.className = 'delete-btn';
+            deleteButton.dataset.bookId = book.id;
+            deleteButton.title = 'Delete book';
+            deleteButton.textContent = '🗑️';
+            card.append(deleteButton);
+            return card;
+        });
+        grid.replaceChildren(...cards);
+
         // Add click handlers for book cards (to open book)
         grid.querySelectorAll('.book-card').forEach(card => {
-            card.addEventListener('click', (e) => {
-                // Don't open book if delete button was clicked
-                if (e.target.classList.contains('delete-btn')) return;
-                const bookId = card.dataset.bookId;
-                this.openBook(bookId);
+            card.addEventListener('click', async event => {
+                if (event.target.closest('.delete-btn')) return;
+                try {
+                    await this.openBook(card.dataset.bookId);
+                } catch (error) {
+                    this.showToast('Could not open this book: ' + error.message, 'error');
+                }
             });
         });
         
@@ -424,17 +452,13 @@ export class BookLibrary {
         // Show loading indicator
         this.showToast('📖 Loading book...', 'info', 2000);
         
-        // Only update lastOpened in Firestore if user is signed in
-        if (auth.currentUser) {
-            try {
-                await updateBook(bookId, {
-                    lastOpened: new Date().toISOString()
-                });
-            } catch (error) {
-                console.warn('Could not update book in Firestore:', error);
-            }
+        // A cached book can open even while Firebase is unavailable.
+        if (auth.currentUser && navigator.onLine) {
+            updateBook(bookId, { lastOpened: new Date().toISOString() }).catch(error => {
+                console.warn('Could not update last opened time:', error);
+            });
         }
-        
+
         // First, check if book is already parsed in local cache
         if (this.cacheInitialized) {
             const cachedBook = await this.localDb.getBook(bookId);
@@ -464,6 +488,10 @@ export class BookLibrary {
             fullBook = book;
         }
         
+        if (!navigator.onLine && !fullBook?.fileData) {
+            this.showToast('Connect to the internet to download this book.', 'info');
+            return;
+        }
         if (fullBook && (fullBook.fileData || fullBook.chunked)) {
             // Decode base64 and parse EPUB to get chapters
             const { EPUBParser } = await import('../core/epub-parser.js');
@@ -474,7 +502,8 @@ export class BookLibrary {
             // If data is chunked, reassemble it
             if (fullBook.chunked) {
                 const { getBookChunks } = await import('../storage/firestore-storage.js');
-                const userId = auth.currentUser.uid;
+                const userId = auth.currentUser?.uid;
+                if (!userId) throw new Error('Sign in to download this book.');
                 const compressedData = await getBookChunks(userId, bookId, fullBook.totalChunks);
                 
                 // Decompress the reassembled data
@@ -529,6 +558,7 @@ export class BookLibrary {
             if (this.cacheInitialized) {
                 const progress = this._resolveReadingProgress(fullBook || {}, book || {});
                 await this.localDb.saveBook({
+                    ...book,
                     id: bookId,
                     title: book.title || 'Unknown Title',
                     author: book.author || 'Unknown Author',

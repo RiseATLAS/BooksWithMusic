@@ -1,32 +1,4 @@
-/**
- * DatabaseManager - IndexedDB Local Storage
- * 
- * RESPONSIBILITIES:
- * - Manage local IndexedDB database for offline storage
- * - Store complete EPUB book data (binary files, metadata, chapters)
- * - Store music track metadata and cached audio (Freesound only)
- * - Save reading progress (currentChapter, currentPageInChapter, progress %)
- * - Provide CRUD operations for books and tracks
- * - Handle database versioning and upgrades
- * 
- * OBJECT STORES:
- * - books: Store complete book objects
- *   - Primary key: id (unique book identifier)
- *   - Index: by-date (addedDate for sorting)
- *   - Contains: title, author, chapters, progress, fileData
- * 
- * - tracks: Store music track metadata
- *   - Primary key: id (track identifier)
- *   - Index: by-source (filter by Freesound/Spotify)
- *   - Contains: name, url, preview, tags, source
- * 
- * USAGE:
- * - Initialize once at app startup
- * - Books stored here persist across sessions
- * - Progress updates saved after page flips (debounced)
- * - Tracks cached for offline playback (Freesound only)
- */
-
+/** Stores books, analyses, and reading positions in IndexedDB for offline use. */
 export class DatabaseManager {
   constructor() {
     this.db = null;
@@ -80,32 +52,70 @@ export class DatabaseManager {
 
   async saveBook(book) {
     book.id = book.id || Date.now();
-    await this._performTransaction('books', 'readwrite', (store) => {
-      return store.put(book);
+    await this._performTransaction('books', 'readwrite', store => {
+      const request = store.get(book.id);
+      request.onsuccess = () => {
+        const latest = request.result;
+        if (latest?.positionUpdatedAt > (book.positionUpdatedAt || 0)) {
+          const { currentChapter, currentPageInChapter, readingAnchor, positionUpdatedAt, progress } = latest;
+          store.put({ ...book, currentChapter, currentPageInChapter, readingAnchor, positionUpdatedAt, progress });
+        } else {
+          store.put(book);
+        }
+      };
     });
     return book.id;
   }
 
   async getBook(id) {
-    return this._performTransaction('books', 'readonly', (store) => store.get(id));
+    return this._applyPendingPosition(await this._performTransaction('books', 'readonly', store => store.get(id)));
   }
 
   async getAllBooks() {
-    return this._performTransaction('books', 'readonly', (store) => store.getAll());
+    const books = await this._performTransaction('books', 'readonly', store => store.getAll());
+    return books.map(book => this._applyPendingPosition(book));
   }
 
   async deleteBook(id) {
-    return this._performTransaction('books', 'readwrite', (store) => store.delete(id));
+    await this._performTransaction('books', 'readwrite', store => store.delete(id));
+    localStorage.removeItem('booksWithMusic-position:' + id);
+  }
+
+  _applyPendingPosition(book) {
+    if (!book) return book;
+    try {
+      const pending = JSON.parse(localStorage.getItem('booksWithMusic-position:' + book.id));
+      if (pending && pending.positionUpdatedAt >= (book.positionUpdatedAt || 0)) {
+        return { ...book, ...pending };
+      }
+    } catch {
+      // The IndexedDB copy still works when a journal entry is unavailable.
+    }
+    return book;
+  }
+
+  async saveReadingPosition(id, position) {
+    const key = 'booksWithMusic-position:' + id;
+    const serialized = JSON.stringify(position);
+    try {
+      localStorage.setItem(key, serialized);
+    } catch {
+      // Local storage can be full or unavailable. Still commit to IndexedDB.
+    }
+    await this.updateBook(id, position);
+    if (localStorage.getItem(key) === serialized) localStorage.removeItem(key);
   }
 
   async updateBook(id, updates) {
-    const book = await this.getBook(id);
-    if (!book) {
-      console.error('❌ IndexedDB: Book not found for update:', id);
-      throw new Error('Book not found');
-    }
-    Object.assign(book, updates);
-    return this._performTransaction('books', 'readwrite', (store) => store.put(book));
+    await this._performTransaction('books', 'readwrite', store => {
+      const request = store.get(id);
+      request.onsuccess = () => {
+        const book = request.result;
+        if (book && (!updates.positionUpdatedAt || updates.positionUpdatedAt >= (book.positionUpdatedAt || 0))) {
+          store.put({ ...book, ...updates });
+        }
+      };
+    });
   }
 
   async addTrack(track) {
@@ -186,13 +196,8 @@ export class DatabaseManager {
         const store = transaction.objectStore(storeName);
         const request = callback(store);
 
-        if (request) {
-          request.onsuccess = () => resolve(request.result);
-          request.onerror = () => reject(request.error);
-        } else {
-          transaction.oncomplete = () => resolve();
-          transaction.onerror = () => reject(transaction.error);
-        }
+        transaction.oncomplete = () => resolve(request?.result);
+        transaction.onabort = () => reject(transaction.error || new Error('IndexedDB transaction aborted'));
       } catch (error) {
         reject(error);
       }

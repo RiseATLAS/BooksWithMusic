@@ -319,7 +319,6 @@ const entries = [
   }
 ];
 
-export const MUSIC_SOURCE_LABELS = { acoustic: 'Acoustic (built-in)', freesound: 'Freesound', spotify: 'Spotify' };
 export const ACOUSTIC_TRACKS = entries.map(({slug, ...details}) => {
   const sampleCredits = details.sampleCredits ?? [details.sampleCredit ?? guitarCredit];
   return {

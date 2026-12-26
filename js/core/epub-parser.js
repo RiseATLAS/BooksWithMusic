@@ -20,6 +20,7 @@ export class EPUBParser {
     const coverImage = await this._extractCoverImage(zip, opf, manifest, opfPath, images);
     
     const chapters = await this._extractChapters(zip, spine, manifest, opfPath, images);
+    if (!chapters.length) throw new Error('No readable chapters found in this EPUB');
     
     return {
       id: this._generateId(),
@@ -51,7 +52,7 @@ export class EPUBParser {
     const doc = parser.parseFromString(containerXML, 'text/xml');
     const rootfile = doc.querySelector('rootfile');
     if (!rootfile) throw new Error('Invalid EPUB: rootfile not found');
-    return rootfile.getAttribute('full-path') || '';
+    return this._resolvePath('', rootfile.getAttribute('full-path') || '') || '';
   }
 
   async _getOPF(zip, opfPath) {
@@ -59,7 +60,9 @@ export class EPUBParser {
     if (!opfFile) throw new Error('Invalid EPUB: OPF file not found');
     const opfText = await opfFile.async('text');
     const parser = new DOMParser();
-    return parser.parseFromString(opfText, 'text/xml');
+    const document = parser.parseFromString(opfText, 'text/xml');
+    if (document.querySelector('parsererror')) throw new Error('Invalid EPUB package document');
+    return document;
   }
 
   _extractMetadata(opf) {
@@ -126,17 +129,19 @@ export class EPUBParser {
       const href = manifest.get(itemId);
       
       if (href) {
-        const fullPath = basePath + href;
-        const file = zip.file(fullPath);
+        const fullPath = this._resolvePath(basePath, href);
+        const file = fullPath && zip.file(fullPath);
         
         if (file) {
           const content = await file.async('text');
-          const cleanContent = this._processImagesInContent(content, images, basePath);
+          const chapterDirectory = fullPath.slice(0, fullPath.lastIndexOf('/') + 1);
+          const cleanContent = this._processImagesInContent(content, images, chapterDirectory);
           const title = this._extractChapterTitle(content) || `Chapter ${i + 1}`;
           
           chapters.push({
             id: this._generateId(),
             title,
+            href: fullPath,
             content: cleanContent,
             order: i,
           });
@@ -174,13 +179,13 @@ export class EPUBParser {
     
     // Find all image items in manifest
     for (const [id, href] of manifest) {
-      const fullPath = basePath + href;
-      const file = zip.file(fullPath);
+      const fullPath = this._resolvePath(basePath, href);
+      const file = fullPath && zip.file(fullPath);
       
-      if (file && this._isImageFile(href)) {
+      if (file && this._isImageFile(fullPath)) {
         try {
           const base64 = await file.async('base64');
-          const mime = this._guessMimeType(href);
+          const mime = this._guessMimeType(fullPath);
           const imageUrl = `data:${mime};base64,${base64}`;
           
           // Store both relative and absolute paths
@@ -327,8 +332,12 @@ export class EPUBParser {
   }
 
   _resolvePath(basePath, relativePath) {
-    // Remove leading './' if present
-    const cleanPath = relativePath.replace(/^\.?\//, '');
-    return basePath + cleanPath;
+    try {
+      const origin = 'https://epub.invalid';
+      const url = new URL(relativePath, origin + '/' + basePath.split('/').map(encodeURIComponent).join('/'));
+      return url.origin === origin ? decodeURIComponent(url.pathname.slice(1)) : null;
+    } catch {
+      return null;
+    }
   }
 }

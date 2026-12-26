@@ -19,7 +19,6 @@
  * - Visual: theme, pageColor, pageWarmth, brightness
  * - Typography: fontSize, lineHeight, fontFamily, textAlign, textWidth
  * - Reading: showBookPageCount, showBookProgress, showChapterPageCount, showChapterCount
- * - Music: musicEnabled, autoPlay, crossfadeDuration, pageBasedMusicSwitch, instrumentalOnly, spotifySearchMarket, maxEnergyLevel
  */
 
 import { auth } from '../config/firebase-config.js';
@@ -53,13 +52,13 @@ export class SettingsUI {
       autoPlay: false,
       crossfadeDuration: 3,
       pageBasedMusicSwitch: true,  // Intelligent content-based music switching
-      instrumentalOnly: true,  // Filter to background/instrumental/ambient music only
-      spotifySearchMarket: 'GB',  // Spotify search market (GB default reduces local-country bias)
-      maxEnergyLevel: 3,  // Default to moderate energy level (3 out of 5)
       verboseLogging: true,  // Detailed music logs in browser console
+      bookVibeKeywords: '',
       showTrackInfo: false  // Show detailed track information (genre, energy, reasoning)
     };
 
+    this.defaults = { ...this.settings };
+    this.revision = 0;
     this._layoutChangeTimer = null;
     this._saveDebounceTimer = null;
     this._isInitializing = false; // Flag to prevent event triggers during initialization
@@ -265,84 +264,6 @@ export class SettingsUI {
       this.saveSettings();
       updatePageIndicator();
     });
-
-    // Crossfade duration
-    const crossfadeInput = document.getElementById('crossfade-duration');
-    const crossfadeValue = document.getElementById('crossfade-value');
-    crossfadeInput?.addEventListener('input', (e) => {
-      this.settings.crossfadeDuration = parseInt(e.target.value);
-      if (crossfadeValue) {
-        crossfadeValue.textContent = `${this.settings.crossfadeDuration}s`;
-      }
-      this.saveSettings();
-    });
-
-    // Music enabled
-    document.getElementById('music-enabled')?.addEventListener('change', (e) => {
-      this.settings.musicEnabled = e.target.checked;
-      this.saveSettings();
-    });
-
-    // Show track info
-    document.getElementById('show-track-info')?.addEventListener('change', (e) => {
-      this.settings.showTrackInfo = e.target.checked;
-      this.saveSettings();
-      // Trigger playlist re-render to show/hide track info
-      if (window.musicPanelUI) {
-        window.musicPanelUI.renderPlaylist();
-      }
-    });
-
-    // Note: Auto-play is handled by music-panel.js (uses auto-play-panel checkbox)
-
-    // Freesound API key
-    const freesoundKeyInput = document.getElementById('freesound-key');
-    const saveFreesoundBtn = document.getElementById('save-freesound-key');
-    
-    if (freesoundKeyInput) {
-      const savedKey = localStorage.getItem('freesound_api_key');
-      if (savedKey) {
-        freesoundKeyInput.value = savedKey;
-      }
-    }
-
-    saveFreesoundBtn?.addEventListener('click', (e) => {
-      e.preventDefault();
-      const key = freesoundKeyInput?.value.trim();
-      if (key) {
-        localStorage.setItem('freesound_api_key', key);
-        this.showToast('Freesound API key saved! Reload to fetch music.', 'success');
-      } else {
-        this.showToast('Please enter a valid API key', 'error');
-      }
-    });
-
-    // === Spotify Integration Event Listeners ===
-    // Handle music source selection and Spotify authentication
-    
-    // Music source selection: Switch between Freesound and Spotify
-    const musicSourceSelect = document.getElementById('music-source-select');
-    musicSourceSelect?.addEventListener('change', async (e) => {
-      const selectedSource = e.target.value; // 'freesound' or 'spotify'
-      await this.handleMusicSourceChange(selectedSource);
-    });
-
-    // Spotify Connect: Initiate OAuth 2.0 authorization flow
-    const spotifyConnectBtn = document.getElementById('spotify-connect-btn');
-    spotifyConnectBtn?.addEventListener('click', async (e) => {
-      e.preventDefault();
-      await this.handleSpotifyConnect();
-    });
-
-    // Spotify Disconnect: Clear tokens and switch back to Freesound
-    const spotifyDisconnectBtn = document.getElementById('spotify-disconnect-btn');
-    spotifyDisconnectBtn?.addEventListener('click', async (e) => {
-      e.preventDefault();
-      await this.handleSpotifyDisconnect();
-    });
-
-    // Initialize Spotify UI state on page load (show correct buttons based on auth status)
-    this.updateSpotifyAuthUI();
   }
 
   showSettings() {
@@ -362,32 +283,47 @@ export class SettingsUI {
   }
 
   loadSettings() {
-    // Load from device-specific storage key, with legacy/global fallback
-    const storageKey = this.isMobile ? this.STORAGE_KEY_MOBILE : this.STORAGE_KEY_DESKTOP;
-    const globalSaved = localStorage.getItem(this.STORAGE_KEY);
-    const deviceSaved = localStorage.getItem(storageKey);
-
-    if (globalSaved) {
-      const globalSettings = JSON.parse(globalSaved);
-      this.settings = { ...this.settings, ...globalSettings };
-    }
-
-    if (deviceSaved) {
-      const savedSettings = JSON.parse(deviceSaved);
-      // Device-specific values should win on that device type.
-      this.settings = { ...this.settings, ...savedSettings };
-    } else if (globalSaved) {
-      // Migrate legacy/global settings into the active device bucket.
-      localStorage.setItem(storageKey, JSON.stringify(this.settings));
-    }
-    
-    if (
-      this.settings.showBookPageNumbers === false &&
-      this.settings.showBookPageCount === undefined &&
-      this.settings.showChapterPageCount === undefined
-    ) {
+    const globalSettings = this.readSettings(this.STORAGE_KEY);
+    const deviceSettings = this.readSettings(this.deviceStorageKey);
+    this.settings = { ...this.defaults, ...globalSettings, ...deviceSettings };
+    if ((deviceSettings.showBookPageNumbers ?? globalSettings.showBookPageNumbers) === false &&
+        deviceSettings.showBookPageCount === undefined && globalSettings.showBookPageCount === undefined) {
       this.settings.showBookPageCount = false;
-      this.settings.showChapterPageCount = true;
+    }
+    // Discard preferences from retired music integrations, including saved API settings.
+    for (const key of Object.keys(this.settings)) {
+      if (!Object.hasOwn(this.defaults, key)) delete this.settings[key];
+    }
+  }
+
+  get deviceStorageKey() {
+    return this.isMobile ? this.STORAGE_KEY_MOBILE : this.STORAGE_KEY_DESKTOP;
+  }
+
+  readSettings(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  applyCloudSettings(cloudSettings) {
+    this.loadSettings();
+    const previous = this.getSettings();
+    const device = this.readSettings(this.deviceStorageKey);
+    for (const key of Object.keys(this.defaults)) {
+      // Keep the text column width specific to the device layout.
+      if (key === 'textWidth' && device.textWidth !== undefined) continue;
+      if (typeof cloudSettings[key] === typeof this.defaults[key]) {
+        this.settings[key] = cloudSettings[key];
+      }
+    }
+    this.storeSettings();
+    this.applySettings();
+    this.syncUIWithSettings();
+    if (['fontSize', 'fontFamily', 'lineHeight', 'textWidth'].some(key => previous[key] !== this.settings[key])) {
+      this._emitLayoutChanged('cloudSettings');
     }
   }
 
@@ -405,17 +341,17 @@ export class SettingsUI {
     }
   }
 
-  saveSettings() {
-    // Save to device-specific storage key
-    const storageKey = this.isMobile ? this.STORAGE_KEY_MOBILE : this.STORAGE_KEY_DESKTOP;
-    localStorage.setItem(storageKey, JSON.stringify(this.settings));
-    // Keep global key in sync for components that still read the shared key.
+  storeSettings() {
+    localStorage.setItem(this.deviceStorageKey, JSON.stringify(this.settings));
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.settings));
-    
-    // Sync to Firestore if user is signed in
+  }
+
+  saveSettings() {
+    this.revision++;
+    this.storeSettings();
     this.syncToFirestore();
   }
-    
+
   applySettings() {
     this.applyTheme();
     this.applyFontSize();
@@ -675,161 +611,7 @@ export class SettingsUI {
     if (pageWarmthInput) pageWarmthInput.value = this.settings.pageWarmth;
     if (pageWarmthValue) pageWarmthValue.textContent = `${this.settings.pageWarmth}%`;
 
-    const crossfadeInput = document.getElementById('crossfade-duration');
-    const crossfadeValue = document.getElementById('crossfade-value');
-    if (crossfadeInput) crossfadeInput.value = this.settings.crossfadeDuration;
-    if (crossfadeValue) crossfadeValue.textContent = `${this.settings.crossfadeDuration}s`;
-
-    const musicEnabledCheckbox = document.getElementById('music-enabled');
-    if (musicEnabledCheckbox) musicEnabledCheckbox.checked = this.settings.musicEnabled;
-
-    const showTrackInfoCheckbox = document.getElementById('show-track-info');
-    if (showTrackInfoCheckbox) showTrackInfoCheckbox.checked = this.settings.showTrackInfo;
-
-    const autoPlayCheckbox = document.getElementById('auto-play-panel');
-    if (autoPlayCheckbox) autoPlayCheckbox.checked = this.settings.autoPlay;
-
     this.syncPageIndicatorSettings();
   }
 
-  _syncMusicProviderSettingsUI(source) {
-    const activeProvider = source;
-    document.querySelectorAll('[data-music-provider]').forEach((element) => {
-      const provider = element.getAttribute('data-music-provider');
-      element.style.display = provider === activeProvider ? '' : 'none';
-    });
-  }
-
-  // Spotify integration methods
-  /**
-   * Handle music source change between Freesound and Spotify
-   * @param {string} source - 'freesound' or 'spotify'
-   */
-  async handleMusicSourceChange(source) {
-    try {
-      const previous = localStorage.getItem('music_source') || 'freesound';
-      if (previous !== source && (previous === 'acoustic' || source === 'acoustic')) {
-        // Provider instances are selected at reader construction. Preserve the local position before reloading.
-        const reader = window.app?.reader;
-        if (reader?.currentBook) {
-          await reader.db.updateBook(reader.currentBook.id, {
-            currentChapter: reader.currentChapterIndex,
-            currentPageInChapter: reader.currentPageInChapter,
-            progress: reader.totalPages > 0 ? reader.currentPage / reader.totalPages * 100 : 0
-          });
-        }
-        localStorage.setItem('music_source', source);
-        window.location.reload();
-        return;
-      }
-      this._syncMusicProviderSettingsUI(source);
-
-      // Switch the music source in the music manager (stops current playback and updates API)
-      if (window.musicManager) {
-        await window.musicManager.switchMusicSource(source);
-        const sourceName = source === 'spotify' ? 'Spotify' : 'Freesound';
-        this.showToast(`Switched to ${sourceName}`, 'success');
-      } else {
-        console.warn('MusicManager not available on window object');
-      }
-
-      // Persist user's music source preference
-      localStorage.setItem('music_source', source);
-    } catch (error) {
-      console.error('Error switching music source:', error);
-      this.updateSpotifyAuthUI();
-      this.showToast(`Failed to switch music source: ${error.message}`, 'error');
-    }
-  }
-
-  /**
-   * Initiate Spotify OAuth connection flow
-   * Uses PKCE flow with hardcoded client ID (no secret needed)
-   */
-  async handleSpotifyConnect() {
-    try {
-      // Dynamically import SpotifyAuth module (lazy-loaded to reduce initial bundle size)
-      const { SpotifyAuth } = await import('../auth/spotify-auth.js');
-      const spotifyAuth = new SpotifyAuth();
-
-      // Start OAuth 2.0 PKCE authorization flow (redirects user to Spotify login)
-      // Client ID is hardcoded in SpotifyAuth class (PKCE = no client secret in browser)
-      spotifyAuth.authorize();
-      this.showToast('Redirecting to Spotify authorization...', 'info');
-    } catch (error) {
-      console.error('Error connecting to Spotify:', error);
-      this.showToast(`Failed to connect: ${error.message}`, 'error');
-    }
-  }
-
-  /**
-   * Disconnect from Spotify and clear authentication tokens
-   * Automatically switches back to Freesound if Spotify was active
-   */
-  async handleSpotifyDisconnect() {
-    try {
-      // Dynamically import SpotifyAuth module
-      const { SpotifyAuth } = await import('../auth/spotify-auth.js');
-      const spotifyAuth = new SpotifyAuth();
-
-      // Clear all Spotify authentication tokens from localStorage
-      await spotifyAuth.logout();
-
-      // Update UI to reflect disconnected state
-      this.updateSpotifyAuthUI();
-      this.showToast('Disconnected from Spotify', 'success');
-
-      // If user was actively using Spotify, switch back to Freesound
-      const musicSourceSelect = document.getElementById('music-source-select');
-      const isUsingSpotify = musicSourceSelect && musicSourceSelect.value === 'spotify';
-      
-      if (isUsingSpotify) {
-        musicSourceSelect.value = 'freesound';
-        await this.handleMusicSourceChange('freesound');
-      }
-    } catch (error) {
-      console.error('Error disconnecting from Spotify:', error);
-      this.showToast(`Failed to disconnect: ${error.message}`, 'error');
-    }
-  }
-
-  /**
-   * Update Spotify authentication UI elements based on current auth state
-   * Checks localStorage for access token and updates buttons/status accordingly
-   * Called on initialization and after connect/disconnect actions
-   */
-  updateSpotifyAuthUI() {
-    // Check authentication state by presence of access token in localStorage
-    const accessToken = localStorage.getItem('spotify_access_token');
-    const isAuthenticated = !!accessToken;
-
-    // Get UI elements for Spotify authentication section
-    const connectBtn = document.getElementById('spotify-connect-btn');
-    const disconnectBtn = document.getElementById('spotify-disconnect-btn');
-    const statusText = document.getElementById('spotify-status-text');
-
-    // Show appropriate button based on authentication state
-    // (Only one button visible at a time: connect OR disconnect)
-    if (connectBtn) {
-      connectBtn.style.display = isAuthenticated ? 'none' : 'inline-block';
-    }
-    if (disconnectBtn) {
-      disconnectBtn.style.display = isAuthenticated ? 'inline-block' : 'none';
-    }
-    
-    // Update status text with visual indicator
-    if (statusText) {
-      statusText.textContent = isAuthenticated ? '✅ Connected' : 'Not connected';
-      statusText.style.color = isAuthenticated ? '#4CAF50' : '#666';
-    }
-
-    // Restore user's previously selected music source from localStorage
-    const musicSourceSelect = document.getElementById('music-source-select');
-    const savedSource = localStorage.getItem('music_source') || 'freesound'; // Default to Freesound
-    
-    if (musicSourceSelect) {
-      musicSourceSelect.value = savedSource;
-    }
-    this._syncMusicProviderSettingsUI(savedSource);
-  }
 }
