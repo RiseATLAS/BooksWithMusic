@@ -36,9 +36,7 @@ import {
 } from "./auth/auth.js";
 import {
   getUserSettings,
-  saveUserSettings,
 } from "./storage/firestore-storage.js";
-import { auth, db, storage } from "./config/firebase-config.js";
 
 class BooksWithMusicApp {
   constructor() {
@@ -55,11 +53,11 @@ class BooksWithMusicApp {
 
   async initialize() {
     try {
-      await this.loadLocalSecrets();
       await this.db.initialize();
 
       // Initialize Firebase Authentication
       initAuth();
+      this.settings.loadSettings();
       this.setupAuthStateListener();
 
       // Check if we're on reader page
@@ -79,26 +77,17 @@ class BooksWithMusicApp {
         this.settings.showIOSTipIfNeeded();
 
         // Initialize music panel with reader's music manager and reader reference
-        this.musicPanel = new MusicPanelUI(this.db, this.reader.musicManager, this.reader);
+        this.musicPanel = new MusicPanelUI(this.reader.musicManager, this.reader, this.settings);
         this.musicPanel.initialize();
 
         // Wait for music initialization to complete (already triggers onChapterChange in reader.js)
         if (this.reader._musicInitPromise) {
           await this.reader._musicInitPromise;
-          if (this.reader.musicManager.getMusicSource?.() === 'acoustic' &&
-              this.musicPanel.currentChapter === null) {
+          if (this.musicPanel.playlistChapterIndex === null) {
             this.reader.musicManager.onChapterChange(this.reader.currentChapterIndex,
               this.reader.currentPageInChapter, this.reader.currentChapterShiftPoints);
           }
         }
-
-        // NOTE: Auto-calibration disabled - layout engine handles pagination deterministically
-        // No need for character-based calibration when using TextLayoutEngine
-        // setTimeout(() => {
-        //   if (this.settings && typeof this.settings.calibratePageDensity === 'function') {
-        //     this.settings.calibratePageDensity();
-        //   }
-        // }, 500);
 
         // Setup auth UI for reader page
         this.setupAuthUI(true);
@@ -119,103 +108,36 @@ class BooksWithMusicApp {
     }
   }
 
-  async loadLocalSecrets() {
-    try {
-      // Optional obfuscated bootstrap for static hosting.
-      await import("./config/lastfm-obfuscated.js");
-    } catch (_) {
-      // Ignore if optional obfuscated bootstrap is unavailable.
-    }
-
-    const isLocalDevHost = (
-      window.location.protocol === "file:" ||
-      window.location.hostname === "localhost" ||
-      window.location.hostname === "127.0.0.1"
-    );
-    if (isLocalDevHost) {
-      try {
-        // Local-only file (gitignored). Skip on production hosts to avoid 404 noise.
-        await import("./config/local-secrets.js");
-      } catch (_) {
-        // Intentionally silent when local secrets file does not exist.
-      }
-    }
-
-    const secrets = window.BooksWithMusicSecrets || {};
-    const lastFmKey = String(secrets.lastfmApiKey || "").trim();
-
-    if (!lastFmKey) {
-      return;
-    }
-
-    localStorage.setItem("lastfm_api_key", lastFmKey);
-
-    // Keep settings in sync so modules reading settings also see the key.
-    try {
-      const settings = JSON.parse(localStorage.getItem("booksWithMusic-settings") || "{}");
-      if (settings.lastfmApiKey !== lastFmKey) {
-        settings.lastfmApiKey = lastFmKey;
-        localStorage.setItem("booksWithMusic-settings", JSON.stringify(settings));
-      }
-    } catch (_) {
-      // Ignore malformed settings and keep key available via localStorage.
-    }
-  }
-
   setupAuthStateListener() {
     onAuthStateChanged(async (user) => {
       this.currentUser = user;
+      this.updateAuthUI(user);
+      if (!user || !navigator.onLine) return;
 
-      if (user) {
-        // Load user settings from Firestore
-        try {
-          const cloudSettings = await getUserSettings(user.uid);
+      const revision = this.settings.revision;
+      try {
+        const cloudSettings = await getUserSettings(user.uid);
+        if (this.currentUser !== user) return;
+        if (this.settings.revision === revision) {
           if (cloudSettings) {
-            // Merge cloud settings with local settings (use correct key)
-            const localSettings = JSON.parse(
-              localStorage.getItem("booksWithMusic-settings") || "{}",
-            );
-            const mergedSettings = { ...localSettings, ...cloudSettings };
-            localStorage.setItem("booksWithMusic-settings", JSON.stringify(mergedSettings));
-
-            // Apply settings if settings UI is initialized
-            if (this.settings && this.settings.applySettings) {
-              this.settings.loadSettings(); // Reload settings from storage
-              this.settings.applySettings();
-            }
+            const previousKeywords = this.settings.settings.bookVibeKeywords;
+            this.settings.applyCloudSettings(cloudSettings);
+            this.musicPanel?.applySettings();
+            if (previousKeywords !== this.settings.settings.bookVibeKeywords) this.reader.refreshSoundtrack();
           } else {
-            // No cloud settings, save local settings to cloud
-            const localSettings = localStorage.getItem('booksWithMusic-settings');
-            if (localSettings) {
-                const payload = this.buildSettingsPayload(JSON.parse(localSettings), user);
-                await saveUserSettings(user.uid, payload);
-            }
+            this.settings.syncToFirestore();
           }
-        } catch (error) {
-          console.error("Error loading user settings:", error);
         }
-
-        // Refresh library if on home page (only sync, don't fully reinitialize)
-        if (this.library && !window.location.pathname.includes("reader.html")) {
-          await this.library.loadBooks();
-          this.library.displayBooks();
-        }
+      } catch (error) {
+        console.warn('Could not load synced settings:', error.message);
       }
 
-      // Update UI
-      this.updateAuthUI(user);
+      if (this.currentUser === user && !document.body.classList.contains('reader-page') &&
+          !window.location.pathname.endsWith('reader.html')) {
+        await this.library.loadBooks();
+        this.library.displayBooks();
+      }
     });
-  }
-
-  buildSettingsPayload(settings, user) {
-    if (!user) {
-      return { ...settings };
-    }
-
-    return {
-      ...settings,
-      userEmail: user.email || null,
-    };
   }
 
   setupAuthUI(isReaderPage) {
@@ -248,15 +170,6 @@ class BooksWithMusicApp {
       if (signOutBtn) {
         signOutBtn.addEventListener("click", async () => {
           try {
-            // Save current settings to Firestore before signing out
-            if (this.currentUser) {
-              const settings = JSON.parse(
-                localStorage.getItem("booksWithMusic-settings") || "{}",
-              );
-              const payload = this.buildSettingsPayload(settings, this.currentUser);
-              await saveUserSettings(this.currentUser.uid, payload);
-            }
-
             await signOut();
             this.showToast("Signed out successfully", "success");
 
@@ -351,15 +264,7 @@ class BooksWithMusicApp {
           signOutBtnReader.dataset.handlerAdded = "true";
           signOutBtnReader.addEventListener("click", async () => {
             try {
-              // Save settings before signing out
-              if (this.currentUser) {
-                const settings = JSON.parse(
-                  localStorage.getItem("booksWithMusic-settings") || "{}",
-                );
-                const payload = this.buildSettingsPayload(settings, this.currentUser);
-                await saveUserSettings(this.currentUser.uid, payload);
-              }
-              
+              await this.reader.saveProgress();
               await signOut();
               this.showToast("Signed out successfully", "success");
               
@@ -368,7 +273,7 @@ class BooksWithMusicApp {
               
               // Redirect to home page after sign out from reader
               setTimeout(() => {
-                window.location.href = "/BooksWithMusic/";
+                window.location.href = "./";
               }, 500);
             } catch (error) {
               console.error("Sign-out error:", error);
@@ -431,37 +336,19 @@ class BooksWithMusicApp {
         this.showLibrary();
       }
     });
-
-    // Book selection (on home page)
-    if (this.library && this.library.on) {
-      this.library.on("bookSelected", (bookId) => {
-        this.showReader(bookId);
-      });
-    }
   }
 
-  async showReader(bookId) {
-    try {
-      await this.reader.openBook(bookId);
-    } catch (error) {
-      console.error("Error opening book:", error);
-      alert("Failed to open book: " + error.message);
-    }
-  }
-
-  showLibrary() {
-    // Use correct path for GitHub Pages
-    window.location.href = "/BooksWithMusic/";
+  async showLibrary() {
+    await this.reader.saveProgress();
+    window.location.href = './';
   }
 
   async registerServiceWorker() {
     // Register service worker for offline support
-    if ("serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator && navigator.onLine) {
       try {
         const hadController = Boolean(navigator.serviceWorker.controller);
-        // Use correct path for GitHub Pages (with repo name in URL)
-        const swPath = "/BooksWithMusic/service-worker.js";
-        const registration = await navigator.serviceWorker.register(swPath);
+        const registration = await navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' });
 
         navigator.serviceWorker.addEventListener('message', (event) => {
           if (!hadController) return; // Ignore first install
@@ -472,7 +359,7 @@ class BooksWithMusicApp {
 
         // Ask browser to check for updated service worker script periodically.
         setInterval(() => {
-          registration.update();
+          if (navigator.onLine) registration.update().catch(() => {});
         }, 30 * 60 * 1000);
         
       } catch (error) {

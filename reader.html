@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="BooksWithMusic">
     
-    <link rel="stylesheet" href="styles.css?v=v20261226-reader-width">
+    <link rel="stylesheet" href="styles.css?v=v20261226-1230">
 </head>
 <body>
     <div id="reader-view">
@@ -94,7 +94,7 @@
         <div class="music-header">
             <h3>Music</h3>
             <div id="playback-source-status" class="playback-source-status status-info">
-                Freesound selected - ready
+                Built-in soundtrack
             </div>
         </div>
 
@@ -127,211 +127,36 @@
         </div>
     </div>
 
-    <!-- Music Settings Panel (separate from music player) -->
     <div id="music-settings-panel" class="music-settings-panel">
         <div class="settings-header">
             <h3>Music Settings</h3>
         </div>
-
         <div class="settings-content">
-            <!-- Two Column Layout -->
-            <div class="settings-two-column">
-                <!-- Left Column: Music Controls & Behavior -->
-                <div class="settings-column">
-                    <h4 class="settings-section-title">Music Controls</h4>
-
-                    <div class="setting-group">
-                        <label for="music-enabled-panel">
-                            <input type="checkbox" id="music-enabled-panel" checked>
-                            Enable Background Music
-                        </label>
-                    </div>
-
-                    <div class="setting-group">
-                        <label for="auto-play-panel">
-                            <input type="checkbox" id="auto-play-panel">
-                            Auto-play Music
-                        </label>
-                    </div>
-
-                    <div class="setting-group">
-                        <label for="page-based-music-switch">
-                            <input type="checkbox" id="page-based-music-switch" checked>
-                            Dynamic Page-Based Switching (auto mood shifts)
-                        </label>
-                        <small class="music-setting-explanation">
-                            Switches tracks when the story's mood changes mid-chapter.
-                        </small>
-                    </div>
-
-                    <div class="setting-group" data-music-provider="spotify">
-                        <label for="instrumental-only">
-                            <input type="checkbox" id="instrumental-only" checked>
-                            Background Music Only (instrumental/ambient)
-                        </label>
-                        <small class="music-setting-explanation">
-                            Filters out tracks with vocals for distraction-free reading.
-                        </small>
-                    </div>
-
-                    <div class="setting-group">
-                        <label for="verbose-logging">
-                            <input type="checkbox" id="verbose-logging" checked>
-                            Detailed Music Logs (Console)
-                        </label>
-                        <small class="music-setting-explanation">
-                            Show detailed analysis in browser console. Disable for cleaner logs.
-                        </small>
-                    </div>
-
-                    <div class="setting-group">
-                        <label for="show-track-info">
-                            <input type="checkbox" id="show-track-info">
-                            Show Track Details
-                        </label>
-                        <small class="music-setting-explanation">
-                            Display why each track was chosen, its genre, energy level, and intended mood/scene.
-                        </small>
-                    </div>
-
-                    <h4 class="settings-section-title">Music Source</h4>
-
-                    <div class="setting-group">
-                        <label for="music-source-select">Music Provider</label>
-                        <select id="music-source-select" class="music-source-select">
-                            <option value="acoustic">Acoustic (built-in, no account)</option>
-                            <option value="freesound">🆓 Freesound (Free, CC0)</option>
-                            <option value="spotify">🎶 Spotify (Premium Required)</option>
-                        </select>
-                        <small class="music-setting-explanation">
-                            Acoustic: Original medieval-inspired guitar, no music-service login; changing to or from Acoustic reloads this reader.<br>
-                            Freesound: Free, offline-capable, embedded player<br>
-                            Spotify: 100M+ tracks, requires Premium, external player
-                        </small>
-                    </div>
-
-                    <div id="spotify-auth-section" class="setting-group" style="display: none;" data-music-provider="spotify">
-                        <button id="spotify-connect-btn" class="btn btn-primary">
-                            <span class="icon">🔐</span> Connect Spotify
-                        </button>
-                        <button id="spotify-disconnect-btn" class="btn btn-secondary" style="display: none;">
-                            <span class="icon">🔓</span> Disconnect Spotify
-                        </button>
-                        <div id="spotify-status" class="spotify-status">
-                            <span id="spotify-status-text">Not connected</span>
-                        </div>
-                        <small class="music-setting-explanation">
-                            ⚠️ Requires Spotify Premium and active device (desktop/mobile/web player)
-                        </small>
-                    </div>
-
-                    <h4 class="settings-section-title">Playlist Settings</h4>
-
-                    <div class="setting-group" data-music-provider="spotify">
-                        <label for="max-energy-level">
-                            Maximum Energy Level (1=calm, 5=intense)
-                        </label>
-                        <input type="range" id="max-energy-level" min="1" max="5" step="1" value="3">
-                        <span id="max-energy-value">3 (Moderate)</span>
-                        <small class="music-setting-explanation">
-                            Lower = more peaceful, higher = more epic/intense allowed.
-                        </small>
-                    </div>
-
-                    <div class="setting-group">
-                        <label for="songs-per-chapter">
-                            Songs per Chapter
-                        </label>
-                        <input type="range" id="songs-per-chapter" min="1" max="20" step="1" value="5">
-                        <span id="songs-per-chapter-value">5 songs</span>
-                        <small class="music-setting-explanation">
-                            ℹ️ Songs are weighted by mood match: Best matches play more often, ensuring variety while staying true to the chapter's atmosphere.
-                        </small>
-                    </div>
-
-                    <div class="setting-group">
-                        <label for="min-songs-per-pages">
-                            Minimum Songs per Pages
-                        </label>
-                        <input type="range" id="min-songs-per-pages" min="1" max="10" step="1" value="1">
-                        <span id="min-songs-per-pages-value">1 song per 1 page</span>
-                        <small class="music-setting-explanation">
-                            Longer chapters get more songs automatically.
-                        </small>
-                    </div>
-
-                    <div class="setting-group" data-music-provider="freesound">
-                        <label for="crossfade-duration-panel">Crossfade Duration</label>
-                        <input type="range" id="crossfade-duration-panel" min="1" max="10" value="3">
-                        <span id="crossfade-value-panel">3s</span>
-                        <small class="music-setting-explanation">
-                            Longer for seamless flow, shorter for distinct changes.
-                        </small>
-                    </div>
-                </div>
-
-                <!-- Right Column: Music Customization & API -->
-                <div class="settings-column">
-                    <h4 class="settings-section-title">Music Customization</h4>
-
-                    <div class="setting-group">
-                        <label for="book-vibe-keywords">
-                            Book Vibe Keywords <small class="label-hint">(comma-separated)</small>
-                        </label>
-                        <input type="text" id="book-vibe-keywords" placeholder="e.g., fantasy, epic, orchestral, cinematic">
-                        
-                        <!-- Auto-detected keywords display -->
-                        <div id="auto-detected-keywords" class="auto-detected-keywords hidden">
-                            <small class="auto-detected-label">📚 Auto-detected from book:</small>
-                            <div id="auto-detected-keywords-list" class="auto-detected-list"></div>
-                        </div>
-                        
-                        <small class="music-setting-explanation">
-                            🎭 <strong>Influence the entire book's musical atmosphere!</strong><br>
-                            Add keywords to shape music selection across all chapters. Examples: "fantasy, epic" for high fantasy, "noir, jazz" for detective stories, "ambient, space" for sci-fi.<br>
-                            <span class="setting-note">Leave empty to use auto-detected keywords shown above. Enter your own to override.</span>
-                        </small>
-                        <button id="apply-book-vibe" class="btn btn-primary save-key-button">Apply & Reanalyze</button>
-                    </div>
-
-                    <h4 class="settings-section-title">Music API</h4>
-
-                    <div class="setting-group" data-music-provider="freesound">
-                        <label for="freesound-key-panel">Freesound API Key</label>
-                        <input type="text" id="freesound-key-panel" placeholder="Enter your API key">
-                        <button id="save-freesound-key-panel" class="btn btn-primary save-key-button">Save Key</button>
-                        
-                        <!-- Backup key status message -->
-                        <div id="backup-key-status" class="backup-key-status hidden">
-                            <div class="backup-key-status-text">
-                                ✅ <strong>Currently using backup key</strong> — No need to add your own!
-                            </div>
-                            <small class="backup-key-status-note">
-                                The app is using a built-in backup API key. Music will work without adding your own key.
-                            </small>
-                        </div>
-                        
-                        <div id="freesound-key-help" class="freesound-key-help">
-                            <strong class="freesound-key-help-title">How to get a free Freesound API key:</strong>
-                            <ol>
-                                <li>Visit <a href="https://freesound.org/apiv2/apply/" target="_blank" rel="noopener">freesound.org/apiv2/apply</a></li>
-                                <li>Create a free Freesound account (or sign in)</li>
-                                <li>Fill out the API application form</li>
-                                <li>You'll receive your API key instantly</li>
-                                <li>Paste the key above and click "Save Key"</li>
-                            </ol>
-                            <small class="freesound-key-help-note">
-                                ℹ️ Freesound is a free, community-driven database of Creative Commons licensed sounds. 
-                                The API key is completely free and allows you to access thousands of high-quality music tracks.
-                            </small>
-                        </div>
-                    </div>
-                </div>
+            <div class="setting-group">
+                <label><input type="checkbox" id="music-enabled-panel" checked> Enable background music</label>
             </div>
+            <div class="setting-group">
+                <label><input type="checkbox" id="auto-play-panel"> Start music when I interact with the reader</label>
+            </div>
+            <div class="setting-group">
+                <label><input type="checkbox" id="page-based-music-switch" checked> Follow scene changes</label>
+            </div>
+            <div class="setting-group">
+                <label><input type="checkbox" id="show-track-info"> Show track details</label>
+            </div>
+            <div class="setting-group">
+                <label for="crossfade-duration-panel">Crossfade</label>
+                <input type="range" id="crossfade-duration-panel" min="1" max="10" value="3">
+                <span id="crossfade-value-panel">3s</span>
+            </div>
+            <form id="book-vibe-form" class="setting-group">
+                <label for="book-vibe-keywords">Book mood keywords</label>
+                <input type="text" id="book-vibe-keywords">
+                <button type="submit" class="btn btn-secondary">Apply</button>
+            </form>
         </div>
     </div>
 
-    <!-- Settings Panel -->
     <div id="settings-panel" class="settings-panel">
         <div class="settings-header">
             <h3>Settings</h3>
@@ -506,19 +331,20 @@
     <div id="toast-container" class="toast-container"></div>
 
     <!-- Load TextLayoutEngine first (non-module script) -->
-    <script src="js/core/text-layout-engine.js?v=v20261226-reader-width"></script>
+    <script src="js/core/text-layout-engine.js?v=v20261226-1230"></script>
 
     <script type="importmap">
         {
             "imports": {
-                "./js/core/acoustic-catalog.js": "./js/core/acoustic-catalog.js?v=v20261226-reader-width",
-                "./js/ui/reader.js": "./js/ui/reader.js?v=v20261226-reader-width",
-                "./js/ui/settings.js": "./js/ui/settings.js?v=v20261226-reader-width"
+                "./js/core/acoustic-catalog.js": "./js/core/acoustic-catalog.js?v=v20261226-1230",
+                "./js/ui/music-panel.js": "./js/ui/music-panel.js?v=v20261226-1230",
+                "./js/ui/reader.js": "./js/ui/reader.js?v=v20261226-1230",
+                "./js/ui/settings.js": "./js/ui/settings.js?v=v20261226-1230"
             }
         }
     </script>
 
     <!-- Then load app modules -->
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/main.js?v=v20261226-1230"></script>
 </body>
 </html>

@@ -1,8 +1,7 @@
 import { stripNarrativeMarkup } from '../core/narrative-text.js';
 import { ACOUSTIC_TRACKS, planAcousticCues } from '../core/acoustic-catalog.js';
-import { EPUBParser } from '../core/epub-parser.js';
+import { parseEpubBlocks } from '../core/epub-blocks.js';
 import { MusicManager } from '../core/music-manager.js';
-import { SpotifyMusicManager } from '../core/spotify-music-manager.js';
 import { MoodProcessor } from '../core/mood-processor.js';
 import { saveBookProgress } from '../storage/firestore-storage.js';
 import { auth } from '../config/firebase-config.js';
@@ -16,25 +15,14 @@ import { auth } from '../config/firebase-config.js';
 export class ReaderUI {
   constructor(db) {
     this.db = db;
-    this.parser = new EPUBParser();
     this.moodProcessor = new MoodProcessor();
     
-    // Initialize the appropriate music manager based on source
-    const musicSource = localStorage.getItem('music_source') || 'freesound';
-    if (musicSource === 'spotify') {
-      this.musicManager = new SpotifyMusicManager();
-      console.log('🎵 Using Spotify Music Manager');
-    } else {
-      this.musicManager = new MusicManager(db);
-      console.log('🎵 Using Freesound Music Manager');
-    }
-    
+    this.musicManager = new MusicManager();
+
     this.currentBook = null;
     this.currentChapterIndex = 0;
     this.chapters = [];
-    this.currentPage = 1;
     this.currentPageInChapter = 1;
-    this.totalPages = 0;
     this.pagesPerChapter = {}; // Object, not array
     
     // New page-based system
@@ -54,7 +42,10 @@ export class ReaderUI {
     this._chapterLayoutToken = 0;
 
     this._scrollUpdateTimer = null;
-    this._progressSaveTimer = null;
+    this._bookPageCount = 0;
+    this._pageCountGeneration = 0;
+    this._savedProgress = null;
+    this._progressSave = Promise.resolve();
     this._viewportResizeTimer = null;
     this._fullscreenReflowTimer = null;
     this._lastViewportSnapshot = null;
@@ -388,52 +379,6 @@ export class ReaderUI {
     return false;
   }
 
-  async openBook(bookId) {
-    try {
-      this.showLoading('Loading book...');
-      
-      const book = await this.db.getBook(bookId);
-      if (!book) {
-        throw new Error('Book not found in database');
-      }
-
-      // Parse EPUB
-      const parsed = await this.parser.parse(book.data);
-      
-      // Check if book has been analyzed
-      let analysis = await this.db.getAnalysis(bookId);
-      if (!analysis) {
-        const bookForAnalysis = { id: bookId, title: book.title, chapters: parsed.chapters };
-        analysis = await this.aiProcessor.analyzeBook(bookForAnalysis);
-        await this.db.saveAnalysis(bookId, analysis);
-      }
-      
-      // Store book data in sessionStorage for reader page
-      const bookDataForSession = {
-        id: book.id,
-        title: book.title,
-        author: book.author,
-        currentChapter: book.currentChapter || 0,
-        currentPageInChapter: book.currentPageInChapter || 1,
-        chapters: parsed.chapters,
-        images: book.images // Store images for reader
-      };
-      
-      sessionStorage.setItem('currentBook', JSON.stringify(bookDataForSession));
-
-      this.hideLoading();
-      
-      // Navigate to reader page
-      window.location.href = '/reader.html';
-      
-    } catch (error) {
-      console.error(' Error opening book:', error);
-      this.hideLoading();
-      this.showToast('Error opening book: ' + error.message, 'error');
-      throw error; // Re-throw so main.js can handle it
-    }
-  }
-
   async initializeReader() {
     const bookId = sessionStorage.getItem('currentBookId');
     
@@ -462,81 +407,12 @@ export class ReaderUI {
       this.currentBook = { id: book.id, title: book.title, author: book.author };
       this.chapters = book.chapters;
 
-      // Prefer the most recently saved progress from IndexedDB or Firestore
-      let persistedProgress = null;
-      try {
-        persistedProgress = await this.db.getBook(book.id);
-        if (persistedProgress) {
-          const nestedProgress = (persistedProgress.progress && typeof persistedProgress.progress === 'object')
-            ? persistedProgress.progress
-            : null;
-          const resumeChapter = Number.isFinite(Number(persistedProgress.currentChapter))
-            ? Number(persistedProgress.currentChapter)
-            : Number.isFinite(Number(nestedProgress?.currentChapter))
-              ? Number(nestedProgress.currentChapter)
-              : 0;
-          const resumePage = Number.isFinite(Number(persistedProgress.currentPageInChapter))
-            ? Number(persistedProgress.currentPageInChapter)
-            : Number.isFinite(Number(nestedProgress?.currentPageInChapter))
-              ? Number(nestedProgress.currentPageInChapter)
-              : 1;
-          const resumeProgress = Number.isFinite(Number(nestedProgress?.progress))
-            ? Number(nestedProgress.progress)
-            : Number.isFinite(Number(persistedProgress.progress))
-              ? Number(persistedProgress.progress)
-              : 0;
-
-          console.log(
-            `📖 Resuming "${book.title}" at chapter ${Math.max(0, Math.floor(resumeChapter)) + 1}, ` +
-            `page ${Math.max(1, Math.floor(resumePage))} (${resumeProgress.toFixed(1)}%)`
-          );
-        }
-      } catch (error) {
-        console.error('❌ Failed to load progress from IndexedDB:', error);
-      }
-
-      const persistedNestedProgress = (persistedProgress?.progress && typeof persistedProgress.progress === 'object')
-        ? persistedProgress.progress
-        : null;
-      const bookNestedProgress = (book?.progress && typeof book.progress === 'object')
-        ? book.progress
-        : null;
-
-      this.currentChapterIndex =
-        (Number.isFinite(Number(persistedProgress?.currentChapter))
-          ? Number(persistedProgress.currentChapter)
-          : Number.isFinite(Number(persistedNestedProgress?.currentChapter))
-            ? Number(persistedNestedProgress.currentChapter)
-            : Number.isFinite(Number(book?.currentChapter))
-              ? Number(book.currentChapter)
-              : Number.isFinite(Number(bookNestedProgress?.currentChapter))
-                ? Number(bookNestedProgress.currentChapter)
-                : 0);
-      
-      // Use saved page number (will be corrected after pagination if block position exists)
-      this.currentPageInChapter =
-        (Number.isFinite(Number(persistedProgress?.currentPageInChapter))
-          ? Number(persistedProgress.currentPageInChapter)
-          : Number.isFinite(Number(persistedNestedProgress?.currentPageInChapter))
-            ? Number(persistedNestedProgress.currentPageInChapter)
-            : Number.isFinite(Number(book?.currentPageInChapter))
-              ? Number(book.currentPageInChapter)
-              : Number.isFinite(Number(bookNestedProgress?.currentPageInChapter))
-                ? Number(bookNestedProgress.currentPageInChapter)
-                : 1);
-
-      this.currentChapterIndex = Math.max(
-        0,
-        Math.min(this.chapters.length - 1, Math.floor(this.currentChapterIndex))
-      );
-      this.currentPageInChapter = Math.max(1, Math.floor(this.currentPageInChapter));
-
-      this.pagesPerChapter = {};
-      this.currentPage = 1;
-      this.totalPages = 0;
-      
-      // Clear any cached pages to force re-split with current settings
-      this.chapterPages = {};
+      const stored = book.progress && typeof book.progress === 'object' ? book.progress : {};
+      this.lastKnownProgress = Number(stored.progress ?? book.progress) || 0;
+      const chapter = Number(book.currentChapter ?? stored.currentChapter);
+      const page = Number(book.currentPageInChapter ?? stored.currentPageInChapter);
+      this.currentChapterIndex = Math.max(0, Math.min(this.chapters.length - 1, Math.floor(chapter) || 0));
+      this.currentPageInChapter = Math.max(1, Math.floor(page) || 1);
 
       // Update document title with book name
       document.title = `${book.title} - BooksWithMusic`;
@@ -547,32 +423,34 @@ export class ReaderUI {
       this.setupEventListeners();
       
       // Load the chapter (this will paginate it and restore position)
-      await this.loadChapter(this.currentChapterIndex, { pageInChapter: this.currentPageInChapter, preservePage: true });
+      await this.loadChapter(this.currentChapterIndex, {
+        pageInChapter: this.currentPageInChapter,
+        preservePage: true,
+        readingAnchor: book.readingAnchor ?? stored.readingAnchor
+      });
 
       // Clear initialization flag - now settings changes will trigger re-pagination
       this._isInitializing = false;
 
-      // Initialize music in the background
-      this._musicInitPromise = this.musicManager
-        .initialize(book.id, this.chapters)
-        .then(async () => {
-          await this._analyzeChapterSections(this.currentChapterIndex);
-          // After music is initialized, trigger music for the current chapter
-          if (this.musicManager && this.currentChapterIndex >= 0) {
-            this.musicManager.onChapterChange(
-              this.currentChapterIndex,
-              this.currentPageInChapter,
-              this.currentChapterShiftPoints
-            );
-          }
-        })
-        .catch((e) => console.warn('Music init failed:', e));
-      
+      this.refreshSoundtrack();
     } catch (error) {
       console.error(' Reader init failed:', error);
       alert('Failed to load book: ' + error.message);
-      window.location.href = '/';
+      window.location.href = './';
     }
+  }
+
+  refreshSoundtrack() {
+    if (!this.currentBook) return;
+    const request = this.musicManager.initialize(this.currentBook.id, this.chapters)
+      .then(async () => {
+        if (request !== this._musicInitPromise) return;
+        await this._analyzeChapterSections(this.currentChapterIndex);
+        if (request !== this._musicInitPromise) return;
+        this._refreshAcousticAfterLayoutChange();
+      })
+      .catch(error => console.warn('Could not load the soundtrack:', error));
+    this._musicInitPromise = request;
   }
 
   renderChapterList() {
@@ -962,12 +840,12 @@ export class ReaderUI {
       }
       
       // Settings that affect pagination
-      const paginationAffectingChanges = ['fontSize', 'lineHeight', 'fontFamily', 'textAlign', 'pageWidth', 'textWidth', 'pageDensity', 'calibration'];
+      const paginationAffectingChanges = ['fontSize', 'lineHeight', 'fontFamily', 'textAlign', 'pageWidth', 'textWidth', 'pageDensity', 'calibration', 'cloudSettings'];
       
       if (paginationAffectingChanges.includes(reason)) {
         // Clear layout engine cache when font settings change
         await this._repaginateCurrentChapterPreservePosition({
-          clearLayoutCache: ['fontSize', 'fontFamily'].includes(reason)
+          clearLayoutCache: ['fontSize', 'fontFamily', 'cloudSettings'].includes(reason)
         });
       }
     });
@@ -1041,6 +919,9 @@ export class ReaderUI {
     const readingAnchor = this._readingAnchor ?? this._getReadingAnchor();
     this.chapterPages = {};
     this.chapterPageData = {};
+    this.pagesPerChapter = {};
+    this._bookPageCount = 0;
+    this._pageCountGeneration++;
 
     const layoutToken = this._chapterLayoutToken + 1;
     this._repaginationPromise = this.loadChapter(chapterIndex, {
@@ -1177,7 +1058,7 @@ export class ReaderUI {
    * Split chapter content into pages using deterministic line-based layout
    * GUARANTEED NO OVERFLOW - lines are pre-measured to fit exactly
    */
-  splitChapterIntoPages(chapterContent, chapterTitle) {
+  splitChapterIntoPages(chapterContent) {
     try {
       // Initialize layout engine if not already done
       if (!this.layoutEngine) {
@@ -1188,39 +1069,11 @@ export class ReaderUI {
         this.layoutEngine = new TextLayoutEngine();
       }
       
-      // Get layout dimensions from DOM (page structure must exist)
       const dimensions = this._getLayoutDimensions();
-      const { textWidth, maxLinesPerPage, fontSize, fontFamily, lineHeight } = dimensions;
-      
-      // Validate
-      if (maxLinesPerPage < 5) {
-        console.error('❌ Not enough space for content');
-        return ['<div class="page-lines"><p>Error: Screen too small for proper text layout</p></div>'];
-      }
-      
-      // Parse HTML content into structured blocks
-      const contentBlocks = this._parseContentToBlocks(chapterContent, chapterTitle);
-      
-      // Layout blocks into pages using the engine
-      const pageData = this.layoutEngine.layoutIntoPages(
-        contentBlocks,
-        textWidth,
-        maxLinesPerPage,
-        fontSize,
-        fontFamily,
-        lineHeight
-      );
-      
-      // Convert page data to HTML
-      const pages = pageData.map((page, index) => {
-        const html = this.layoutEngine.pageToHTML(page);
-        return html;
-      });
-      
-      // Store page data for position tracking
-      this.chapterPageData = this.chapterPageData || {};
+      const pageData = this._layoutChapter(chapterContent, dimensions);
+      const pages = pageData.map(page => this.layoutEngine.pageToHTML(page));
       this.chapterPageData[this.currentChapterIndex] = pageData;
-      
+      this._startBookPageCount(dimensions);
       return pages.length > 0 ? pages : ['<div class="page-lines"><p>Empty chapter</p></div>'];
       
     } catch (error) {
@@ -1230,48 +1083,34 @@ export class ReaderUI {
     }
   }
 
-  /**
-   * Parse HTML content into structured content blocks
-   */
-  _parseContentToBlocks(chapterContent, chapterTitle) {
-    const blocks = [];
-    const seenTexts = new Set(); // Track text we've already added to avoid duplicates
-    
-    // Parse HTML to extract elements
-    const tempDiv = document.createElement('div');
-    tempDiv.innerHTML = chapterContent;
-    
-    // Get all content elements
-    const elements = tempDiv.querySelectorAll('p, h1, h2, h3, h4, h5, h6, div, section, article, blockquote, pre, hr');
+  _layoutChapter(content, { textWidth, maxLinesPerPage, fontSize, fontFamily, lineHeight }) {
+    return this.layoutEngine.layoutIntoPages(
+      parseEpubBlocks(content), textWidth, maxLinesPerPage, fontSize, fontFamily, lineHeight
+    );
+  }
 
-    for (const element of elements) {
-      const tagName = element.tagName.toLowerCase();
-      if (tagName === 'hr') {
-        blocks.push({ type: 'break' });
-        continue;
+  async _startBookPageCount(dimensions) {
+    if (this._bookPageCount || this._countingPages === this._pageCountGeneration) return;
+    const generation = this._pageCountGeneration;
+    this._countingPages = generation;
+    try {
+      for (const [index, chapter] of this.chapters.entries()) {
+        if (this.pagesPerChapter[index]) continue;
+        // Keep the first page and controls responsive while counting a long book.
+        await new Promise(resolve => setTimeout(resolve, 0));
+        if (generation !== this._pageCountGeneration) return;
+        if (!this.pagesPerChapter[index]) {
+          this.pagesPerChapter[index] = this._layoutChapter(chapter.content, dimensions).length;
+        }
       }
-      if (element.querySelector('p, h1, h2, h3, h4, h5, h6, div, section, article, blockquote, pre, hr')) {
-        continue;
-      }
-      if (!element.textContent.trim()) continue;
-
-      const textElement = element.cloneNode(true);
-      textElement.querySelectorAll('br').forEach(br => br.replaceWith(document.createTextNode('\u2028')));
-      const separator = tagName === 'pre' ? /[\u2028\n]/ : '\u2028';
-      const text = textElement.textContent.split(separator)
-        .map(segment => segment.replace(/\s+/g, ' ').trim()).join('\n').trim();
-      if (!text) continue;
-
-      const type = /^h[1-6]$/.test(tagName) ? tagName : 'p';
-      if (type !== 'p') {
-        const textKey = `${type}:${text.toLowerCase()}`;
-        if (seenTexts.has(textKey)) continue;
-        seenTexts.add(textKey);
-      }
-      blocks.push({ type, text, htmlTag: type });
+      this._bookPageCount = this.chapters.reduce((sum, _, index) => sum + this.pagesPerChapter[index], 0);
+      this.updatePageIndicator();
+      this.saveProgress();
+    } catch (error) {
+      console.error('Could not count the book pages:', error);
+    } finally {
+      if (this._countingPages === generation) this._countingPages = null;
     }
-
-    return blocks;
   }
 
   /**
@@ -1429,10 +1268,7 @@ export class ReaderUI {
 
       // Check if we already have pages for this chapter
       if (!this.chapterPages[index]) {
-        this.chapterPages[index] = this.splitChapterIntoPages(
-          chapter.content,
-          chapter.title
-        );
+        this.chapterPages[index] = this.splitChapterIntoPages(chapter.content);
       }
       
       // Update pages count
@@ -1465,8 +1301,6 @@ export class ReaderUI {
       // Update navigation buttons
       this._updateNavButtons();
 
-      this.currentPage = this.calculateCurrentPageNumber();
-      this.totalPages = this.calculateTotalPages();
       this.updatePageIndicator();
 
       const progressSave = this.saveProgress();
@@ -1632,24 +1466,15 @@ export class ReaderUI {
         : stripNarrativeMarkup(html);
     });
     const totalPages = pageTexts.length;
-    const settings = JSON.parse(localStorage.getItem('booksWithMusic-settings') || '{}');
     
     // Get chapter mood from music manager
     const chapterAnalysis = this.musicManager?.getChapterAnalysis(chapterIndex);
     const chapterMood = chapterAnalysis?.primaryMood || 'peaceful';
 
-    // Keep shift density aligned with music settings (same intent as Spotify track count),
-    // instead of a fixed max of 5 shifts for every chapter.
-    const songsPerChapter = Math.max(1, Math.min(20, Math.floor(Number(settings.songsPerChapter) || 5)));
-    const minSongsPerPages = Math.max(1, Math.min(10, Math.floor(Number(settings.minSongsPerPages) || 1)));
-    const minTracksForPages = Math.ceil(totalPages / minSongsPerPages);
-    const desiredTrackCount = Math.min(20, Math.max(songsPerChapter, minTracksForPages));
-    const maxShifts = Math.max(0, desiredTrackCount - 1);
-    
+    const maxShifts = Math.min(19, Math.max(0, totalPages - 1));
     this.currentChapterShiftPoints = this.moodProcessor.analyzeRenderedPages(pageTexts, chapterMood, maxShifts);
     const [openingPage] = this.currentChapterShiftPoints.sections;
-    if (chapterIndex === this.currentChapterIndex && openingPage && chapterAnalysis &&
-        this.musicManager.getMusicSource?.() === 'acoustic') {
+    if (chapterIndex === this.currentChapterIndex && openingPage && chapterAnalysis) {
       // Reflow uses the same recent-chapter snapshot as the initial plan.
       const isNewVisit = this.acousticChapterVisit?.chapterIndex !== chapterIndex;
       const previousChapters = this.acousticChapterHistory.filter(entry => entry.chapterIndex !== chapterIndex);
@@ -1668,7 +1493,7 @@ export class ReaderUI {
 
   _refreshAcousticAfterLayoutChange() {
     const manager = this.musicManager;
-    if (manager?.getMusicSource?.() !== 'acoustic' || !manager.getChapterAnalysis(this.currentChapterIndex)) return;
+    if (!manager.getChapterAnalysis(this.currentChapterIndex)) return;
     manager.onChapterChange(this.currentChapterIndex, this.currentPageInChapter, this.currentChapterShiftPoints);
   }
 
@@ -1772,173 +1597,36 @@ export class ReaderUI {
   }
 
   _notifyPageChange(oldPage, newPage) {
-    // Check if page-based music switching is enabled in settings
-    const settings = JSON.parse(localStorage.getItem('booksWithMusic-settings') || '{}');
-    const pageBasedMusicSwitch = settings.pageBasedMusicSwitch !== false; // Default true
-    
-    if (!pageBasedMusicSwitch) {
-      return; // User disabled this feature
-    }
-    
-    // Check if this page is a shift point and normalize transition context.
-    // This keeps first-shift logs consistent with chapter opening mood.
-    const shiftInfo = this._getNormalizedShiftInfoForPage(newPage);
-    
-    // Emit page change event that music panel can listen to
-    if (this.musicManager) {
-      if (typeof this.musicManager.onPageChange === 'function') {
-        Promise.resolve(
-          this.musicManager.onPageChange(this.currentChapterIndex, newPage)
-        ).catch((error) => {
-          console.error('❌ Failed to sync music manager page context:', error);
-        });
-      }
-
-      const event = new CustomEvent('reader:pageChanged', {
-        detail: {
-          chapterIndex: this.currentChapterIndex,
-          oldPage,
-          newPage,
-          totalPagesInChapter: this.pagesPerChapter[this.currentChapterIndex] || 1,
-          shiftInfo, // Information about mood shift at this page
-          allShiftPoints: this.currentChapterShiftPoints?.shiftPoints || [],
-          direction: newPage > oldPage ? 'forward' : 'backward'
-        }
-      });
-      window.dispatchEvent(event);
-    }
-  }
-
-  _getNormalizedShiftInfoForPage(pageInChapter) {
-    const shiftPoints = Array.isArray(this.currentChapterShiftPoints?.shiftPoints)
-      ? this.currentChapterShiftPoints.shiftPoints.slice()
-      : [];
-    if (shiftPoints.length === 0) {
-      return null;
-    }
-
-    const sorted = shiftPoints.sort((a, b) => {
-      const pageA = Number(a?.pageInChapter ?? a?.page ?? Number.MAX_SAFE_INTEGER);
-      const pageB = Number(b?.pageInChapter ?? b?.page ?? Number.MAX_SAFE_INTEGER);
-      return pageA - pageB;
-    });
-
-    const targetShift = sorted.find((shift) => {
-      const shiftPage = Number(shift?.pageInChapter ?? shift?.page ?? NaN);
-      return Number.isFinite(shiftPage) && shiftPage === pageInChapter;
-    });
-    if (!targetShift) {
-      return null;
-    }
-
-    const chapterMappingMood = this.musicManager?.getMappingForChapter?.(this.currentChapterIndex)?.mood;
-    const chapterAnalysisMood = this.musicManager?.getChapterAnalysis?.(this.currentChapterIndex)?.primaryMood;
-    let previousMood = chapterMappingMood || chapterAnalysisMood || targetShift.fromMood || targetShift.mood || targetShift.toMood || 'peaceful';
-
-    for (const shift of sorted) {
-      const shiftPage = Number(shift?.pageInChapter ?? shift?.page ?? NaN);
-      if (!Number.isFinite(shiftPage) || shiftPage >= pageInChapter) {
-        break;
-      }
-      previousMood = shift?.toMood || shift?.mood || shift?.fromMood || previousMood;
-    }
-
-    const toMood = targetShift?.toMood || targetShift?.mood || previousMood;
-
-    return {
-      ...targetShift,
-      page: Number(targetShift?.pageInChapter ?? targetShift?.page ?? pageInChapter),
-      pageInChapter: Number(targetShift?.pageInChapter ?? targetShift?.page ?? pageInChapter),
-      fromMood: previousMood,
-      toMood,
-      mood: toMood
-    };
-  }
-
-  calculateCurrentPageNumber() {
-    let pageNumber = 1;
-    // Add pages from previous chapters
-    for (let i = 0; i < this.currentChapterIndex; i++) {
-      pageNumber += (this.pagesPerChapter[i] || 1);
-    }
-    // Add current page within chapter (subtract 1 because we start counting from 1)
-    pageNumber += (this.currentPageInChapter - 1);
-    return pageNumber;
-  }
-
-  calculateTotalPages() {
-    let total = 0;
-    for (let i = 0; i < this.chapters.length; i++) {
-      total += (this.pagesPerChapter[i] || this.getEstimatedPagesForChapter(i));
-    }
-    return total;
-  }
-
-  /**
-   * Get estimated page count from mood analysis or calculate from word count
-   * This uses the same 300 words/page calculation as mood-processor.js
-   */
-  getEstimatedPagesForChapter(chapterIndex) {
-    // Try to get from mood analysis first
-    const analysis = this.musicManager?.getChapterAnalysis(chapterIndex);
-    if (analysis?.estimatedPages) {
-      return analysis.estimatedPages;
-    }
-    
-    // Fallback: calculate from chapter content
-    const chapter = this.chapters[chapterIndex];
-    if (chapter?.content) {
-      const wordCount = chapter.content.split(/\s+/).length;
-      return Math.max(1, Math.ceil(wordCount / 300));
-    }
-    
-    return 1; // Final fallback
+    window.dispatchEvent(new CustomEvent('reader:pageChanged', {
+      detail: { chapterIndex: this.currentChapterIndex, oldPage, newPage }
+    }));
   }
 
   calculateTotalBookPages() {
-    return this.chapters.reduce((total, _chapter, index) => {
-      return total + (this.pagesPerChapter[index] || this.getEstimatedPagesForChapter(index));
-    }, 0);
+    return this._bookPageCount;
   }
 
-  /**
-   * Calculate current page number in the entire book (cumulative across chapters)
-   */
   calculateCurrentBookPage() {
-    let currentBookPage = 0;
-    // Add pages from all previous chapters
-    for (let i = 0; i < this.currentChapterIndex; i++) {
-      currentBookPage += (this.pagesPerChapter[i] || this.getEstimatedPagesForChapter(i));
-    }
-    // Add current page in current chapter
-    currentBookPage += this.currentPageInChapter;
-    return currentBookPage;
+    return this.chapters.slice(0, this.currentChapterIndex).reduce(
+      (sum, _, index) => sum + (this.pagesPerChapter[index] || 0), this.currentPageInChapter
+    );
   }
 
-  /**
-   * Jump to a specific page in the book (absolute page number across all chapters)
-   */
-  jumpToBookPage(targetBookPage) {
-    let cumulativePages = 0;
-    let targetChapter = 0;
-    let targetPageInChapter = 1;
-
-    // Find which chapter and page within that chapter
-    for (let i = 0; i < this.chapters.length; i++) {
-      const chapterPageCount = this.pagesPerChapter[i] || this.getEstimatedPagesForChapter(i);
-      if (cumulativePages + chapterPageCount >= targetBookPage) {
-        targetChapter = i;
-        targetPageInChapter = targetBookPage - cumulativePages;
-        break;
+  async jumpToBookPage(targetBookPage) {
+    if (!Number.isInteger(targetBookPage) || targetBookPage < 1 || targetBookPage > this._bookPageCount) return;
+    let remaining = targetBookPage;
+    for (const index of this.chapters.keys()) {
+      const count = this.pagesPerChapter[index];
+      if (remaining <= count) {
+        if (index === this.currentChapterIndex && remaining !== this.currentPageInChapter) {
+          return this._flipToPage(remaining, remaining > this.currentPageInChapter ? 'next' : 'prev');
+        }
+        if (index !== this.currentChapterIndex) {
+          return this.loadChapter(index, { pageInChapter: remaining, preservePage: true });
+        }
+        return;
       }
-      cumulativePages += chapterPageCount;
-    }
-
-    // Navigate to that location
-    if (targetChapter !== this.currentChapterIndex) {
-      this.loadChapter(targetChapter, { pageInChapter: targetPageInChapter });
-    } else {
-      this.goToPage(targetPageInChapter);
+      remaining -= count;
     }
   }
 
@@ -1946,14 +1634,15 @@ export class ReaderUI {
    * Jump to a specific percentage in the book
    */
   jumpToBookProgress(percentString) {
-    const percent = parseFloat(percentString);
+    const percent = percentString.trim() ? Number(percentString) : NaN;
     if (isNaN(percent) || percent < 0 || percent > 100) {
       this.showToast('Invalid progress value. Please enter 0-100.', 'error');
       return;
     }
 
     const totalPages = this.calculateTotalBookPages();
-    const targetPage = Math.max(1, Math.ceil((percent / 100) * totalPages));
+    if (!totalPages) return;
+    const targetPage = Math.max(1, Math.round((percent / 100) * totalPages));
     this.jumpToBookPage(targetPage);
     this.showToast(`Jumped to ${percent}% (page ${targetPage}/${totalPages})`);
   }
@@ -2016,14 +1705,16 @@ export class ReaderUI {
     const currentBookPage = this.calculateCurrentBookPage();
     const progressPercent = totalBookPages > 0 ? (currentBookPage / totalBookPages) * 100 : 0;
 
-    if (showBookPageCount) {
+    if (showBookPageCount && totalBookPages) {
       lines.push(`<span class="book-page-display clickable-indicator" data-current="${currentBookPage}" data-total="${totalBookPages}" title="Click to jump to a specific page">Book Page: ${currentBookPage} / ${totalBookPages}</span>`);
     }
 
-    if (showBookProgress) {
+    if (showBookProgress && totalBookPages) {
       // Make progress clickable/editable
       lines.push(`<span class="progress-display clickable-indicator" data-progress="${progressPercent.toFixed(1)}" title="Click to jump to a specific progress %">Progress: ${progressPercent.toFixed(1)}%</span>`);
     }
+
+    if ((showBookPageCount || showBookProgress) && !totalBookPages) lines.push('Counting book pages…');
 
     if (showChapterPageCount) {
       lines.push(`Chapter Page: ${this.currentPageInChapter} / ${chapterPages}`);
@@ -2057,49 +1748,33 @@ export class ReaderUI {
     }
   }
 
-  async saveProgress() {
-    try {
-      if (!this.currentBook) {
-        console.error('❌ saveProgress: No currentBook available');
-        return;
-      }
+  saveProgress() {
+    if (!this.currentBook) return Promise.resolve();
+    const bookId = this.currentBook.id;
+    const position = {
+      currentChapter: this.currentChapterIndex,
+      currentPageInChapter: this.currentPageInChapter,
+      readingAnchor: this._readingAnchor ?? null,
+    };
+    if (this._bookPageCount) this.lastKnownProgress = 100 * this.calculateCurrentBookPage() / this._bookPageCount;
+    position.progress = this.lastKnownProgress || 0;
+    const serialized = JSON.stringify(position);
+    if (this._savedProgress === serialized) return this._progressSave;
+    this._savedProgress = serialized;
+    const userId = auth.currentUser?.uid;
+    position.positionUpdatedAt = Date.now();
 
-      const progress = this.totalPages > 0 ? (this.currentPage / this.totalPages) * 100 : 0;
-      
-      const progressData = {
-        currentChapter: this.currentChapterIndex,
-        currentPageInChapter: this.currentPageInChapter,
-        progress: progress
-      };
-      
-      // Save to IndexedDB (always, for offline support and local caching)
-      try {
-        await this.db.updateBook(this.currentBook.id, progressData);
-      } catch (dbError) {
-        console.error('❌ Failed to save progress to IndexedDB:', dbError);
-        console.error('   Book ID:', this.currentBook.id);
-        console.error('   Progress data:', progressData);
-      }
-      
-      // Save to Firestore if user is signed in (for cross-device sync)
-      const userId = auth.currentUser?.uid;
-      if (userId) {
-        try {
-          await saveBookProgress(userId, this.currentBook.id, progressData);
-        } catch (firestoreError) {
-          console.error('❌ Failed to save progress to Firestore:', firestoreError);
-          console.error('   User ID:', userId);
-          console.error('   Book ID:', this.currentBook.id);
-        }
-      }
-
-    } catch (error) {
-      console.error('❌ Critical error in saveProgress:', error);
-      console.error('   Book:', this.currentBook);
-      console.error('   Current chapter:', this.currentChapterIndex);
-      console.error('   Current page:', this.currentPageInChapter);
-      console.error('   Stack trace:', error.stack);
+    // Store locally before navigating away. Cloud writes can remain queued offline.
+    this._progressSave = this.db.saveReadingPosition(bookId, position).catch(error => {
+      if (this._savedProgress === serialized) this._savedProgress = null;
+      console.warn('Could not save the local reading position:', error);
+    });
+    if (userId) {
+      saveBookProgress(userId, bookId, position).catch(error => {
+        console.warn('Could not sync the reading position:', error);
+      });
     }
+    return this._progressSave;
   }
 
   async scrollPage(direction) {
@@ -2157,22 +1832,14 @@ export class ReaderUI {
     // Update page number immediately
     this.currentPageInChapter = targetPage;
     this._readingAnchor = this._getReadingAnchor();
-    this.currentPage = this.calculateCurrentPageNumber();
-    this.totalPages = this.calculateTotalPages();
     this.updatePageIndicator();
     this._updateNavButtons();
     
     // Notify music manager about page change
     this._notifyPageChange(oldPage, targetPage);
     
-    // Save progress (debounced)
-    window.clearTimeout(this._progressSaveTimer);
-    this._progressSaveTimer = window.setTimeout(() => {
-      this.saveProgress().catch((error) => {
-        console.error('❌ Debounced progress save failed:', error);
-      });
-    }, 400);
-    
+    this.saveProgress();
+
     // Wait for animation to complete (700ms)
     await new Promise(resolve => setTimeout(resolve, 700));
     
@@ -2203,14 +1870,6 @@ export class ReaderUI {
       if (this.currentPageInChapter >= currentPagesInChapter) {
         await this.goToNextChapter();
         return;
-      }
-      
-      // Pre-fetch next chapter's music when approaching end of current chapter
-      // (last 3 pages of chapter)
-      if (this.musicManager && 
-          this.musicManager.preFetchNextChapter && 
-          this.currentPageInChapter >= currentPagesInChapter - 3) {
-        this.musicManager.preFetchNextChapter(this.currentChapterIndex);
       }
       
       await this._flipToPage(this.currentPageInChapter + 1, 'next');

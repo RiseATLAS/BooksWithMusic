@@ -15,7 +15,6 @@ import { narrativeIndex, stripNarrativeMarkup } from './narrative-text.js';
  * - API-agnostic: Works with both Freesound and Spotify
  * - Energy levels (1-5) map to Spotify energy (0.0-1.0)
  * - Tempo maps to Spotify BPM ranges
- * - Keywords map to Spotify genres via spotify-mapper.js
  * 
  * AUTO-DETECTS KEYWORDS FROM:
  * - Musical Eras: baroque, classical, romantic, renaissance, jazz

@@ -29,12 +29,9 @@ content = content.replace(
 // Write back
 fs.writeFileSync(SERVICE_WORKER_PATH, content, 'utf8');
 
-const reader = fs.readFileSync(READER_PATH, 'utf8');
-const versionedReader = reader.replace(
-  /((?:\.\/)?(?:styles\.css|js\/(?:core\/(?:acoustic-catalog|text-layout-engine)|ui\/(?:reader|settings))\.js)\?v=)[^"]+/g,
-  `$1${version}`
-);
-fs.writeFileSync(READER_PATH, versionedReader, 'utf8');
+for (const file of [READER_PATH, path.join(__dirname, 'index.html')]) {
+  const html = fs.readFileSync(file, 'utf8');
+  fs.writeFileSync(file, html.replace(/([?]v=)v[\w-]+(?=")/g, `$1${version}`), 'utf8');
+}
 
-console.log(`✅ Updated service-worker.js and the reader's versioned assets to ${version}`);
-console.log(`   Users will be notified to reload on next visit`);
+console.log(`Updated the service worker and page asset versions to ${version}`);
