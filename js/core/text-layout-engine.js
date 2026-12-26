@@ -35,8 +35,8 @@ class TextLayoutEngine {
    * Measure exact pixel width of text with given font
    * Uses DOM element for accurate measurement matching actual rendering
    */
-  measureText(text, fontSize, fontFamily, fontWeight = 'normal') {
-    const cacheKey = `${text}|${fontSize}|${fontFamily}|${fontWeight}`;
+  measureText(text, fontSize, fontFamily, fontWeight = 'normal', fontStyle = 'normal') {
+    const cacheKey = `${text}|${fontSize}|${fontFamily}|${fontWeight}|${fontStyle}`;
     
     if (this.measurementCache.has(cacheKey)) {
       return this.measurementCache.get(cacheKey);
@@ -46,6 +46,7 @@ class TextLayoutEngine {
     this.measurementElement.style.fontSize = `${fontSize}px`;
     this.measurementElement.style.fontFamily = fontFamily;
     this.measurementElement.style.fontWeight = fontWeight;
+    this.measurementElement.style.fontStyle = fontStyle;
     this.measurementElement.textContent = text;
     
     // Get actual rendered width with sub-pixel precision
@@ -111,7 +112,7 @@ class TextLayoutEngine {
     return this._layoutParagraphLines(text, maxWidth, fontSize, fontFamily).map(line => line.text);
   }
 
-  _layoutParagraphLines(text, maxWidth, fontSize, fontFamily, indentWidth = 2 * fontSize, fontWeight = 'normal') {
+  _layoutParagraphLines(text, maxWidth, fontSize, fontFamily, indentWidth = 2 * fontSize, fontWeight = 'normal', emphasis = [], segmentOffset = 0) {
     // Handle empty/invalid text
     if (!text || typeof text !== 'string') {
       return [{ text: '', sourceOffset: 0 }];
@@ -137,7 +138,23 @@ class TextLayoutEngine {
       }
       
       // It's a word
-      const wordWidth = this.measureText(token.text, fontSize, fontFamily, fontWeight);
+      const start = segmentOffset + token.sourceOffset;
+      const end = start + token.text.length;
+      let wordWidth = this.measureText(token.text, fontSize, fontFamily, fontWeight);
+      let styledWeight = fontWeight;
+      let styledSlant = 'normal';
+      for (const range of emphasis) {
+        if (range.end <= start) continue;
+        if (range.start >= end) break;
+        const weight = range.style & 2 ? 'bold' : fontWeight;
+        const slant = range.style & 1 ? 'italic' : 'normal';
+        const styledWidth = this.measureText(token.text, fontSize, fontFamily, weight, slant);
+        if (styledWidth >= wordWidth) {
+          wordWidth = styledWidth;
+          styledWeight = weight;
+          styledSlant = slant;
+        }
+      }
       
       // First line has reduced width due to 2em indent
       // Subsequent lines use full width
@@ -152,7 +169,7 @@ class TextLayoutEngine {
         if (!currentLine.length || wordWidth > maxWidth) {
           // Word is too long - need to break it
           const remainingWidth = Math.max(0, availableWidth - currentWidth);
-          const brokenWord = this.breakLongWord(token.text, remainingWidth, maxWidth, fontSize, fontFamily, fontWeight);
+          const brokenWord = this.breakLongWord(token.text, remainingWidth, maxWidth, fontSize, fontFamily, styledWeight, styledSlant);
           let sourceOffset = token.sourceOffset;
           
           // Add first part to current line
@@ -180,7 +197,7 @@ class TextLayoutEngine {
           // Start new line with remaining part
           if (brokenWord.last) {
             currentLine = [{ type: 'word', text: brokenWord.last, sourceOffset }];
-            currentWidth = this.measureText(brokenWord.last, fontSize, fontFamily, fontWeight);
+            currentWidth = this.measureText(brokenWord.last, fontSize, fontFamily, styledWeight, styledSlant);
           }
         } else {
           // Normal case - start new line with this word
@@ -203,7 +220,7 @@ class TextLayoutEngine {
    * Break a long word that doesn't fit on a single line
    * Returns { first: string, middle: string[], last: string }
    */
-  breakLongWord(word, availableWidth, maxWidth, fontSize, fontFamily, fontWeight = 'normal') {
+  breakLongWord(word, availableWidth, maxWidth, fontSize, fontFamily, fontWeight = 'normal', fontStyle = 'normal') {
     const result = { first: '', middle: [], last: '' };
     
     // Validate inputs
@@ -222,7 +239,7 @@ class TextLayoutEngine {
       let chars = '';
       for (let i = 0; i < word.length; i++) {
         const testChars = chars + word[i];
-        const width = this.measureText(testChars + '-', fontSize, fontFamily, fontWeight);
+        const width = this.measureText(testChars + '-', fontSize, fontFamily, fontWeight, fontStyle);
         if (width <= availableWidth) {
           chars = testChars;
         } else {
@@ -242,7 +259,7 @@ class TextLayoutEngine {
         const testChars = chars + word[i];
         const needsHyphen = i < word.length - 1;
         const testString = needsHyphen ? testChars + '-' : testChars;
-        const width = this.measureText(testString, fontSize, fontFamily, fontWeight);
+        const width = this.measureText(testString, fontSize, fontFamily, fontWeight, fontStyle);
         
         if (width <= maxWidth) {
           chars = testChars;
@@ -319,8 +336,9 @@ class TextLayoutEngine {
       let segmentOffset = 0;
       const blockLines = block.text.split('\n').flatMap((segment, index) => {
         const indentWidth = index === 0 && indented ? 2 * fontSize : 0;
-        const lines = this._layoutParagraphLines(segment, maxWidth, blockFontSize, fontFamily,
-          indentWidth, heading ? 'bold' : 'normal');
+        const listIndent = Math.min(4, block.list?.depth || 0) * fontSize;
+        const lines = this._layoutParagraphLines(segment, maxWidth - listIndent, blockFontSize, fontFamily,
+          indentWidth, heading ? 'bold' : 'normal', block.emphasis, segmentOffset);
         const positioned = lines.map((line, i) => ({
           text: line.text,
           sourceOffset: segmentOffset + line.sourceOffset,
@@ -372,7 +390,9 @@ class TextLayoutEngine {
           blockType: block.type,
           blockIndex: blockIndex,
           lineInBlock: lineIndex,
-          htmlTag: block.htmlTag || 'p',
+          htmlTag: block.htmlTag || (heading ? block.type : 'p'),
+          emphasis: block.emphasis,
+          list: block.list,
           isFirstLineOfBlockOnPage: isFirstLineOfBlockOnPage, // Track for indent handling
           indented: indented && lineIndex === 0,
           lastLine: blockLines[lineIndex].lastLine,
@@ -526,13 +546,38 @@ class TextLayoutEngine {
       const classes = ['text-line'];
       if (line.indented) classes.push('indented');
       if (line.lastLine) classes.push('last-line');
-      const text = line.text.replace(/[&<>]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[char]);
+      const text = this.renderLineText(line);
       return `<span class="${classes.join(' ')}">${text}</span>`;
     }).join('\n');
     
-    const result = `<${htmlTag}${className}>${lineSpans}</${htmlTag}>`;
-    
-    return result;
+    const list = lines[0]?.list;
+    if (list) {
+      const tag = list.ordered ? 'ol' : 'ul';
+      const start = list.ordered && Number.isFinite(list.number) ? ` start="${list.number}"` : '';
+      const depth = Math.max(1, Math.min(4, Number(list.depth) || 1));
+      return `<${tag}${start} class="epub-list" role="list" style="--list-depth:${depth}"><li>${lineSpans}</li></${tag}>`;
+    }
+    return `<${htmlTag}${className}>${lineSpans}</${htmlTag}>`;
+  }
+
+  renderLineText(line) {
+    const escape = text => text.replace(/[&<>]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[char]);
+    const start = line.sourceOffset;
+    let cursor = 0;
+    let output = '';
+    for (const range of line.emphasis || []) {
+      const from = Math.max(0, range.start - start);
+      const to = Math.min(line.text.length, range.end - start);
+      if (from >= line.text.length) break;
+      if (to <= from) continue;
+      output += escape(line.text.slice(cursor, from));
+      let text = escape(line.text.slice(from, to));
+      if (range.style & 1) text = '<em>' + text + '</em>';
+      if (range.style & 2) text = '<strong>' + text + '</strong>';
+      output += text;
+      cursor = to;
+    }
+    return output + escape(line.text.slice(cursor));
   }
 
   /**

@@ -2398,3 +2398,23 @@ html:-ms-fullscreen .page-indicator,
 .update-dismiss-btn:hover {
   background: rgba(255, 255, 255, 0.3);
 }
+
+.page-lines .epub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: calc(var(--list-depth, 1) * 1em);
+}
+.page-lines .epub-list > li {
+  margin: 0;
+  padding: 0;
+}
+.playlist-track {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.playlist-track .track-categories {
+  display: block;
+}

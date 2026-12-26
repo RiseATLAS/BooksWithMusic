@@ -104,11 +104,8 @@ export async function getUserSettings(userId) {
 export async function saveBookProgress(userId, bookId, progress) {
   try {
     const progressRef = doc(db, 'users', userId, 'books', bookId);
-    // Use setDoc with merge to create or update the document
-    await setDoc(progressRef, {
-      progress: progress,
-      lastRead: serverTimestamp()
-    }, { merge: true });
+    // Update the existing book, without recreating a book deleted on another device.
+    await updateDoc(progressRef, { progress, lastRead: serverTimestamp() });
   } catch (error) {
     console.error('❌ Firestore: Error saving book progress:', error);
     console.error('   User ID:', userId);
@@ -304,6 +301,9 @@ export async function getUserBooks(userId) {
     }
     const booksRef = collection(db, 'users', userId, 'books');
     const querySnapshot = await getDocs(booksRef);
+    if (querySnapshot.metadata?.fromCache) {
+      throw new Error('The library is unavailable from the server');
+    }
     
     const books = [];
     querySnapshot.forEach((doc) => {
@@ -311,15 +311,15 @@ export async function getUserBooks(userId) {
       const nestedProgress = (bookData.progress && typeof bookData.progress === 'object')
         ? bookData.progress
         : null;
-      const currentChapter = Number.isFinite(Number(bookData.currentChapter))
-        ? Number(bookData.currentChapter)
-        : Number.isFinite(Number(nestedProgress?.currentChapter))
-          ? Number(nestedProgress.currentChapter)
+      const currentChapter = Number.isFinite(Number(nestedProgress?.currentChapter))
+        ? Number(nestedProgress.currentChapter)
+        : Number.isFinite(Number(bookData.currentChapter))
+          ? Number(bookData.currentChapter)
           : 0;
-      const currentPageInChapter = Number.isFinite(Number(bookData.currentPageInChapter))
-        ? Number(bookData.currentPageInChapter)
-        : Number.isFinite(Number(nestedProgress?.currentPageInChapter))
-          ? Number(nestedProgress.currentPageInChapter)
+      const currentPageInChapter = Number.isFinite(Number(nestedProgress?.currentPageInChapter))
+        ? Number(nestedProgress.currentPageInChapter)
+        : Number.isFinite(Number(bookData.currentPageInChapter))
+          ? Number(bookData.currentPageInChapter)
           : 1;
       const progressPercent = Number.isFinite(Number(nestedProgress?.progress))
         ? Number(nestedProgress.progress)
@@ -333,6 +333,8 @@ export async function getUserBooks(userId) {
         // Normalize progress to flat fields for local cache / reader resume.
         currentChapter: Math.max(0, Math.floor(currentChapter)),
         currentPageInChapter: Math.max(1, Math.floor(currentPageInChapter)),
+        readingAnchor: nestedProgress?.readingAnchor ?? bookData.readingAnchor,
+        positionUpdatedAt: nestedProgress?.positionUpdatedAt ?? bookData.positionUpdatedAt,
         progress: Math.max(0, Math.min(100, progressPercent))
       });
     });
@@ -393,72 +395,8 @@ export async function updateBook(bookId, updates) {
   const userId = auth.currentUser?.uid;
   if (!userId) throw new Error('User not authenticated');
   const bookRef = doc(db, 'users', userId, 'books', bookId);
-  await setDoc(bookRef, updates, { merge: true });
-  console.log(`📚 Book ${bookId} updated`);}
-
-/**
- * Log track usage to Firestore for Creative Commons compliance documentation
- * Stores: freesoundId, license type, source URL, timestamp
- * @param {string} userId - User's unique ID
- * @param {Object} trackInfo - Track information
- * @returns {Promise<void>}
- */
-export async function logTrackUsage(userId, trackInfo) {
-  if (!userId || !trackInfo) {
-    console.error('logTrackUsage: Missing required parameters');
-    return;
-  }
-  
-  // Determine source - check multiple properties for robustness
-  const isSpotify = trackInfo.source === 'spotify' || 
-                    trackInfo.uri?.startsWith('spotify:') ||
-                    trackInfo.spotifyUri?.startsWith('spotify:');
-  
-  // Spotify tracks don't have license field (commercial service)
-  // Only verify license for Freesound tracks
-  if (!isSpotify && (!trackInfo.license || !trackInfo.license.type)) {
-    console.error(`❌ Attempted to log track without license: ${trackInfo.title}`);
-    return;
-  }
-  
-  try {
-    const usageRef = doc(db, 'trackUsage', `${userId}_${trackInfo.freesoundId || trackInfo.id}_${Date.now()}`);
-    
-    // Different log structure for Spotify vs Freesound
-    const logData = {
-      userId: userId,
-      trackTitle: trackInfo.title,
-      artist: trackInfo.artist,
-      playedAt: serverTimestamp(),
-      duration: trackInfo.duration,
-      tags: trackInfo.tags || [],
-      source: isSpotify ? 'spotify' : 'freesound'
-    };
-    
-    // Add Freesound-specific fields only for Freesound tracks
-    if (!isSpotify) {
-      logData.freesoundId = trackInfo.freesoundId;
-      logData.license = trackInfo.license.type;
-      logData.sourceUrl = trackInfo.license.sourceUrl;
-      logData.fetchedAt = trackInfo.license.fetchedAt;
-    } else {
-      // Add Spotify-specific fields
-      logData.spotifyId = trackInfo.id;
-      logData.spotifyUri = trackInfo.uri || trackInfo.spotifyUri;
-    }
-    
-    await setDoc(usageRef, logData);
-    
-    if (isSpotify) {
-      console.log(`Track usage logged: ${trackInfo.title} (Spotify)`);
-    } else {
-      console.log(`Track usage logged: ${trackInfo.title} (License: ${trackInfo.license.type})`);
-    }
-
-  } catch (error) {
-    console.error('Failed to log track usage:', error);
-    // Don't throw - logging shouldn't break playback
-  }
+  await updateDoc(bookRef, updates);
+  console.log(`📚 Book ${bookId} updated`);
 }
 
 /**

@@ -48,3 +48,17 @@ test('measure bold headings at their rendered size and split a long opening word
   assert.ok(lines.every(line => engine.measureText(line.text, 2, 'test', 'bold') <= 23));
   assert.ok(lines.every((line, index) => index === 0 || line.sourceOffset > lines[index - 1].sourceOffset));
 });
+
+test('keeps emphasized text and list markers in paginated EPUB content', () => {
+  const engine = Object.create(TextLayoutEngine.prototype);
+  engine.measureText = text => text.length;
+  const blocks = [
+    { type: 'p', text: 'One whispered warning', emphasis: [{ start: 4, end: 21, style: 1 }] },
+    { type: 'list', text: '3. An item', list: { ordered: true, number: 3, depth: 1 } }
+  ];
+  const pages = engine.layoutIntoPages(blocks, 15, 2, 1, 'test', 1);
+  const html = pages.map(page => engine.pageToHTML(page)).join('');
+  assert.match(html, /<em>whispered<\/em>/);
+  assert.match(html, /<em>warning<\/em>/);
+  assert.match(html, /<ol start="3"[^>]*><li>[\s\S]*3\. An item/);
+});
