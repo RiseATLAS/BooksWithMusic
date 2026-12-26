@@ -1,0 +1,23 @@
+# Acoustic sample provenance
+
+The built-in cues are original instrumental compositions from individually recorded
+instrument note samples, not recordings or arrangements of existing songs. This is
+a medieval-inspired fantasy soundtrack, not a historical reconstruction. The
+CC0 dedication of the recorded instrument samples does not declare a license
+for the finished original arrangements.
+
+| Sample bank | Recording / preparation | Source and license |
+| --- | --- | --- |
+| Spanish classical guitar (2019-06-18) | Roberto / FreePats | [FreePats](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html), CC0 1.0 |
+| Concert harp (2020-07-02) | K. Smith, Versilian Community Sample Library; assembled by Roberto | [FreePats](https://freepats.zenvoid.org/OrchestralStrings/harp.html), CC0 1.0 |
+| Wooden recorder (2020-12-05) | Eugene Vlaskin; edited by Roberto | [FreePats](https://freepats.zenvoid.org/Wind/recorder.html), CC0 1.0 |
+| Darbuka and tambourine (2020-09-05) | Xavimart, Gonzalo and Roberto | [FreePats world percussion](https://freepats.zenvoid.org/Percussion/world-and-rare-percussion.html), CC0 1.0 |
+| Ocarina (2024-10-02) | Xavimart, Gonzalo and Roberto | [FreePats](https://freepats.zenvoid.org/Wind/ocarina.html), CC0 1.0 |
+| Cello section, soft sustained vibrato | Sam Gossner and Simon Dalzell; sample cutting by Elan Hickler/Soundemote | [VSCO 2 CE, commit 52ceb82](https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section), [CC0 1.0 license](https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/LICENSE) |
+
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+
+The December 26, 2026 batch uses the banks above for the original compositions
+Vigil of the Lanterns, Dew on the Orchard Wall, Ferry of the Reed Banks, Ribbons
+at the Fair, and Whispers Behind the Tapestry. Per-track sources are listed in
+the acoustic catalog. No sample banks or third-party song recordings are bundled.

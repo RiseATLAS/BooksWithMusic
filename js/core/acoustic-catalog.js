@@ -4,6 +4,15 @@ const pack = 'medieval-acoustic';
 const sampleSource = 'https://freepats.zenvoid.org/Guitar/acoustic-guitar.html';
 const licenseUrl = 'https://creativecommons.org/publicdomain/zero/1.0/';
 
+// Each recording source is CC0; finished arrangements are original to the project.
+const guitarCredit = {name:'FreePats Spanish classical guitar', creator:'Roberto', url:sampleSource, license:'CC0-1.0', licenseUrl};
+const credit = (name, creator, url) => ({name, creator, url, license:'CC0-1.0', licenseUrl});
+const harpCredit = credit('FreePats Concert Harp / VCSL', 'K. Smith; Versilian Studios; Roberto', 'https://freepats.zenvoid.org/OrchestralStrings/harp.html');
+const celloCredit = credit('VSCO 2 CE cello section', 'Sam Gossner and Simon Dalzell; edited by Elan Hickler / Soundemote', 'https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section');
+const recorderCredit = credit('FreePats wooden recorder', 'Eugene Vlaskin; Roberto', 'https://freepats.zenvoid.org/Wind/recorder.html');
+const percussionCredit = credit('FreePats world percussion', 'Xavimart, Gonzalo and Roberto', 'https://freepats.zenvoid.org/Percussion/world-and-rare-percussion.html');
+const ocarinaCredit = credit('FreePats ocarina', 'Xavimart, Gonzalo and Roberto', 'https://freepats.zenvoid.org/Wind/ocarina.html');
+
 const entries = [
   {slug:'candlelit-scriptorium', title:'Candlelit Scriptorium', bpm:60, meter:'3/4', mode:'D modal', duration:36, energy:1, intensity:1, tension:1, valence:3, tempo:'slow', texture:'sparse unaccompanied melody and open bass', moods:['peaceful','romantic','sad'], scenes:['reading','study','rest','reflection','dialogue','letter-writing'], settings:['scriptorium','library','monastery','hearth','candlelight'], timeOfDay:['evening','night'], styleTags:['intimate','quiet','warm','gentle','meditative','minimal'], avoid:['battle','chase','festivity']},
   {slug:'market-at-first-light', title:'Market at First Light', bpm:84, meter:'3/4', mode:'G Mixolydian', duration:34.286, energy:3, intensity:2, tension:1, valence:5, tempo:'upbeat', texture:'light dance pulse and answering treble phrases', moods:['joyful','adventure','romantic'], scenes:['market','arrival','celebration','banter','festival'], settings:['village','market square','tavern','town','fair'], timeOfDay:['morning','day'], styleTags:['bright','playful','folk dance','buoyant','rustic'], avoid:['grief','stealth','horror']},
@@ -243,19 +252,86 @@ const entries = [
       [["trebon", "draccus"], ["flames", "burning", "charged", "stampede"]],
       [["burning village"], ["flee", "fire", "screamed"]]
     ]
+  },
+  {
+    slug:'vigil-of-the-lanterns', title:'Vigil of the Lanterns', bpm:54, meter:'3/4', mode:'D Dorian', duration:40,
+    energy:1, intensity:2, tension:2, valence:1, tempo:'slow',
+    genre:'medieval-inspired elegiac chamber folk', instruments:['bowed cello section','concert harp'],
+    timbre:['warm sustained bow','natural vibrato','sparse harp plucks','acoustic','no vocals','no percussion'],
+    sampleCredits:[celloCredit,harpCredit],
+    texture:'Slow bowed lament in two registers, with sparse ringing harp notes',
+    moods:['sad','peaceful','dark'], scenes:['mourning','remembrance','vigil','funeral','grief','aftermath'],
+    settings:['graveyard','memorial','churchyard','burial mound','chapel'], timeOfDay:['evening','night','dawn'],
+    styleTags:['elegy','solemn','chamber','spacious','reverent','bowed strings'], avoid:['battle','festival','comedy','chase'],
+    scenePhrases:['kept vigil over','funeral procession','laid to rest','lit a memorial candle']
+  },
+  {
+    slug:'dew-on-the-orchard-wall', title:'Dew on the Orchard Wall', bpm:68, meter:'3/4', mode:'G Mixolydian', duration:42.353,
+    energy:1, intensity:1, tension:1, valence:5, tempo:'slow',
+    genre:'medieval-inspired pastoral harp chamber', instruments:['concert harp'],
+    timbre:['resonant plucks','natural decay','bright soft strings','acoustic','no vocals','no percussion'],
+    sampleCredits:[harpCredit],
+    texture:'Gentle three-beat arpeggios and a lightly ornamented rising melody',
+    moods:['peaceful','joyful','romantic'], scenes:['dawn','gardening','quiet morning','respite','pastoral reflection'],
+    settings:['orchard','walled garden','herb garden','meadow','garden path'], timeOfDay:['morning','day'],
+    styleTags:['pastoral','luminous','delicate','garden','intimate','harp'], avoid:['battle','pursuit','horror','grief','siege'],
+    scenePhrases:['dew on the grass','among the apple trees','walked through the orchard','sunlight through the blossoms']
+  },
+  {
+    slug:'ferry-of-the-reed-banks', title:'Ferry of the Reed Banks', bpm:84, beatUnit:'dotted quarter', meter:'6/8', mode:'A Aeolian', duration:34.286,
+    energy:3, intensity:2, tension:1, valence:4, tempo:'moderate',
+    genre:'medieval-inspired woodwind and plucked travel folk', instruments:['wooden recorder','nylon-string guitar'],
+    timbre:['breathy wooden flute','finger-plucked','acoustic','gentle lilting pulse','no vocals','no percussion'],
+    sampleCredits:[recorderCredit,guitarCredit],
+    texture:'Rolling compound-meter guitar pulse under short answering recorder phrases',
+    moods:['adventure','peaceful','joyful'], scenes:['ferry crossing','river travel','voyage','boat journey','sailing'],
+    settings:['reed bank','river ferry','ferry landing','waterway','river port'], timeOfDay:['morning','day'],
+    styleTags:['river','lilting','flowing','woodwind','wandering','open air'], avoid:['battle','horror','shipwreck','stealth','funeral'],
+    scenePhrases:['ferryman took the pole','boarded the ferry','boat slipped downstream','oars dipped into the water']
+  },
+  {
+    slug:'ribbons-at-the-fair', title:'Ribbons at the Fair', bpm:102, meter:'4/4', mode:'G Mixolydian', duration:37.647,
+    energy:4, intensity:3, tension:1, valence:5, tempo:'upbeat',
+    genre:'medieval-inspired acoustic dance folk', instruments:['concert harp','nylon-string guitar','darbuka','tambourine'],
+    timbre:['bright plucked strings','soft hand-drum strokes','light jingles','natural decay','acoustic','no vocals'],
+    sampleCredits:[harpCredit,guitarCredit,percussionCredit],
+    texture:'Plucked dance melody, alternating bass, round-robin hand drum and light tambourine',
+    moods:['joyful','adventure','romantic'], scenes:['dancing','fairground dance','wedding dance','revelry','village games'],
+    settings:['fairground','maypole','village green','dance circle'], timeOfDay:['day','evening'],
+    styleTags:['folk dance','celebratory','buoyant','hand percussion','rustic','festive'], avoid:['grief','study','reading','rest','horror','stealth'],
+    scenePhrases:['danced around the maypole','dancers formed a circle','joined the wedding dance','ribbons fluttered above the dancers']
+  },
+  {
+    slug:'whispers-behind-the-tapestry', title:'Whispers Behind the Tapestry', bpm:72, meter:'3/4', mode:'E Phrygian', duration:40,
+    energy:2, intensity:3, tension:3, valence:2, tempo:'moderate',
+    genre:'medieval-inspired chamber suspense', instruments:['ocarina','bowed cello section','concert harp'],
+    timbre:['hollow breathy ocarina','subdued bowed tones','muted harp accents','acoustic','no vocals','no percussion'],
+    sampleCredits:[ocarinaCredit,celloCredit,harpCredit],
+    texture:'Low measured cello drone with broken wind phrases, restrained harp punctuation',
+    moods:['mysterious','tense','dark'], scenes:['court intrigue','conspiracy','eavesdropping','secret council','political bargaining'],
+    settings:['court chamber','council room','palace corridor','tapestry','private chamber'], timeOfDay:['evening','night'],
+    styleTags:['intrigue','secretive','unsettled','chamber','restrained','woodwind'], avoid:['battle','chase','festival','study','rest'],
+    scenePhrases:['whispered behind the tapestry','secret council met','overheard the courtiers','plotted against the throne']
   }
 ];
 
 export const MUSIC_SOURCE_LABELS = { acoustic: 'Acoustic (built-in)', freesound: 'Freesound', spotify: 'Spotify' };
-export const ACOUSTIC_TRACKS = entries.map(({slug, ...details}) => ({
-  ...details, slug, id: 'bwm-' + pack + '-' + slug + '-v1',
-  url: new URL('../../public/audio/' + pack + '/' + slug + '-v1.ogg', import.meta.url).href,
-  artist: 'BooksWithMusic', source: 'acoustic', pack, loop: true, instrumental: true,
-  genre:'medieval-inspired acoustic folk', era:'medieval-inspired',
-  instruments:['nylon-string guitar'], timbre:['finger-plucked','natural decay','acoustic','no vocals','no percussion'],
-  sampleCredit:{name:'FreePats Spanish classical guitar', creator:'Roberto', url:sampleSource, license:'CC0-1.0', licenseUrl},
-  tags:[details.moods[0], ...new Set(['medieval','historical','acoustic','folk','instrumental',...details.moods.slice(1),...details.scenes,...details.settings,...details.styleTags])]
-}));
+export const ACOUSTIC_TRACKS = entries.map(({slug, ...details}) => {
+  const sampleCredits = details.sampleCredits ?? [details.sampleCredit ?? guitarCredit];
+  return {
+    genre:'medieval-inspired acoustic folk', era:'medieval-inspired',
+    instruments:['nylon-string guitar'], timbre:['finger-plucked','natural decay','acoustic','no vocals','no percussion'],
+    ...details, slug, id: 'bwm-' + pack + '-' + slug + '-v1',
+    url: new URL('../../public/audio/' + pack + '/' + slug + '-v1.ogg', import.meta.url).href,
+    artist: 'BooksWithMusic', source: 'acoustic', pack, loop: true, instrumental: true,
+    sampleCredit: sampleCredits[0], sampleCredits,
+    // Preserve legacy tag values for stable matching; add the actual palette for new cues.
+    tags:[details.moods[0], ...new Set(['medieval','historical','acoustic','folk','instrumental',
+      ...details.moods.slice(1),...details.scenes,...details.settings,...details.styleTags,
+      ...(details.genre ? [details.genre,...(details.instruments || []),...(details.timbre || [])] : [])
+    ])]
+  };
+});
 
 const words = value => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const matches = (text, terms) => terms.filter(term => text.includes(' ' + words(term) + ' ')).length;
