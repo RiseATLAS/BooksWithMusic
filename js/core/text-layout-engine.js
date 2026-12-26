@@ -83,7 +83,7 @@ class TextLayoutEngine {
       
       if (/\s/.test(char)) {
         if (currentWord) {
-          tokens.push({ type: 'word', text: currentWord });
+          tokens.push({ type: 'word', text: currentWord, sourceOffset: i - currentWord.length });
           currentWord = '';
         }
         // Preserve space (important for proper spacing)  
@@ -94,7 +94,7 @@ class TextLayoutEngine {
     }
     
     if (currentWord) {
-      tokens.push({ type: 'word', text: currentWord });
+      tokens.push({ type: 'word', text: currentWord, sourceOffset: text.length - currentWord.length });
     }
     
     return tokens;
@@ -106,9 +106,13 @@ class TextLayoutEngine {
    * First line accounts for 2em indent (traditional book formatting)
    */
   layoutParagraph(text, maxWidth, fontSize, fontFamily) {
+    return this._layoutParagraphLines(text, maxWidth, fontSize, fontFamily).map(line => line.text);
+  }
+
+  _layoutParagraphLines(text, maxWidth, fontSize, fontFamily) {
     // Handle empty/invalid text
     if (!text || typeof text !== 'string') {
-      return [''];
+      return [{ text: '', sourceOffset: 0 }];
     }
     
     const tokens = this.tokenizeText(text);
@@ -149,15 +153,18 @@ class TextLayoutEngine {
         if (wordWidth > availableWidth) {
           // Word is too long - need to break it
           const brokenWord = this.breakLongWord(token.text, availableWidth - currentWidth, maxWidth, fontSize, fontFamily);
+          let sourceOffset = token.sourceOffset;
           
           // Add first part to current line
           if (brokenWord.first && currentLine.length > 0) {
             currentLine.push({ type: 'word', text: brokenWord.first });
+            // The hyphen was added for display and consumes no source text.
+            sourceOffset += brokenWord.first.length - 1;
           }
           
           // Save current line
           if (currentLine.length > 0) {
-            lines.push(this.tokensToString(currentLine));
+            lines.push({ text: this.tokensToString(currentLine), sourceOffset: currentLine[0].sourceOffset });
             currentLine = [];
             currentWidth = 0;
           }
@@ -165,18 +172,19 @@ class TextLayoutEngine {
           // Add remaining parts as separate lines
           if (brokenWord.middle) {
             for (const part of brokenWord.middle) {
-              lines.push(part);
+              lines.push({ text: part, sourceOffset });
+              sourceOffset += part.length - 1;
             }
           }
           
           // Start new line with remaining part
           if (brokenWord.last) {
-            currentLine = [{ type: 'word', text: brokenWord.last }];
+            currentLine = [{ type: 'word', text: brokenWord.last, sourceOffset }];
             currentWidth = this.measureText(brokenWord.last, fontSize, fontFamily);
           }
         } else {
           // Normal case - start new line with this word
-          lines.push(this.tokensToString(currentLine));
+          lines.push({ text: this.tokensToString(currentLine), sourceOffset: currentLine[0].sourceOffset });
           currentLine = [token];
           currentWidth = wordWidth;
         }
@@ -185,10 +193,10 @@ class TextLayoutEngine {
     
     // Add remaining content
     if (currentLine.length > 0) {
-      lines.push(this.tokensToString(currentLine));
+      lines.push({ text: this.tokensToString(currentLine), sourceOffset: currentLine[0].sourceOffset });
     }
     
-    return lines.length > 0 ? lines : [''];
+    return lines.length > 0 ? lines : [{ text: '', sourceOffset: 0 }];
   }
 
   /**
@@ -302,7 +310,7 @@ class TextLayoutEngine {
       const isAfterHeading = prevBlock && ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(prevBlock.type);
       
       // Layout this block into lines
-      const blockLines = this.layoutParagraph(block.text, maxWidth, fontSize, fontFamily);
+      const blockLines = this._layoutParagraphLines(block.text, maxWidth, fontSize, fontFamily);
       
       // Add spacing before block (except for first block on page)
       const spacingBefore = this.getSpacingBefore(block.type, currentPage.lines.length === 0);
@@ -344,7 +352,8 @@ class TextLayoutEngine {
         
         currentPage.lines.push({
           type: 'text',
-          text: blockLines[lineIndex],
+          text: blockLines[lineIndex].text,
+          sourceOffset: blockLines[lineIndex].sourceOffset,
           blockType: block.type,
           blockIndex: blockIndex,
           lineInBlock: lineIndex,

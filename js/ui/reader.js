@@ -56,21 +56,21 @@ export class ReaderUI {
     this._scrollUpdateTimer = null;
     this._progressSaveTimer = null;
     this._viewportResizeTimer = null;
+    this._fullscreenReflowTimer = null;
     this._lastViewportSnapshot = null;
     this._layoutSafetyPaddingPx = 0;
     this._overflowReflowAttempts = 0;
     this._layoutRelaxAttempts = 0;
     this._underfillReflowAttempts = 0;
     this._autoAdjustingLayout = false;
-    this._isRepaginating = false;
+    this._repaginationPromise = null;
     this._lastLayoutUsageLogKey = '';
 
     this._viewportEl = null;
     this._boundViewportScrollHandler = null;
     
-    // Fullscreen position tracking
-    this._positionBeforeFullscreen = null; // { chapterIndex, pageInChapter, textBlock }
-    this._pageInFullscreen = null; // Track the page we land on after entering fullscreen
+    // Keep the text position across reflows until the reader navigates.
+    this._readingAnchor = null;
   }
 
   /**
@@ -279,122 +279,25 @@ export class ReaderUI {
     return '';
   }
 
-  /**
-   * Get the text content index - which block of text we're at in the chapter
-   * Returns the full first line of text for reliable matching
-   */
-  getFirstVisibleTextBlock() {
-    const pageData = this.chapterPageData?.[this.currentChapterIndex];
-    if (!pageData || pageData.length === 0) {
-      return { text: '', blockIndex: 0 };
-    }
-    
-    const pageIndex = this.currentPageInChapter - 1;
-    if (pageIndex < 0 || pageIndex >= pageData.length) {
-      return { text: '', blockIndex: 0 };
-    }
-    
-    // Count how many text blocks come before this page
-    let blockIndex = 0;
-    for (let i = 0; i < pageIndex; i++) {
-      const page = pageData[i];
-      if (page && page.lines) {
-        for (const line of page.lines) {
-          if (line && line.type === 'text' && line.text && line.text.trim()) {
-            blockIndex++;
-          }
-        }
-      }
-    }
-    
-    // Get the first text block on current page
-    const currentPage = pageData[pageIndex];
-    let firstText = '';
-    if (currentPage && currentPage.lines) {
-      for (const line of currentPage.lines) {
-        if (line && line.type === 'text' && line.text && line.text.trim()) {
-          firstText = line.text.trim();
-          break;
-        }
-      }
-    }
-    
-    return { text: firstText, blockIndex };
+  _getReadingAnchor() {
+    const page = this.chapterPageData[this.currentChapterIndex]?.[this.currentPageInChapter - 1];
+    const line = page?.lines?.find(line => line.type === 'text' && Number.isInteger(line.sourceOffset));
+    return line ? { blockIndex: line.blockIndex, sourceOffset: line.sourceOffset } : null;
   }
 
-  /**
-   * Find which page contains the given text
-   * @param {boolean} mustBeFirst - If true, text must be the first text on the page (for exiting fullscreen)
-   *                                 If false, text can appear anywhere on page (for entering fullscreen)
-   */
-  findPageByTextBlock(chapterIndex, targetText, targetBlockIndex, mustBeFirst = false, preferredPage = null) {
-    if (!targetText || targetText.trim().length === 0) {
-      return 1;
-    }
-    
-    const pageData = this.chapterPageData?.[chapterIndex];
-    if (!pageData || pageData.length === 0) {
-      return 1;
-    }
-    
-    const searchLower = targetText.toLowerCase().trim();
-    const searchPrefix = searchLower.substring(0, Math.min(40, searchLower.length));
-    
-    const candidates = [];
-
-    // Search through all pages
-    for (let pageIndex = 0; pageIndex < pageData.length; pageIndex++) {
-      const page = pageData[pageIndex];
-      if (!page || !page.lines) continue;
-      
-      if (mustBeFirst) {
-        // Must be the FIRST text on the page - only check first text line
-        for (const line of page.lines) {
-          if (line && line.type === 'text' && line.text && line.text.trim()) {
-            const lineText = line.text.trim().toLowerCase();
-            const linePrefix = lineText.substring(0, Math.min(40, lineText.length));
-            
-            // Check if this first text matches our search
-            if (linePrefix === searchPrefix || 
-                lineText.startsWith(searchPrefix) ||
-                searchLower.startsWith(linePrefix)) {
-              return pageIndex + 1;
-            }
-            break; // Only check first text line
-          }
+  _findPageForReadingAnchor(chapterIndex, anchor) {
+    const pages = this.chapterPageData[chapterIndex] || [];
+    let matchingPage = null;
+    for (const [index, page] of pages.entries()) {
+      for (const line of page.lines) {
+        if (line.type !== 'text' || line.blockIndex !== anchor.blockIndex || !Number.isInteger(line.sourceOffset)) {
+          continue;
         }
-      } else {
-        // Can appear ANYWHERE on the page - check all lines
-        for (const line of page.lines) {
-          if (line && line.type === 'text' && line.text) {
-            const lineText = line.text.trim().toLowerCase();
-            const linePrefix = lineText.substring(0, Math.min(40, lineText.length));
-            
-            // Match if the line starts with our search text, or vice versa
-            if (linePrefix === searchPrefix || 
-                lineText.startsWith(searchPrefix) ||
-                searchLower.startsWith(linePrefix)) {
-              candidates.push(pageIndex + 1);
-              break;
-            }
-          }
-        }
+        if (line.sourceOffset > anchor.sourceOffset) return matchingPage;
+        matchingPage = index + 1;
       }
     }
-
-    if (!mustBeFirst && candidates.length > 0) {
-      if (Number.isFinite(preferredPage) && preferredPage > 0) {
-        return candidates.reduce((best, current) => {
-          return Math.abs(current - preferredPage) < Math.abs(best - preferredPage)
-            ? current
-            : best;
-        }, candidates[0]);
-      }
-      return candidates[0];
-    }
-    
-    // If not found, return page 1
-    return 1;
+    return matchingPage;
   }
 
   /**
@@ -780,7 +683,7 @@ export class ReaderUI {
     });
 
     // Listen for fullscreen changes
-    const handleFullscreenChange = async () => {
+    const handleFullscreenChange = () => {
       const controls = document.querySelector('.reader-controls');
       const pageIndicator = document.querySelector('.page-indicator');
       
@@ -792,14 +695,6 @@ export class ReaderUI {
       const isMobile = window.innerWidth <= 768;
       
       if (isFullscreen) {
-        // ENTERING fullscreen - save current position
-        this._positionBeforeFullscreen = {
-          chapterIndex: this.currentChapterIndex,
-          pageInChapter: this.currentPageInChapter,
-          textBlock: this.getFirstVisibleTextBlock()
-        };
-        this._pageInFullscreen = null; // Will be set after re-pagination
-        
         // Hide page indicator in fullscreen on all devices
         if (pageIndicator) {
           pageIndicator.style.display = 'none';
@@ -834,91 +729,17 @@ export class ReaderUI {
         }
       }
       
-      // Re-paginate when fullscreen changes
-      setTimeout(async () => {
-        if (this.currentChapterIndex >= 0 && this.chapters.length > 0 && !this._isInitializing) {
-          // Check if we're exiting fullscreen
-          const isExitingFullscreen = !isFullscreen && this._positionBeforeFullscreen;
-          
-          // Check if user has navigated WITHIN fullscreen (compare against fullscreen page, not pre-fullscreen)
-          const hasSameChapter = this._positionBeforeFullscreen?.chapterIndex === this.currentChapterIndex;
-          const hasNavigatedInFullscreen = isExitingFullscreen && this._pageInFullscreen !== null && 
-                                           (this.currentChapterIndex !== this._positionBeforeFullscreen.chapterIndex || 
-                                            this.currentPageInChapter !== this._pageInFullscreen);
-          
-          // Save the current visible text block
-          const currentTextBlock = this.getFirstVisibleTextBlock();
-          const oldPage = this.currentPageInChapter;
-          const oldTotalPages = this.pagesPerChapter[this.currentChapterIndex];
-          
-          // Clear caches
-          if (this.layoutEngine) {
-            this.layoutEngine.clearCache();
-          }
-          
-          delete this.chapterPages[this.currentChapterIndex];
-          delete this.chapterPageData[this.currentChapterIndex];
-          
-          this._renderEmptyPageStructure();
-          
-          // Re-paginate with new dimensions
-          this.chapterPages[this.currentChapterIndex] = this.splitChapterIntoPages(
-            this.chapters[this.currentChapterIndex].content,
-            this.chapters[this.currentChapterIndex].title
-          );
-          
-          const totalPagesInChapter = this.chapterPages[this.currentChapterIndex].length;
-          this.pagesPerChapter[this.currentChapterIndex] = totalPagesInChapter;
-          
-          // Determine which position to restore to
-          let restoredPage;
-          let textBlockToFind;
-          let mustBeFirst = false; // Flag for whether text must be first on page
-          
-          if (isExitingFullscreen && !hasNavigatedInFullscreen) {
-            // Exiting fullscreen AND user hasn't navigated in fullscreen - restore to original position
-            textBlockToFind = this._positionBeforeFullscreen.textBlock;
-            mustBeFirst = true; // Going back to normal view - restore exact page that starts with this text
-          } else if (isExitingFullscreen) {
-            // Exiting fullscreen BUT user HAS navigated in fullscreen - keep their current position
-            textBlockToFind = currentTextBlock;
-            mustBeFirst = false; // Text can appear anywhere since they navigated
-          } else {
-            // ENTERING fullscreen - find page containing current text
-            textBlockToFind = currentTextBlock;
-            mustBeFirst = false; // Text can appear anywhere on the page
-          }
-          
-          // Find which page contains our text block
-          restoredPage = this.findPageByTextBlock(
-            this.currentChapterIndex, 
-            textBlockToFind.text,
-            textBlockToFind.blockIndex,
-            mustBeFirst
-          );
-          
-          this.currentPageInChapter = restoredPage;
-          
-          // IMPORTANT: Save the page we landed on when entering fullscreen
-          if (!isExitingFullscreen && this._positionBeforeFullscreen) {
-            this._pageInFullscreen = restoredPage;
-          };
-          
-          // Clear saved position when exiting fullscreen
-          if (isExitingFullscreen) {
-            this._positionBeforeFullscreen = null;
-            this._pageInFullscreen = null;
-          }
-          
-          this.renderCurrentPage();
-          this.currentPage = this.calculateCurrentPageNumber();
-          this.totalPages = this.calculateTotalPages();
-          this.updatePageIndicator();
-          this._analyzeChapterSections(this.currentChapterIndex)
-            .then(() => this._refreshAcousticAfterLayoutChange())
-            .catch(error => console.warn('Music layout refresh failed:', error));
-        }
-      }, 200); // Longer delay for fullscreen transition to complete
+      // Fullscreen and viewport resize events describe the same layout change.
+      window.clearTimeout(this._viewportResizeTimer);
+      window.clearTimeout(this._fullscreenReflowTimer);
+      const timer = window.setTimeout(async () => {
+        await this._repaginationPromise;
+        if (this._fullscreenReflowTimer !== timer) return;
+        this._fullscreenReflowTimer = null;
+        this._repaginateCurrentChapterPreservePosition({ clearLayoutCache: true })
+          .catch(error => console.warn('Fullscreen reflow failed:', error));
+      }, 200);
+      this._fullscreenReflowTimer = timer;
     };
     
     document.addEventListener('fullscreenchange', handleFullscreenChange);
@@ -1184,7 +1005,7 @@ export class ReaderUI {
     const prev = this._lastViewportSnapshot;
     this._lastViewportSnapshot = next;
 
-    if (!prev) {
+    if (!prev || this._fullscreenReflowTimer !== null) {
       return;
     }
 
@@ -1211,51 +1032,33 @@ export class ReaderUI {
     }, isMobileViewport ? 90 : 160);
   }
 
-  async _repaginateCurrentChapterPreservePosition({ clearLayoutCache = false, anchorMustBeFirst = true } = {}) {
-    if (this._isInitializing || this.currentChapterIndex < 0 || !this.chapters?.length) {
-      return;
-    }
-    if (this._isRepaginating) {
+  async _repaginateCurrentChapterPreservePosition({ clearLayoutCache = false } = {}) {
+    if (this._isInitializing || this.currentChapterIndex < 0 || !this.chapters?.length || this._repaginationPromise) {
       return;
     }
 
-    this._isRepaginating = true;
+    if (clearLayoutCache && this.layoutEngine) {
+      this.layoutEngine.clearCache();
+    }
+
+    const chapterIndex = this.currentChapterIndex;
+    const pageInChapter = this.currentPageInChapter;
+    const readingAnchor = this._readingAnchor ?? this._getReadingAnchor();
+    this.chapterPages = {};
+    this.chapterPageData = {};
+
+    const layoutToken = this._chapterLayoutToken + 1;
+    this._repaginationPromise = this.loadChapter(chapterIndex, {
+      pageInChapter,
+      preservePage: true,
+      readingAnchor,
+      skipMusicRefresh: true
+    });
     try {
-      if (clearLayoutCache && this.layoutEngine) {
-        this.layoutEngine.clearCache();
-      }
-
-      const textBlock = this.getFirstVisibleTextBlock();
-      const originalPageInChapter = this.currentPageInChapter;
-
-      // Invalidate all chapter pages because viewport/font changes affect every chapter.
-      this.chapterPages = {};
-      this.chapterPageData = {};
-
-      await this.loadChapter(this.currentChapterIndex, {
-        pageInChapter: this.currentPageInChapter,
-        preservePage: true,
-        skipMusicRefresh: true
-      });
-
-      const newPage = this.findPageByTextBlock(
-        this.currentChapterIndex,
-        textBlock.text,
-        textBlock.blockIndex,
-        anchorMustBeFirst,
-        originalPageInChapter
-      );
-
-      if (newPage !== this.currentPageInChapter) {
-        this.currentPageInChapter = newPage;
-        this.renderCurrentPage();
-        this.currentPage = this.calculateCurrentPageNumber();
-        this.totalPages = this.calculateTotalPages();
-        this.updatePageIndicator();
-      }
-      this._refreshAcousticAfterLayoutChange();
+      await this._repaginationPromise;
+      if (layoutToken === this._chapterLayoutToken) this._refreshAcousticAfterLayoutChange();
     } finally {
-      this._isRepaginating = false;
+      this._repaginationPromise = null;
     }
   }
 
@@ -1697,7 +1500,7 @@ export class ReaderUI {
     return dimensions;
   }
 
-  async loadChapter(index, { pageInChapter = 1, preservePage = false, skipMusicRefresh = false } = {}) {
+  async loadChapter(index, { pageInChapter = 1, preservePage = false, skipMusicRefresh = false, readingAnchor = null } = {}) {
     try {
       if (index < 0 || index >= this.chapters.length) {
         console.error(' Invalid chapter index:', index, '(total chapters:', this.chapters.length, ')');
@@ -1741,10 +1544,11 @@ export class ReaderUI {
       const totalPagesInChapter = this.chapterPages[index].length;
       this.pagesPerChapter[index] = totalPagesInChapter;
       
-      // Set page number (clamp to valid range)
-      this.currentPageInChapter = preservePage 
+      const anchorPage = readingAnchor ? this._findPageForReadingAnchor(index, readingAnchor) : null;
+      this.currentPageInChapter = anchorPage ?? (preservePage
         ? Math.min(Math.max(1, pageInChapter), totalPagesInChapter)
-        : 1;
+        : 1);
+      this._readingAnchor = anchorPage ? readingAnchor : this._getReadingAnchor();
       
       // Render current page
       this.renderCurrentPage();
@@ -1766,8 +1570,14 @@ export class ReaderUI {
       // Update navigation buttons
       this._updateNavButtons();
 
-      // Save progress
-      await this.saveProgress();
+      this.currentPage = this.calculateCurrentPageNumber();
+      this.totalPages = this.calculateTotalPages();
+      this.updatePageIndicator();
+
+      const progressSave = this.saveProgress();
+      // Layout changes should settle even if cloud progress sync is pending.
+      if (!skipMusicRefresh) await progressSave;
+      if (layoutToken !== this._chapterLayoutToken) return;
       
       // Analyze chapter sections for intelligent music switching
       await this._analyzeChapterSections(index);
@@ -1775,6 +1585,7 @@ export class ReaderUI {
       // Update music for new chapter (only if music manager is ready)
       if (!skipMusicRefresh && this.musicManager && this._musicInitPromise) {
         await this._musicInitPromise;
+        if (layoutToken !== this._chapterLayoutToken) return;
         this.musicManager.onChapterChange(
           this.currentChapterIndex, 
           this.currentPageInChapter,
@@ -1782,10 +1593,6 @@ export class ReaderUI {
         );
       }
 
-      // Update page numbers
-      this.currentPage = this.calculateCurrentPageNumber();
-      this.totalPages = this.calculateTotalPages();
-      this.updatePageIndicator();
     } catch (error) {
       console.error(` Error loading chapter ${index}:`, error);
       console.error('Stack trace:', error.stack);
@@ -2454,6 +2261,7 @@ export class ReaderUI {
     
     // Update page number immediately
     this.currentPageInChapter = targetPage;
+    this._readingAnchor = this._getReadingAnchor();
     this.currentPage = this.calculateCurrentPageNumber();
     this.totalPages = this.calculateTotalPages();
     this.updatePageIndicator();
