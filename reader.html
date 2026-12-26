@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="BooksWithMusic">
     
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=v20261226-reader-width">
 </head>
 <body>
     <div id="reader-view">
@@ -382,7 +382,7 @@
                         <input type="range" id="text-width" min="10" max="100" step="5" value="100">
                         <span id="text-width-value">100%</span>
                         <small class="music-setting-explanation">
-                            Control line length: narrower (60-80%) for easier reading, wider (90-100%) for more content.
+                            Width of the reading column. The available range adjusts to your screen.
                         </small>
                     </div>
                 </div>
@@ -506,13 +506,14 @@
     <div id="toast-container" class="toast-container"></div>
 
     <!-- Load TextLayoutEngine first (non-module script) -->
-    <script src="js/core/text-layout-engine.js?v=v20261226-reading-position"></script>
+    <script src="js/core/text-layout-engine.js?v=v20261226-reader-width"></script>
 
     <script type="importmap">
         {
             "imports": {
-                "./js/core/acoustic-catalog.js": "./js/core/acoustic-catalog.js?v=v20261226-reading-position",
-                "./js/ui/reader.js": "./js/ui/reader.js?v=v20261226-reading-position"
+                "./js/core/acoustic-catalog.js": "./js/core/acoustic-catalog.js?v=v20261226-reader-width",
+                "./js/ui/reader.js": "./js/ui/reader.js?v=v20261226-reader-width",
+                "./js/ui/settings.js": "./js/ui/settings.js?v=v20261226-reader-width"
             }
         }
     </script>

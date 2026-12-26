@@ -31,10 +31,10 @@ fs.writeFileSync(SERVICE_WORKER_PATH, content, 'utf8');
 
 const reader = fs.readFileSync(READER_PATH, 'utf8');
 const versionedReader = reader.replace(
-  /((?:\.\/)?js\/(?:core\/(?:acoustic-catalog|text-layout-engine)|ui\/reader)\.js\?v=)[^"]+/g,
+  /((?:\.\/)?(?:styles\.css|js\/(?:core\/(?:acoustic-catalog|text-layout-engine)|ui\/(?:reader|settings))\.js)\?v=)[^"]+/g,
   `$1${version}`
 );
 fs.writeFileSync(READER_PATH, versionedReader, 'utf8');
 
-console.log(`✅ Updated service-worker.js and the reader's versioned scripts to ${version}`);
+console.log(`✅ Updated service-worker.js and the reader's versioned assets to ${version}`);
 console.log(`   Users will be notified to reload on next visit`);

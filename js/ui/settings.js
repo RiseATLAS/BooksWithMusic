@@ -73,7 +73,8 @@ export class SettingsUI {
     const hasTouchScreen = ('ontouchstart' in window) || 
                           (navigator.maxTouchPoints > 0) || 
                           (navigator.msMaxTouchPoints > 0);
-    const isSmallScreen = window.innerWidth <= 768; // Mobile/small tablet breakpoint
+    const isSmallScreen = window.innerWidth <= 768 ||
+      window.matchMedia('(pointer: coarse) and (max-height: 540px) and (orientation: landscape)').matches;
     
     return hasTouchScreen && isSmallScreen;
   }
@@ -181,14 +182,10 @@ export class SettingsUI {
 
     // Text width
     const textWidthInput = document.getElementById('text-width');
-    const textWidthValue = document.getElementById('text-width-value');
     
     textWidthInput?.addEventListener('input', (e) => {
-      const nextWidth = parseInt(e.target.value, 10);
-      this.settings.textWidth = Number.isFinite(nextWidth) ? nextWidth : 100;
-      if (textWidthValue) {
-        textWidthValue.textContent = `${this.settings.textWidth}%`;
-      }
+      this.settings.textWidth = Number(e.target.value);
+      this.syncTextWidthControl();
       this.saveSettings();
       this._emitLayoutChanged('textWidth');
     });
@@ -497,6 +494,21 @@ export class SettingsUI {
     document.querySelectorAll('.chapter-text').forEach((el) => el.style.setProperty('--reader-text-align', align));
   }
 
+  syncTextWidthControl(minimum) {
+    const input = document.getElementById('text-width');
+    const label = document.getElementById('text-width-value');
+    const min = minimum ?? Number(input?.min || 10);
+    const requested = Number(this.settings.textWidth);
+    let effective = Math.max(min, Math.min(100, Number.isFinite(requested) && requested > 0 ? requested : 100));
+    if (input) {
+      input.min = min;
+      input.value = effective;
+      effective = Number(input.value);
+    }
+    if (label) label.textContent = `${effective}%`;
+    return effective;
+  }
+
   applyBrightness() {
     const readerView = document.getElementById('reader-view');
     if (readerView) {
@@ -642,15 +654,7 @@ export class SettingsUI {
     if (lineHeightInput) lineHeightInput.value = this.settings.lineHeight;
     if (lineHeightValue) lineHeightValue.textContent = this.settings.lineHeight.toFixed(1);
 
-    const textWidthInput = document.getElementById('text-width');
-    const textWidthValue = document.getElementById('text-width-value');
-    if (textWidthInput) {
-      textWidthInput.disabled = false;
-      textWidthInput.value = this.settings.textWidth;
-    }
-    if (textWidthValue) {
-      textWidthValue.textContent = `${this.settings.textWidth}%`;
-    }
+    this.syncTextWidthControl();
 
     const fontFamilySelect = document.getElementById('font-family');
     if (fontFamilySelect) fontFamilySelect.value = this.settings.fontFamily;
