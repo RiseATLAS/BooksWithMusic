@@ -192,3 +192,33 @@ test('ferry cue understands an active paraphrase without turning breakfast memor
   assert.deepEqual(slugs([page(library),page(active,'adventure'),page(active,'adventure')]),
     ['candlelit-scriptorium','candlelit-scriptorium','ferry-of-the-reed-banks']);
 });
+
+test('five December 27 cues match live paraphrases, not memories or hypothetical scenes', () => {
+  const cases = [
+    ['arches-of-the-procession','The acolytes followed the priests through the cloister. The monks filed past the altar with incense.',
+      'monks filed into the chapel','peaceful'],
+    ['snow-at-the-high-pass','The mountain slope was covered in frost. They clambered upward through the snowdrift.',
+      'crossed the snowbound pass','adventure'],
+    ['anvil-and-ember','The smithy glowed. He pounded the iron with a hammer while his apprentice pumped the bellows.',
+      'hammer struck the anvil','joyful'],
+    ['squall-over-the-cog','A gale battered the mast and the deck rolled beneath their boots.',
+      'waves crashed over the deck','tense'],
+    ['astrolabe-of-the-stars','At the observatory she measured the planets with her quadrant and traced the moon on parchment.',
+      'charted the constellations','magical']
+  ];
+  const p = (sceneText,pageMood='peaceful') => ({sceneText,pageMood,lead:4,signal:7,energy:2,moodIntensity:2});
+  const quiet = p('She read quietly in the library by the hearth.');
+  const cuePlan = pages => planAcousticCues(ACOUSTIC_TRACKS,pages).map(t=>t.slug);
+  for (const [slug, scene, phrase, mood] of cases) {
+    const live = p(scene,mood);
+    const memory = p('She remembered how '+phrase+' years ago. She returned to her book.');
+    const imagined = p('She imagined how '+phrase+'. She turned the page quietly.');
+    assert.equal(cuePlan([live])[0],slug,scene);
+    assert.deepEqual(cuePlan([quiet,live,live,quiet,quiet]),
+      ['candlelit-scriptorium','candlelit-scriptorium',slug,slug,'candlelit-scriptorium']);
+    assert.deepEqual(cuePlan([quiet,memory,memory,imagined,imagined,quiet]),
+      Array(6).fill('candlelit-scriptorium'));
+    // A real scene immediately following reminiscence must still be eligible.
+    assert.equal(cuePlan([p(memory.sceneText+' '+scene,mood)])[0],slug);
+  }
+});

@@ -21,3 +21,8 @@ The December 26, 2026 batch uses the banks above for the original compositions
 Vigil of the Lanterns, Dew on the Orchard Wall, Ferry of the Reed Banks, Ribbons
 at the Fair, and Whispers Behind the Tapestry. Per-track sources are listed in
 the acoustic catalog. No sample banks or third-party song recordings are bundled.
+
+The December 27, 2026 batch uses the same individually recorded banks for Arches
+of the Procession, Snow at the High Pass, Anvil and Ember, Squall over the
+Cog, and Astrolabe of the Stars. Each composition has its own new melody and
+arrangement; per-track instrument credits are in the catalog.

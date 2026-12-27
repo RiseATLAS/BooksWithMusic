@@ -316,6 +316,76 @@ const entries = [
     settings:['court chamber','council room','palace corridor','tapestry','private chamber'], timeOfDay:['evening','night'],
     styleTags:['intrigue','secretive','unsettled','chamber','restrained','woodwind'], avoid:['battle','chase','festival','study','rest'],
     scenePhrases:['whispered behind the tapestry','secret council met','overheard the courtiers','plotted against the throne']
+  },
+  {
+    slug:'arches-of-the-procession', title:'Arches of the Procession', bpm:48, beatUnit:'half note', meter:'2/2', mode:'C Ionian', duration:40,
+    energy:1, intensity:2, tension:1, valence:4, tempo:'slow',
+    genre:'medieval-inspired sacred chamber instrumental', instruments:['bowed cello section','wooden recorder','concert harp'],
+    timbre:['soft bowed drone','breathy recorder','distant harp','acoustic','no vocals','no percussion'],
+    sampleCredits:[celloCredit,recorderCredit,harpCredit],
+    texture:'Antiphonal modal phrases over bowed pedal tones with widely spaced harp accents',
+    moods:['peaceful','magical','romantic'], scenes:['religious procession','pilgrim procession','solemn blessing','consecration'],
+    settings:['cloister procession','cathedral aisle','chapel altar'], timeOfDay:['morning','day','evening'],
+    styleTags:['sacred','reverent','liturgical','meditative','chamber','spacious'], avoid:['battle','chase','funeral','grief','revelry'],
+    currentSceneOnly:true,
+    scenePhrases:['monks filed into the chapel','pilgrims processed toward the altar','acolytes carried candles down the aisle'],
+    sceneSignals:[[['monks','pilgrims','acolytes','priests'],['altar','cloister','cathedral','chapel'],['procession','filed','filed past','chanted','carried candles','incense']]]
+  },
+  {
+    slug:'snow-at-the-high-pass', title:'Snow at the High Pass', bpm:74, meter:'5/4', mode:'D Aeolian', duration:40.541,
+    energy:2, intensity:2, tension:2, valence:3, tempo:'moderate',
+    genre:'medieval-inspired alpine pastoral', instruments:['concert harp','ocarina'],
+    timbre:['icy harp overtones','hollow breathy wind','natural decay','acoustic','no vocals','no percussion'],
+    sampleCredits:[harpCredit,ocarinaCredit],
+    texture:'Irregular five-beat walking pulse under airy, spacious wind phrases',
+    moods:['adventure','peaceful','mysterious'], scenes:['winter mountain crossing','snowbound journey','alpine climb','mountain expedition'],
+    settings:['snowy mountain pass','snowbound ridge','icy mountain path'], timeOfDay:['morning','day'],
+    styleTags:['wintry','alpine','pastoral','remote','windswept','quietly adventurous'], avoid:['battle','chase','revelry','warm hearth','reading'],
+    currentSceneOnly:true,
+    scenePhrases:['crossed the snowbound pass','climbed the icy ridge','trudged through snow toward the summit'],
+    sceneSignals:[[['ridge','pass','summit','mountain','slope'],['snow','snowdrift','ice','icy','frost','blizzard'],['climbed','clambered','trudged','ascended','scrambled','crossed','walked']]]
+  },
+  {
+    slug:'anvil-and-ember', title:'Anvil and Ember', bpm:112, meter:'4/4', mode:'A Aeolian', duration:38.571,
+    energy:4, intensity:3, tension:1, valence:4, tempo:'upbeat',
+    genre:'medieval-inspired rhythmic craft folk', instruments:['nylon-string guitar','concert harp','darbuka'],
+    timbre:['syncopated plucks','warm harp','dry hand drum','acoustic','no vocals'],
+    sampleCredits:[guitarCredit,harpCredit,percussionCredit],
+    texture:'Alternating plucked bass with lively harp answers and restrained hand-drum accents',
+    moods:['joyful','adventure','peaceful'], scenes:['smithing','metalworking','forging','blacksmith work'],
+    settings:['smithy','blacksmith forge','forge workshop'], timeOfDay:['morning','day','evening'],
+    styleTags:['work song','craft','rhythmic','earthy','purposeful','lively'], avoid:['sleep','grief','study','stealth','battle'],
+    currentSceneOnly:true,
+    scenePhrases:['hammer struck the anvil','heated iron in the forge','blacksmith drew the glowing steel'],
+    sceneSignals:[[['anvil','forge','smithy','blacksmith'],['hammer','tongs','bellows','steel','iron'],['struck','beat','pounded','heated','shaped','quenched','worked']]]
+  },
+  {
+    slug:'squall-over-the-cog', title:'Squall over the Cog', bpm:90, beatUnit:'dotted quarter', meter:'6/8', mode:'D-centered, Phrygian-inflected', duration:37.333,
+    energy:4, intensity:4, tension:4, valence:2, tempo:'moderate',
+    genre:'medieval-inspired nautical chamber suspense', instruments:['bowed cello section','concert harp','darbuka'],
+    timbre:['low sustained strings','sharp harp punctuation','rolling hand drums','acoustic','no vocals'],
+    sampleCredits:[celloCredit,harpCredit,percussionCredit],
+    texture:'Uneven rolling drum pulse under dark bowed swells and broken harp figures',
+    moods:['tense','dark','adventure'], scenes:['storm at sea','seafaring danger','ship in a squall','rough seas'],
+    settings:['storm-tossed ship','stormy ocean','sailing ship deck'], timeOfDay:['day','evening','night'],
+    styleTags:['nautical','tempestuous','urgent','storm','dramatic','compound meter'], avoid:['calm sea','rest','festival','reading','romance'],
+    currentSceneOnly:true,
+    scenePhrases:['waves crashed over the deck','squall tore at the sails','ship pitched in the storm'],
+    sceneSignals:[[['deck','ship','mast','sails','rigging'],['waves','squall','storm','gale','tempest'],['pitched','rolled','crashed','lashed','battered','tore','reefed','heaved']]]
+  },
+  {
+    slug:'astrolabe-of-the-stars', title:'Astrolabe of the Stars', bpm:60, meter:'4/4', mode:'B Aeolian', duration:40,
+    energy:1, intensity:2, tension:1, valence:4, tempo:'slow',
+    genre:'medieval-inspired celestial chamber ambient', instruments:['concert harp','wooden recorder'],
+    timbre:['high plucked notes','gentle breathy recorder','natural decay','acoustic','no vocals','no percussion'],
+    sampleCredits:[harpCredit,recorderCredit],
+    texture:'Slow widely spaced harp patterns with asymmetrical, lyrical wind responses',
+    moods:['magical','peaceful','mysterious'], scenes:['stargazing','astronomical discovery','celestial observation','star mapping'],
+    settings:['observatory','astronomer tower','star chart'], timeOfDay:['night','evening'],
+    styleTags:['celestial','wonder','contemplative','spacious','luminous','learned'], avoid:['battle','chase','revelry','horror','grief'],
+    currentSceneOnly:true,
+    scenePhrases:['aligned the brass astrolabe','charted the constellations','observed the stars from the tower'],
+    sceneSignals:[[['astrolabe','observatory','star chart','telescope','quadrant'],['stars','constellations','planets','moon','heavens'],['measured','charted','observed','aligned','traced','studied','mapped']]]
   }
 ];
 
@@ -344,8 +414,9 @@ const matches = (text, terms) => terms.filter(term => text.includes(' ' + words(
 // clauses so a memory does not suppress a new event elsewhere on the page.
 function currentSceneText(text) {
   const retrospective = /\b(?:remember(?:ed|s|ing)? (?:how|that|when|the time)|recalled|recollected|(?:years?|months?|weeks?|days?|hours?) ago|back then|used to)\b/i;
+  const hypothetical = /\b(?:imagined (?:how|that|what)|wondered what it would be like|might someday|hoped someday|dreamed of|if they ever)\b/i;
   return text.split(/[.!?;]+|\b(?:but|yet|however)\b/gi)
-    .filter(clause => !retrospective.test(clause)).join(' ; ');
+    .filter(clause => !retrospective.test(clause) && !hypothetical.test(clause)).join(' ; ');
 }
 
 export function rankAcousticTracks(tracks, context = {}, bookProfile = {}) {
