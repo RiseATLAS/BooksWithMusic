@@ -222,3 +222,32 @@ test('five December 27 cues match live paraphrases, not memories or hypothetical
     assert.equal(cuePlan([p(memory.sceneText+' '+scene,mood)])[0],slug);
   }
 });
+
+test('December 28 cues distinguish active craft, tracking, harvest, oath and cavern discovery from memories', () => {
+  const cases = [
+    ['bowl-of-bitter-herbs','The apothecary crushed dried leaves with a pestle, then mixed the herbs into an infusion.',
+      'ground herbs in the mortar','peaceful'],
+    ['footprints-in-the-bracken','The hunter examined the hoofprints where the stag had passed and followed the marks into the bracken.',
+      'followed the deer tracks','adventure'],
+    ['the-golden-sheaves','They cut barley with a sickle and stacked the sheaves beside the wagon.',
+      'bound the golden sheaves','joyful'],
+    ['the-sworn-banner','Before the queen the knight knelt and vowed his allegiance to her house.',
+      'swore fealty before the throne','peaceful'],
+    ['light-under-the-limestone','They descended into the cavern where crystals shimmered with a blue glow.',
+      'entered the luminous grotto','magical']
+  ];
+  const p = (sceneText,pageMood='peaceful') => ({sceneText,pageMood,lead:4,signal:7,energy:2,moodIntensity:2});
+  const quiet = p('She read quietly in the library by the hearth.');
+  const plan = pages => planAcousticCues(ACOUSTIC_TRACKS,pages).map(t=>t.slug);
+  for (const [slug, scene, phrase, mood] of cases) {
+    const live = p(scene,mood);
+    const memory = p('She remembered how '+phrase+' years ago. She returned to her book.');
+    const imagined = p('She imagined how '+phrase+'. She turned the page quietly.');
+    assert.equal(plan([live])[0],slug,scene);
+    assert.deepEqual(plan([quiet,live,live,quiet,quiet]),
+      ['candlelit-scriptorium','candlelit-scriptorium',slug,slug,'candlelit-scriptorium']);
+    assert.deepEqual(plan([quiet,memory,memory,imagined,imagined,quiet]),
+      Array(6).fill('candlelit-scriptorium'));
+    assert.equal(plan([p(memory.sceneText+' '+scene,mood)])[0],slug);
+  }
+});

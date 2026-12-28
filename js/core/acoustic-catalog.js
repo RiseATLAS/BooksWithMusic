@@ -386,7 +386,78 @@ const entries = [
     currentSceneOnly:true,
     scenePhrases:['aligned the brass astrolabe','charted the constellations','observed the stars from the tower'],
     sceneSignals:[[['astrolabe','observatory','star chart','telescope','quadrant'],['stars','constellations','planets','moon','heavens'],['measured','charted','observed','aligned','traced','studied','mapped']]]
+  },
+  {
+    slug:'bowl-of-bitter-herbs', title:'Bowl of Bitter Herbs', bpm:66, meter:'3/4', mode:'F Dorian', duration:38.182,
+    energy:1, intensity:2, tension:1, valence:3, tempo:'slow',
+    genre:'medieval-inspired herbalist chamber folk', instruments:['nylon-string guitar','ocarina'],
+    timbre:['soft picked guitar','breathy woodwind','gentle decay','acoustic','no percussion','no vocals'],
+    sampleCredits:[guitarCredit,ocarinaCredit],
+    texture:'Open picked chords and deliberately spaced wind responses for quiet hands-on healing',
+    moods:['peaceful','magical','sad'], scenes:['herbal remedy preparation','apothecary work','healing ritual','physician preparing medicine'],
+    settings:['herbalist workshop','apothecary chamber','physician dispensary'], timeOfDay:['morning','day','evening'],
+    styleTags:['healing','meditative','gentle','measured','craft','intimate'], avoid:['battle','chase','revelry','horror'],
+    currentSceneOnly:true,
+    scenePhrases:['ground herbs in the mortar','crushed herbs with a pestle','prepared the healing poultice'],
+    sceneSignals:[[['herbalist','apothecary','healer','physician'],['mortar','pestle','herbs','poultice','infusion'],['ground','crushed','mixed','pounded','steeped','prepared']]]
+  },
+  {
+    slug:'footprints-in-the-bracken', title:'Footprints in the Bracken', bpm:196, beatUnit:'eighth note (98 quarter-note equivalent)', meter:'7/8', mode:'A Aeolian', duration:38.571,
+    energy:3, intensity:3, tension:2, valence:3, tempo:'moderate',
+    genre:'medieval-inspired asymmetric woodland folk', instruments:['nylon-string guitar','wooden recorder','darbuka'],
+    timbre:['clipped low plucks','nimble recorder','restrained dry drum','acoustic','no vocals'],
+    sampleCredits:[guitarCredit,recorderCredit,percussionCredit],
+    texture:'Seven-eighth pulse grouped 2+2+3 with short answering recorder notes',
+    moods:['adventure','mysterious','tense'], scenes:['tracking game','following animal tracks','forest tracking','stalking quarry'],
+    settings:['woodland spoor','forest hunt','bracken trail'], timeOfDay:['morning','day'],
+    styleTags:['woodland','asymmetric meter','alert','nimble','rhythmic','earthy'], avoid:['battle','repose','grief','festival','reading'],
+    currentSceneOnly:true,
+    scenePhrases:['followed the deer tracks','tracked the quarry through the woods','followed fresh hoofprints'],
+    sceneSignals:[[['deer','stag','quarry','boar','hare'],['tracks','hoofprints','spoor','footprints'],['followed','tracked','examined','traced','studied','stalked']]]
+  },
+  {
+    slug:'the-golden-sheaves', title:'The Golden Sheaves', bpm:116, meter:'4/4', mode:'C Mixolydian', duration:37.241,
+    energy:4, intensity:3, tension:1, valence:5, tempo:'upbeat',
+    genre:'medieval-inspired harvest dance folk', instruments:['concert harp','wooden recorder','tambourine'],
+    timbre:['warm plucked pulse','bright woodwind','light jingles','acoustic','no vocals'],
+    sampleCredits:[harpCredit,recorderCredit,percussionCredit],
+    texture:'Buoyant duple dance with staggered treble notes and light backbeat jingles',
+    moods:['joyful','adventure','peaceful'], scenes:['bringing in the harvest','reaping grain','harvest work','binding sheaves'],
+    settings:['wheat field at harvest','harvest field','barley harvest'], timeOfDay:['morning','day','evening'],
+    styleTags:['rustic','harvest','folk dance','communal','buoyant','agrarian'], avoid:['grief','battle','study','rest','stealth'],
+    currentSceneOnly:true,
+    scenePhrases:['bound the golden sheaves','reaped the wheat','gathered the harvest'],
+    sceneSignals:[[['wheat','barley','grain','corn'],['sickle','sheaves','bundles','stalks'],['reaped','cut','bound','gathered','stacked','carried']]]
+  },
+  {
+    slug:'the-sworn-banner', title:'The Sworn Banner', bpm:58, beatUnit:'half note', meter:'3/2', mode:'G Dorian', duration:37.241,
+    energy:1, intensity:2, tension:2, valence:4, tempo:'slow',
+    genre:'medieval-inspired courtly chamber instrumental', instruments:['bowed cello section','concert harp'],
+    timbre:['warm low bowed strings','quiet harp replies','acoustic','no percussion','no vocals'],
+    sampleCredits:[celloCredit,harpCredit],
+    texture:'Measured three-half-note phrases with low bowed harmony and sparse harp punctuation',
+    moods:['peaceful','epic','romantic'], scenes:['swearing fealty','formal knighting','oath of allegiance','ceremonial pledge'],
+    settings:['throne room ceremony','great hall oath','royal court ceremony'], timeOfDay:['morning','day','evening'],
+    styleTags:['courtly','solemn','dignified','ceremonial','chamber','measured'], avoid:['battle','pursuit','revelry','brawl','grief'],
+    currentSceneOnly:true,
+    scenePhrases:['swore fealty before the throne','knelt to take the oath','pledged allegiance to the crown'],
+    sceneSignals:[[['king','queen','lord','ruler','sovereign'],['oath','fealty','allegiance','pledge'],['knelt','swore','pledged','vowed','proclaimed']]]
+  },
+  {
+    slug:'light-under-the-limestone', title:'Light Under the Limestone', bpm:46, meter:'4/4', mode:'B-flat Lydian', duration:41.739,
+    energy:1, intensity:2, tension:1, valence:4, tempo:'slow',
+    genre:'medieval-inspired subterranean fantasy chamber ambient', instruments:['concert harp','ocarina'],
+    timbre:['spaced harp resonance','hollow gentle wind','acoustic','no percussion','no vocals'],
+    sampleCredits:[harpCredit,ocarinaCredit],
+    texture:'Wide harp intervals and slowly emerging sustained wind melody suggesting luminous cavern depths',
+    moods:['magical','mysterious','peaceful'], scenes:['discovering a luminous cavern','crystal grotto discovery','underground wonder'],
+    settings:['luminous grotto','crystal cavern','glowing underground chamber'], timeOfDay:['night','day'],
+    styleTags:['ethereal','awe','spacious','underground','delicate','luminous'], avoid:['battle','pursuit','horror','revelry','grief'],
+    currentSceneOnly:true,
+    scenePhrases:['crystals illuminated the cavern','entered the luminous grotto','glowing crystals lined the cave'],
+    sceneSignals:[[['cave','cavern','grotto','limestone','stalactites'],['crystals','crystal','glow','glowing','luminous'],['entered','stepped','emerged','descended','discovered','illuminated','shimmered']]]
   }
+
 ];
 
 export const ACOUSTIC_TRACKS = entries.map(({slug, ...details}) => {

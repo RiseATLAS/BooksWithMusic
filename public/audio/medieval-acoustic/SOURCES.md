@@ -26,3 +26,8 @@ The December 27, 2026 batch uses the same individually recorded banks for Arches
 of the Procession, Snow at the High Pass, Anvil and Ember, Squall over the
 Cog, and Astrolabe of the Stars. Each composition has its own new melody and
 arrangement; per-track instrument credits are in the catalog.
+
+The December 28, 2026 batch uses the same documented CC0 recorded instrument notes
+in five new original arrangements: Bowl of Bitter Herbs, Footprints in the Bracken,
+The Golden Sheaves, The Sworn Banner, and Light Under the Limestone. Per-track
+credits identify the exact instruments used.
