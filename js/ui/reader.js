@@ -858,7 +858,25 @@ export class ReaderUI {
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', handleViewportResize, { passive: true });
     }
+    this._syncVisibleReaderHeight();
     this._lastViewportSnapshot = this._getViewportSnapshot();
+  }
+
+  // Mobile browser toolbars can shrink the visual viewport before the layout
+  // viewport (and its dynamic CSS units) catches up. Size the *whole* reader,
+  // not just its text, so the page indicator stays inside the visible area.
+  _syncVisibleReaderHeight() {
+    const reader = document.getElementById('reader-view');
+    if (!reader) return;
+    const mobile = window.innerWidth <= 768 || window.matchMedia('(pointer: coarse)').matches;
+    const visual = window.visualViewport;
+    const height = visual?.height;
+    // Pinch zoom is not a layout resize; retain CSS sizing in that case.
+    const atNormalScale = Math.abs((visual?.scale ?? 1) - 1) < 0.01;
+    const nextHeight = mobile && atNormalScale && Number.isFinite(height) && height > 0
+      ? `${Math.floor(height)}px`
+      : '';
+    if (reader.style.height !== nextHeight) reader.style.height = nextHeight;
   }
 
   _getViewportSnapshot() {
@@ -870,6 +888,8 @@ export class ReaderUI {
   }
 
   _handleViewportResize() {
+    // Apply the visible height immediately, even during initialization.
+    this._syncVisibleReaderHeight();
     if (this._isInitializing || this.currentChapterIndex < 0 || !this.chapters?.length) {
       return;
     }
