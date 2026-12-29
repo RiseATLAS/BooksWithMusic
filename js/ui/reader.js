@@ -31,6 +31,7 @@ export class ReaderUI {
     this.layoutEngine = null; // Will be initialized when needed
     this.charsPerPage = this.getPageDensityFromSettings(); // Get from settings or default
     this._isFlipping = false; // Prevent multiple simultaneous flips
+    this._pageFlipPromise = null;
     this._isInitializing = false; // Flag to prevent re-pagination during initialization
     
     this._isTurningPage = false;
@@ -926,6 +927,8 @@ export class ReaderUI {
   }
 
   async _repaginateCurrentChapterPreservePosition({ clearLayoutCache = false } = {}) {
+    // Do not replace the page DOM or measure its transform mid-flip.
+    if (this._pageFlipPromise) await this._pageFlipPromise;
     if (this._isInitializing || this.currentChapterIndex < 0 || !this.chapters?.length || this._repaginationPromise) {
       return;
     }
@@ -967,6 +970,7 @@ export class ReaderUI {
     }
 
     window.requestAnimationFrame(() => {
+      if (this._isFlipping) return; // Check the incoming page when the animation finishes.
       const chapterTextEl = document.querySelector('.chapter-text');
       if (!chapterTextEl) return;
 
@@ -1257,7 +1261,9 @@ export class ReaderUI {
     return dimensions;
   }
 
-  async loadChapter(index, { pageInChapter = 1, preservePage = false, skipMusicRefresh = false, readingAnchor = null } = {}) {
+  async loadChapter(index, { pageInChapter = 1, preservePage = false, skipMusicRefresh = false, readingAnchor = null, flipDirection = null } = {}) {
+    if (flipDirection && this._isFlipping) return;
+    let flipPromise = null;
     try {
       if (index < 0 || index >= this.chapters.length) {
         console.error(' Invalid chapter index:', index, '(total chapters:', this.chapters.length, ')');
@@ -1281,8 +1287,9 @@ export class ReaderUI {
       document.documentElement.style.setProperty('--page-width', '100%');
       document.documentElement.style.setProperty('--page-gap', `${pageGap}px`);
       
-      // First, render an empty page structure to ensure DOM elements exist
-      if (!this.chapterPages[index]) {
+      // Keep the outgoing page on-screen while laying out an uncached chapter.
+      // Its existing page structure can be measured without a Loading flash.
+      if (!this.chapterPages[index] && !(flipDirection && document.querySelector('.page-viewport > .chapter-text'))) {
         this._renderEmptyPageStructure();
       }
 
@@ -1301,8 +1308,10 @@ export class ReaderUI {
         : 1);
       this._readingAnchor = anchorPage ? readingAnchor : this._getReadingAnchor();
       
-      // Render current page
-      this.renderCurrentPage();
+      // Sequential chapter turns use the same incoming-page animation as an
+      // ordinary page turn. Initial load, reflow and chapter jumps stay instant.
+      flipPromise = flipDirection ? this._animatePageTransition(this.currentPageInChapter, flipDirection, { checkOverflow: true }) : null;
+      if (!flipPromise) this.renderCurrentPage();
 
       // Update UI
       document.title = `${this.currentBook.title} - BooksWithMusic`;
@@ -1346,6 +1355,8 @@ export class ReaderUI {
       console.error(` Error loading chapter ${index}:`, error);
       console.error('Stack trace:', error.stack);
       this.showToast(`Failed to load chapter: ${error.message}`, 'error');
+    } finally {
+      if (flipPromise) await flipPromise;
     }
   }
 
@@ -1399,34 +1410,7 @@ export class ReaderUI {
       // Debug: Log page content sample to verify line breaks
       this._logPageContentSample(pageContent);
       
-      // Handle internal EPUB links
-      contentEl.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', (e) => {
-          const href = link.getAttribute('href');
-          
-          // If it's an anchor link (internal page navigation)
-          if (href && href.startsWith('#')) {
-            // Allow it to work naturally
-            return;
-          }
-          
-          // If it's a chapter reference or internal epub link
-          if (href && !href.startsWith('http')) {
-            e.preventDefault();
-            // Try to find matching chapter
-            const chapterIndex = this.findChapterByHref(href);
-            if (chapterIndex !== -1) {
-              this.loadChapter(chapterIndex);
-            }
-            return;
-          }
-          
-          // Prevent external links from navigating away
-          if (href && (href.startsWith('http') || href.startsWith('//'))) {
-            e.preventDefault();
-          }
-        });
-      });
+      this._bindPageLinks(contentEl);
 
       // Update progress indicator
       this.updatePageIndicator();
@@ -1459,6 +1443,37 @@ export class ReaderUI {
     }
   }
   
+  _bindPageLinks(container) {
+    // Handle internal EPUB links
+    container.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+
+        // If it's an anchor link (internal page navigation)
+        if (href && href.startsWith('#')) {
+          // Allow it to work naturally
+          return;
+        }
+
+        // If it's a chapter reference or internal epub link
+        if (href && !href.startsWith('http')) {
+          e.preventDefault();
+          // Try to find matching chapter
+          const chapterIndex = this.findChapterByHref(href);
+          if (chapterIndex !== -1) {
+            this.loadChapter(chapterIndex);
+          }
+          return;
+        }
+
+        // Prevent external links from navigating away
+        if (href && (href.startsWith('http') || href.startsWith('//'))) {
+          e.preventDefault();
+        }
+      });
+    });
+  }
+
   /**
    * Debug: Log sample of page content to verify line breaks
    */
@@ -1807,82 +1822,68 @@ export class ReaderUI {
   }
 
   /**
-   * Flip to a specific page within the current chapter with animation
+   * Animate the incoming page over the existing page, regardless of chapter.
+   * Chapter/page state and page content are resolved before starting the flip.
    */
-  async _flipToPage(targetPage, direction = 'next') {
-    const pages = this.chapterPages[this.currentChapterIndex];
-    if (!pages || targetPage < 1 || targetPage > pages.length) return;
-    
-    const oldPage = this.currentPageInChapter;
-    
-    const chapterText = document.querySelector('.chapter-text');
-    if (!chapterText) {
-      return;
-    }
-    
-    // Get container
-    const pageViewport = chapterText.parentElement;
-    
-    // Hide scrollbar during flip animation
-    pageViewport.classList.add('flipping');
-    
-    // Create new page element that will flip in
+  _animatePageTransition(targetPage, direction, { checkOverflow = false } = {}) {
+    const chapterText = document.querySelector('.page-viewport > .chapter-text');
+    const pageViewport = chapterText?.parentElement;
+    const pageContent = this.chapterPages[this.currentChapterIndex]?.[targetPage - 1];
+    if (!pageViewport || !pageContent?.trim()) return null;
+
     const newPageDiv = document.createElement('div');
     newPageDiv.className = 'chapter-text';
     newPageDiv.setAttribute('data-page', targetPage);
     newPageDiv.setAttribute('data-chapter', this.currentChapterIndex);
-    
-    // Set the new page content
-    const pageIndex = targetPage - 1;
-    const pageContent = pages[pageIndex] || pages[0];
     newPageDiv.innerHTML = pageContent;
-    
-    // CRITICAL: Add to DOM with pre-render class to let browser calculate text layout invisibly
+    this._bindPageLinks(newPageDiv);
+
     newPageDiv.classList.add('pre-render');
+    pageViewport.classList.add('flipping');
     pageViewport.appendChild(newPageDiv);
-    
-    // Force reflow to calculate all text layouts
+    // Force reflow while the incoming page is invisible.
     void newPageDiv.offsetHeight;
-    
-    // Remove pre-render class and add animation
     newPageDiv.classList.remove('pre-render');
     const animClass = direction === 'next' ? 'flipping-next' : 'flipping-prev';
     newPageDiv.classList.add(animClass);
-    
-    // Update page number immediately
-    this.currentPageInChapter = targetPage;
-    this._readingAnchor = this._getReadingAnchor();
-    this.updatePageIndicator();
-    this._updateNavButtons();
-    
-    // Notify music manager about page change
-    this._notifyPageChange(oldPage, targetPage);
-    
-    this.saveProgress();
 
-    // Wait for animation to complete (700ms)
-    await new Promise(resolve => setTimeout(resolve, 700));
-    
-    // Remove old page and animation class
-    if (chapterText && chapterText.parentElement) {
-      chapterText.remove();
-    }
-    newPageDiv.classList.remove(animClass);
-    
-    // Restore scrollbar
-    pageViewport.classList.remove('flipping');
-     // Clean up any duplicate chapter-text elements
-    const allChapterTexts = pageViewport.querySelectorAll('.chapter-text');
-    if (allChapterTexts.length > 1) {
-      allChapterTexts.forEach((element, index) => {
-        if (index < allChapterTexts.length - 1) {
-          element.remove();
+    this._isFlipping = true;
+    const flipPromise = new Promise(resolve => setTimeout(resolve, 700))
+      .finally(() => {
+        chapterText.remove();
+        newPageDiv.classList.remove(animClass);
+        pageViewport.classList.remove('flipping');
+        this._isFlipping = false;
+        this._pageFlipPromise = null;
+        // A chapter jump may have replaced this viewport while the flip ran.
+        if (checkOverflow && pageViewport.isConnected) {
+          this._lastViewportSnapshot = this._getViewportSnapshot();
+          this._scheduleMobileOverflowGuard();
         }
       });
-    }
+    this._pageFlipPromise = flipPromise;
+    return flipPromise;
+  }
+
+  async _flipToPage(targetPage, direction = 'next') {
+    if (this._isFlipping) return;
+    const pages = this.chapterPages[this.currentChapterIndex];
+    if (!pages || targetPage < 1 || targetPage > pages.length) return;
+
+    const oldPage = this.currentPageInChapter;
+    this.currentPageInChapter = targetPage;
+    this._readingAnchor = this._getReadingAnchor();
+    const flipPromise = this._animatePageTransition(targetPage, direction);
+    if (!flipPromise) this.renderCurrentPage();
+    this.updatePageIndicator();
+    this._updateNavButtons();
+    this._notifyPageChange(oldPage, targetPage);
+    this.saveProgress();
+    if (flipPromise) await flipPromise;
   }
 
   async goToNextPage() {
+    if (this._isFlipping) return;
     try {
       const currentPagesInChapter = this.pagesPerChapter[this.currentChapterIndex] || 1;
       
@@ -1901,6 +1902,7 @@ export class ReaderUI {
   }
 
   async goToPreviousPage() {
+    if (this._isFlipping) return;
     try {
       // If at start of chapter, go to previous chapter
       if (this.currentPageInChapter <= 1) {
@@ -1920,8 +1922,7 @@ export class ReaderUI {
     try {
       if (this.currentChapterIndex >= this.chapters.length - 1) return;
       
-      this.currentPageInChapter = 1;
-      await this.loadChapter(this.currentChapterIndex + 1, { pageInChapter: 1, preservePage: false });
+      await this.loadChapter(this.currentChapterIndex + 1, { pageInChapter: 1, preservePage: false, flipDirection: 'next' });
     } catch (error) {
       console.error(' Error navigating to next chapter:', error);
       console.error('Stack trace:', error.stack);
@@ -1935,7 +1936,7 @@ export class ReaderUI {
       
       const prevChapterIndex = this.currentChapterIndex - 1;
       // Jump to the end of the previous chapter; page is clamped after pagination.
-      await this.loadChapter(prevChapterIndex, { pageInChapter: Number.MAX_SAFE_INTEGER, preservePage: true });
+      await this.loadChapter(prevChapterIndex, { pageInChapter: Number.MAX_SAFE_INTEGER, preservePage: true, flipDirection: 'prev' });
     } catch (error) {
       console.error(' Error navigating to previous chapter:', error);
       console.error('Stack trace:', error.stack);
