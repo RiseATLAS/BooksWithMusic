@@ -78,6 +78,7 @@ body {
 }
 
 body.reader-page {
+  min-height: 0; /* Do not let the library's 100vh minimum extend the reader. */
   overflow: hidden;
   overscroll-behavior: none;
   scrollbar-width: none;
@@ -379,9 +380,11 @@ body.reader-page::-webkit-scrollbar {
 
 /* Reader */
 #reader-view {
-  min-height: 100vh;
+  /* 100vh describes the larger viewport on mobile. Do not use it as a
+     minimum: that defeats 100dvh when the browser chrome is visible. */
   height: 100vh;
   height: 100dvh;
+  min-height: 0;
   position: relative;
   background: var(--page-paper-bg, var(--reader-bg));
   color: var(--page-paper-text, var(--reader-text));
@@ -1568,8 +1571,9 @@ body.reader-page::-webkit-scrollbar {
   left: -280px;
   z-index: 999;
   transition: left 0.3s;
+  height: 100vh;
   height: 100dvh;
-  min-height: 100vh;
+  min-height: 0;
 }
 
 :-webkit-full-screen .chapter-sidebar {
@@ -1577,8 +1581,9 @@ body.reader-page::-webkit-scrollbar {
   left: -280px;
   z-index: 999;
   transition: left 0.3s;
+  height: 100vh;
   height: 100dvh;
-  min-height: 100vh;
+  min-height: 0;
 }
 
 :fullscreen .chapter-sidebar:hover,
@@ -1620,8 +1625,8 @@ html:-ms-fullscreen .page-indicator,
 
 :fullscreen .page-container,
 :-webkit-full-screen .page-container {
-  height: 100dvh !important; /* Use dynamic viewport height */
-  min-height: 100vh !important;
+  height: 100% !important; /* Fit the already sized reader, including safe-area padding. */
+  min-height: 0 !important;
 } 
 
 :fullscreen .chapter-text,
