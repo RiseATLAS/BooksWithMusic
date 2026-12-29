@@ -251,3 +251,32 @@ test('December 28 cues distinguish active craft, tracking, harvest, oath and cav
     assert.equal(plan([p(memory.sceneText+' '+scene,mood)])[0],slug);
   }
 });
+
+test('December 29 cues distinguish active burial, riding, dispatch, weaving and night watch from recalled scenes', () => {
+  const cases = [
+    ['earth-over-the-cairn','The mourners lowered the coffin into the grave. Then they shoveled earth over the lid.',
+      'laid him in the grave','sad'],
+    ['hooves-over-the-downs','She gripped the reins of her mare and cantered along the grassy road.',
+      'rode across the open downs','adventure'],
+    ['wax-and-the-signet','He melted wax over the folded missive and stamped it with the royal seal.',
+      'sealed the royal dispatch','mysterious'],
+    ['threads-on-the-loom','At the loom she drew the wool through the warp and passed the shuttle again.',
+      'worked the shuttle through the warp','joyful'],
+    ['the-watchers-hour','The sentry patrolled the battlements beneath a black midnight sky.',
+      'paced the rampart at midnight','tense']
+  ];
+  const p = (sceneText,pageMood='peaceful') => ({sceneText,pageMood,lead:4,signal:7,energy:2,moodIntensity:2});
+  const quiet = p('She read quietly in the library by the hearth.');
+  const plan = pages => planAcousticCues(ACOUSTIC_TRACKS,pages).map(t=>t.slug);
+  for (const [slug, scene, phrase, mood] of cases) {
+    const live = p(scene,mood);
+    const memory = p('She remembered how '+phrase+' years ago. She returned to her book.');
+    const imagined = p('She imagined how '+phrase+'. She turned the page quietly.');
+    assert.equal(plan([live])[0],slug,scene);
+    assert.deepEqual(plan([quiet,live,live,quiet,quiet]),
+      ['candlelit-scriptorium','candlelit-scriptorium',slug,slug,'candlelit-scriptorium']);
+    assert.deepEqual(plan([quiet,memory,memory,imagined,imagined,quiet]),
+      Array(6).fill('candlelit-scriptorium'));
+    assert.equal(plan([p(memory.sceneText+' '+scene,mood)])[0],slug);
+  }
+});

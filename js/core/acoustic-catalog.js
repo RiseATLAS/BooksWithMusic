@@ -456,6 +456,76 @@ const entries = [
     currentSceneOnly:true,
     scenePhrases:['crystals illuminated the cavern','entered the luminous grotto','glowing crystals lined the cave'],
     sceneSignals:[[['cave','cavern','grotto','limestone','stalactites'],['crystals','crystal','glow','glowing','luminous'],['entered','stepped','emerged','descended','discovered','illuminated','shimmered']]]
+  },
+  {
+    slug:'earth-over-the-cairn', title:'Earth over the Cairn', bpm:52, meter:'4/4', mode:'A Aeolian', duration:41.538,
+    energy:1, intensity:3, tension:1, valence:1, tempo:'slow',
+    genre:'medieval-inspired funeral chamber lament', instruments:['bowed cello section','concert harp'],
+    timbre:['low bowed lament','soft harp resonances','acoustic','no percussion','no vocals'],
+    sampleCredits:[celloCredit,harpCredit],
+    texture:'Low sustained bass and descending bowed phrases, with widely separated harp punctuation',
+    moods:['sad','peaceful','dark'], scenes:['burial ceremony','laying the dead to rest','funeral at the grave','raising a cairn'],
+    settings:['graveyard','burial ground','grave','cairn'], timeOfDay:['morning','day','evening'],
+    styleTags:['mourning','solemn','lament','restrained','chamber','grief'], avoid:['battle','chase','celebration','romance'],
+    currentSceneOnly:true,
+    scenePhrases:['laid him in the grave','lowered the coffin into the grave','heaped stones over the cairn'],
+    sceneSignals:[[['coffin','shroud','corpse','body','dead'],['grave','cairn','burial','earth','tomb'],['lowered','buried','laid','covered','shovelled','shoveled']]]
+  },
+  {
+    slug:'hooves-over-the-downs', title:'Hooves over the Downs', bpm:108, beatUnit:'dotted quarter', meter:'6/8', mode:'D Mixolydian', duration:37.778,
+    energy:4, intensity:3, tension:1, valence:4, tempo:'upbeat',
+    genre:'medieval-inspired mounted journey folk', instruments:['nylon-string guitar','wooden recorder','darbuka'],
+    timbre:['rolling plucked strings','bright wind replies','soft dry percussion','acoustic','no vocals'],
+    sampleCredits:[guitarCredit,recorderCredit,percussionCredit],
+    texture:'Rolling compound-meter plucks and shifting recorder motifs evoke a brisk ride in open country',
+    moods:['adventure','joyful','peaceful'], scenes:['mounted travel','horseback journey','riding across open country'],
+    settings:['open downs','bridleway','country road','rolling meadow'], timeOfDay:['morning','day','evening'],
+    styleTags:['pastoral','riding','travelling','buoyant','compound meter','open'], avoid:['battle','pursuit','funeral','quiet study','horror'],
+    currentSceneOnly:true,
+    scenePhrases:['rode across the open downs','cantered along the bridleway','trotted across the meadow'],
+    sceneSignals:[[['horse','horses','mare','stallion','pony'],['saddle','reins','hooves','bridle','road','meadow','downs'],['rode','trotted','cantered','galloped','spurred']]]
+  },
+  {
+    slug:'wax-and-the-signet', title:'Wax and the Signet', bpm:84, meter:'5/4', mode:'B-centered, Phrygian-inflected', duration:39.286,
+    energy:2, intensity:3, tension:3, valence:3, tempo:'moderate',
+    genre:'medieval-inspired diplomatic chamber folk', instruments:['nylon-string guitar','ocarina','concert harp'],
+    timbre:['uneven picked figure','breathy modal wind','muted harp resonance','acoustic','no percussion','no vocals'],
+    sampleCredits:[guitarCredit,ocarinaCredit,harpCredit],
+    texture:'Uneven five-beat plucks with questioning wind responses and discreet treble accents',
+    moods:['mysterious','tense','peaceful'], scenes:['sealing a royal dispatch','secret correspondence','sending a diplomatic message'],
+    settings:['council chamber','royal writing desk','chancery'], timeOfDay:['day','evening','night'],
+    styleTags:['intrigue','diplomatic','confidential','courtly','asymmetric meter','measured'], avoid:['battle','festivity','chase','grief'],
+    currentSceneOnly:true,
+    scenePhrases:['pressed his signet into the wax','sealed the royal dispatch','sealed the letter with wax'],
+    sceneSignals:[[['dispatch','letter','missive','parchment','message'],['wax','signet','seal','sealing wax'],['pressed','sealed','stamped','melted','folded']]]
+  },
+  {
+    slug:'threads-on-the-loom', title:'Threads on the Loom', bpm:94, meter:'3/4', mode:'F Ionian', duration:38.298,
+    energy:3, intensity:2, tension:1, valence:4, tempo:'moderate',
+    genre:'medieval-inspired textile work folk', instruments:['nylon-string guitar','concert harp','tambourine'],
+    timbre:['interlocking plucked strings','light occasional jingle','acoustic','no vocals'],
+    sampleCredits:[guitarCredit,harpCredit,percussionCredit],
+    texture:'Loping three-beat pulse with alternating bass plucks and small treble patterns',
+    moods:['peaceful','joyful','adventure'], scenes:['weaving cloth','working at a loom','textile craft','weaver at work'],
+    settings:['weavers workshop','loom room','textile guild'], timeOfDay:['morning','day','evening'],
+    styleTags:['rustic','craft','rhythmic','textile','gentle','busy'], avoid:['battle','chase','horror','grave','romance'],
+    currentSceneOnly:true,
+    scenePhrases:['worked the shuttle through the warp','wove the wool on the loom','passed the shuttle across the loom'],
+    sceneSignals:[[['loom','weaver','weaving'],['warp','weft','shuttle','wool','threads'],['passed','wove','threaded','worked','pulled','drew']]]
+  },
+  {
+    slug:'the-watchers-hour', title:'The Watcher’s Hour', bpm:62, meter:'3/4', mode:'E Dorian', duration:40.645,
+    energy:1, intensity:3, tension:3, valence:2, tempo:'slow',
+    genre:'medieval-inspired nocturnal watch chamber ambient', instruments:['bowed cello section','wooden recorder','concert harp'],
+    timbre:['low sustained cello','quiet breathy wind','sparse harp','acoustic','no percussion','no vocals'],
+    sampleCredits:[celloCredit,recorderCredit,harpCredit],
+    texture:'Long bowed octaves and sparse wind phrases with occasional plucked punctuation',
+    moods:['mysterious','tense','peaceful'], scenes:['keeping the night watch','standing sentry','patrolling castle walls at night'],
+    settings:['watchtower','battlements','rampart at night','guard post'], timeOfDay:['night','evening'],
+    styleTags:['nocturnal','suspense','watchful','hushed','ambient','restrained'], avoid:['battle','chase','festival','romance','funeral'],
+    currentSceneOnly:true,
+    scenePhrases:['stood watch on the battlements','paced the rampart at midnight','kept the night watch'],
+    sceneSignals:[[['sentry','guard','watchman','watch'],['rampart','battlements','watchtower','parapet','wall'],['paced','patrolled','stood','watched','guarded','kept']]]
   }
 
 ];

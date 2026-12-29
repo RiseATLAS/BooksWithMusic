@@ -31,3 +31,7 @@ The December 28, 2026 batch uses the same documented CC0 recorded instrument not
 in five new original arrangements: Bowl of Bitter Herbs, Footprints in the Bracken,
 The Golden Sheaves, The Sworn Banner, and Light Under the Limestone. Per-track
 credits identify the exact instruments used.
+
+The December 29, 2026 batch adds Earth over the Cairn, Hooves over the Downs,
+Wax and the Signet, Threads on the Loom and The Watcher's Hour. All are new
+original arrangements of the same documented CC0 notes with per-track credits.
