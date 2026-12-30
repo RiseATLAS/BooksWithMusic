@@ -35,3 +35,8 @@ credits identify the exact instruments used.
 The December 29, 2026 batch adds Earth over the Cairn, Hooves over the Downs,
 Wax and the Signet, Threads on the Loom and The Watcher's Hour. All are new
 original arrangements of the same documented CC0 notes with per-track credits.
+
+The December 30, 2026 batch adds Kiln of Red Clay, Pennants over the Lists,
+Lanterns on the Mere, Hall of Judgment and Rune in the Ash. These are original
+instrumental arrangements of the same individually recorded CC0 notes; each
+track's exact instrument sources are credited in the catalog.

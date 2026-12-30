@@ -280,3 +280,32 @@ test('December 29 cues distinguish active burial, riding, dispatch, weaving and 
     assert.equal(plan([p(memory.sceneText+' '+scene,mood)])[0],slug);
   }
 });
+
+test('December 30 cues recognize pottery, tournament crowds, fishing, judgment and ritual without recollection shifts', () => {
+  const cases = [
+    ['kiln-of-red-clay','The potter centered a lump of wet clay. She spun the wheel and raised the walls of a jug.',
+      'shaped the clay on the wheel','peaceful'],
+    ['pennants-over-the-lists','At the tournament the spectators applauded as the herald announced the next contestant.',
+      'crowd cheered at the joust','joyful'],
+    ['lanterns-on-the-mere','He baited the hook for trout and lowered the line into the dark water.',
+      'cast the fishing line','peaceful'],
+    ['hall-of-judgment','The witness testified before the magistrate, who questioned the accused.',
+      'the magistrate pronounced sentence','tense'],
+    ['rune-in-the-ash','She inscribed a sigil inside the ritual circle. Magic sparked across the ash.',
+      'traced a glowing rune in the circle','magical']
+  ];
+  const p = (sceneText,pageMood='peaceful') => ({sceneText,pageMood,lead:4,signal:7,energy:2,moodIntensity:2});
+  const quiet = p('She read quietly in the library by the hearth.');
+  const plan = pages => planAcousticCues(ACOUSTIC_TRACKS,pages).map(t=>t.slug);
+  for (const [slug, scene, phrase, mood] of cases) {
+    const live = p(scene,mood);
+    const memory = p('She remembered how '+phrase+' years ago. She returned to her book.');
+    const imagined = p('She imagined how '+phrase+'. She turned the page quietly.');
+    assert.equal(plan([live])[0],slug,scene);
+    assert.deepEqual(plan([quiet,live,live,quiet,quiet]),
+      ['candlelit-scriptorium','candlelit-scriptorium',slug,slug,'candlelit-scriptorium']);
+    assert.deepEqual(plan([quiet,memory,memory,imagined,imagined,quiet]),
+      Array(6).fill('candlelit-scriptorium'));
+    assert.equal(plan([p(memory.sceneText+' '+scene,mood)])[0],slug);
+  }
+});

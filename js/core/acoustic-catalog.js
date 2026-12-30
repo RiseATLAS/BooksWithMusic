@@ -526,6 +526,71 @@ const entries = [
     currentSceneOnly:true,
     scenePhrases:['stood watch on the battlements','paced the rampart at midnight','kept the night watch'],
     sceneSignals:[[['sentry','guard','watchman','watch'],['rampart','battlements','watchtower','parapet','wall'],['paced','patrolled','stood','watched','guarded','kept']]]
+  },
+  {
+    slug:'kiln-of-red-clay', title:'Kiln of Red Clay', bpm:150, beatUnit:'eighth note (75 quarter-note equivalent)', meter:'5/8', mode:'C Dorian', duration:40,
+    energy:3, intensity:2, tension:1, valence:4, tempo:'moderate',
+    genre:'medieval-inspired artisan work folk', instruments:['nylon-string guitar','concert harp','tambourine'],
+    timbre:['alternating plucked strings','soft jingle','acoustic','no vocals'], sampleCredits:[guitarCredit,harpCredit,percussionCredit],
+    texture:'Asymmetric 5/8 figure with rotating bass plucks and interlocking harp melodies',
+    moods:['joyful','peaceful','adventure'], scenes:['shaping pottery','working at a potters wheel','making clay vessels'],
+    settings:['pottery workshop','potters wheel','kiln yard'], timeOfDay:['morning','day','evening'],
+    styleTags:['artisan','rustic','work rhythm','asymmetric meter','gentle','focused'], avoid:['battle','chase','grief','horror','romance'],
+    currentSceneOnly:true,
+    scenePhrases:['shaped the clay on the wheel','turned the potters wheel','formed a clay vessel'],
+    sceneSignals:[[['clay','earthenware','pottery'],['wheel','potter','vessel','jug','bowl'],['shaped','formed','turned','moulded','molded','spun','pressed','centred','centered']]]
+  },
+  {
+    slug:'pennants-over-the-lists', title:'Pennants over the Lists', bpm:126, beatUnit:'dotted quarter', meter:'6/8', mode:'A Mixolydian', duration:38.095,
+    energy:4, intensity:3, tension:2, valence:5, tempo:'upbeat',
+    genre:'medieval-inspired tournament festival dance', instruments:['nylon-string guitar','wooden recorder','darbuka','tambourine'],
+    timbre:['bright nimble wind','rolling plucked strings','restrained drum pulse','occasional dry jingle','acoustic','no vocals'], sampleCredits:[guitarCredit,recorderCredit,percussionCredit],
+    texture:'Quick two-beat compound phrases with lively modal recorder and sparse drum accents',
+    moods:['joyful','epic','adventure'], scenes:['spectating a jousting tournament','tournament festivities','cheering the contestants'],
+    settings:['tournament lists','jousting field','castle tournament'], timeOfDay:['day','afternoon'],
+    styleTags:['courtly','festive','buoyant','compound meter','spectacle','energetic'], avoid:['war','battlefield','grief','study','horror','stealth'],
+    currentSceneOnly:true,
+    scenePhrases:['crowd cheered at the joust','knights rode into the lists','cheered the tournament knights'],
+    sceneSignals:[[['joust','jousting','tournament','lists'],['crowd','spectators','pennants','herald','stands'],['cheered','applauded','rode','began','announced','saluted']]]
+  },
+  {
+    slug:'lanterns-on-the-mere', title:'Lanterns on the Mere', bpm:48, meter:'4/4', mode:'G Ionian', duration:40,
+    energy:1, intensity:1, tension:1, valence:4, tempo:'slow',
+    genre:'medieval-inspired tranquil waterside chamber ambient', instruments:['concert harp','ocarina'],
+    timbre:['gentle hollow wind','spaced harp plucks','acoustic','no percussion','no vocals'], sampleCredits:[harpCredit,ocarinaCredit],
+    texture:'Slow rocking harp intervals and small wind arcs, with generous space between phrases',
+    moods:['peaceful','romantic','magical'], scenes:['quiet fishing','casting a fishing line','waiting for fish at the lakeside'],
+    settings:['still lake','fishing pond','riverbank','mere'], timeOfDay:['evening','night','dawn'],
+    styleTags:['waterside','still','pastoral','spacious','gentle','reflective'], avoid:['battle','storm','chase','festival','horror'],
+    currentSceneOnly:true,
+    scenePhrases:['cast the fishing line','laid out the fishing nets','waited for a bite on the line'],
+    sceneSignals:[[['fish','fishing','trout','carp','pike'],['line','hook','net','rod','float','bobber'],['cast','baited','waited','reeled','lowered','caught','tugged']]]
+  },
+  {
+    slug:'hall-of-judgment', title:'Hall of Judgment', bpm:64, meter:'4/4', mode:'D Aeolian', duration:37.5,
+    energy:1, intensity:3, tension:4, valence:2, tempo:'slow',
+    genre:'medieval-inspired judicial chamber drama', instruments:['bowed cello section','wooden recorder'],
+    timbre:['low sustained bowed tones','restrained breathy woodwind','acoustic','no percussion','no vocals'], sampleCredits:[celloCredit,recorderCredit],
+    texture:'Formal cello pedals and short questioning woodwind phrases, slowly shifting minor harmonies',
+    moods:['tense','mysterious','dark'], scenes:['judicial hearing','giving testimony before a magistrate','pronouncing a verdict'],
+    settings:['court of law','hall of judgment','tribunal chamber'], timeOfDay:['morning','day','evening'],
+    styleTags:['solemn','judicial','tense','measured','restrained','chamber'], avoid:['battle','celebration','romance','chase','revelry'],
+    currentSceneOnly:true,
+    scenePhrases:['the magistrate pronounced sentence','the accused stood before the judge','delivered the verdict before the court'],
+    sceneSignals:[[['judge','magistrate','tribunal','justice'],['accused','witness','testimony','verdict','sentence','trial'],['testified','pronounced','heard','questioned','delivered','stood','declared']]]
+  },
+  {
+    slug:'rune-in-the-ash', title:'Rune in the Ash', bpm:72, meter:'3/4', mode:'F-sharp Aeolian with chromatic lowered fifth', duration:40,
+    energy:2, intensity:3, tension:3, valence:3, tempo:'moderate',
+    genre:'medieval-inspired fantasy ritual chamber music', instruments:['bowed cello section','concert harp','ocarina'],
+    timbre:['sustained low bowed pedals','glinting harp','hollow wind phrases','acoustic','no percussion','no vocals'], sampleCredits:[celloCredit,harpCredit,ocarinaCredit],
+    texture:'Slowly shifting minor harmony with circling harp plucks and a modal wind line',
+    moods:['magical','mysterious','tense'], scenes:['casting a spell','inscribing an enchanted rune','performing a magical incantation'],
+    settings:['ritual circle','mages chamber','enchanted sanctum'], timeOfDay:['night','evening','day'],
+    styleTags:['arcane','ritual','mysterious','suspended','chamber','otherworldly'], avoid:['ordinary study','battle','chase','tavern','celebration'],
+    currentSceneOnly:true,
+    scenePhrases:['traced a glowing rune in the circle','began the arcane incantation','the runes flared with magic'],
+    sceneSignals:[[['rune','runes','sigil','sigils','incantation'],['spell','magic','enchantment','ritual','circle','power'],['traced','chanted','inscribed','glowed','flared','cast','summoned','sparked']]]
   }
 
 ];
