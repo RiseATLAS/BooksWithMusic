@@ -21,3 +21,22 @@ The December 26, 2026 batch uses the banks above for the original compositions
 Vigil of the Lanterns, Dew on the Orchard Wall, Ferry of the Reed Banks, Ribbons
 at the Fair, and Whispers Behind the Tapestry. Per-track sources are listed in
 the acoustic catalog. No sample banks or third-party song recordings are bundled.
+
+The December 27, 2026 batch uses the same individually recorded banks for Arches
+of the Procession, Snow at the High Pass, Anvil and Ember, Squall over the
+Cog, and Astrolabe of the Stars. Each composition has its own new melody and
+arrangement; per-track instrument credits are in the catalog.
+
+The December 28, 2026 batch uses the same documented CC0 recorded instrument notes
+in five new original arrangements: Bowl of Bitter Herbs, Footprints in the Bracken,
+The Golden Sheaves, The Sworn Banner, and Light Under the Limestone. Per-track
+credits identify the exact instruments used.
+
+The December 29, 2026 batch adds Earth over the Cairn, Hooves over the Downs,
+Wax and the Signet, Threads on the Loom and The Watcher's Hour. All are new
+original arrangements of the same documented CC0 notes with per-track credits.
+
+The December 30, 2026 batch adds Kiln of Red Clay, Pennants over the Lists,
+Lanterns on the Mere, Hall of Judgment and Rune in the Ash. These are original
+instrumental arrangements of the same individually recorded CC0 notes; each
+track's exact instrument sources are credited in the catalog.
