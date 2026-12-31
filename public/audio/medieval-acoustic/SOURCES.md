@@ -45,3 +45,18 @@ The December 31, 2026 batch adds Bread before Sunrise, Salt at the Quay,
 The Bridal Garland, The Locked Stair and Above the Cloudline. Each is a newly
 composed instrumental arrangement using the same documented individually
 recorded CC0 notes, with precise instrument credits in the acoustic catalog.
+
+## December 31, 2026: catalog expansion
+
+Fifty additional original instrumental arrangements extend the built-in
+catalog from 55 to 105 cues, using the individually recorded and documented
+CC0 notes above. These are new compositions with developed musical sections
+and varied instrumental combinations, not variations or reconstructions of
+existing songs. The per-track catalog provides the precise sample licenses,
+instrumentation, beat unit, meter, form, texture, scene families, narrative
+functions, movement and emotional arc. All 55 previous tracks retain their
+original audio and source credits; their metadata is enriched with additional
+carefully chosen scene and setting aliases, instrumental style descriptions,
+and narrative context. New cues contain phrase and corroborating scene
+signals, scene exclusions, and original synthetic matching examples. The
+scene-switch planning algorithm is unchanged.
