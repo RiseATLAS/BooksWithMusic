@@ -35,6 +35,7 @@ import {
 } from '../storage/firestore-storage.js';
 import { EPUBParser } from '../core/epub-parser.js';
 import { DatabaseManager } from '../storage/indexeddb.js';
+import { rememberBook, READER_URL } from '../storage/reading-session.js';
 import pako from 'https://cdn.jsdelivr.net/npm/pako@2.1.0/+esm';
 
 export class BookLibrary {
@@ -465,8 +466,7 @@ export class BookLibrary {
             if (cachedBook && cachedBook.parsedData && cachedBook.chapters && cachedBook.chapters.length > 0) {
                 // Book is already parsed and ready, navigate directly
                 console.log('✅ Book already parsed in cache, opening directly');
-                sessionStorage.setItem('currentBookId', bookId);
-                window.location.href = './reader.html';
+                this.navigateToReader(bookId);
                 return;
             }
         }
@@ -569,12 +569,19 @@ export class BookLibrary {
                 });
             }
             
-            // Store only book ID in sessionStorage (avoid quota issues)
-            sessionStorage.setItem('currentBookId', bookId);
-            window.location.href = './reader.html';
+            this.navigateToReader(bookId);
         } else {
             alert('Book data not found. Please re-import the book.');
         }
+    }
+
+    navigateToReader(bookId) {
+        rememberBook(bookId);
+        // Native browser Back must return to the library rather than auto-resume.
+        const url = new URL(window.location.href);
+        url.searchParams.set('library', '1');
+        window.history.replaceState(window.history.state, '', url);
+        window.location.href = READER_URL;
     }
 
     async deleteBook(bookId) {

@@ -34,6 +34,8 @@ test('a warm offline shell serves reader pages and scripts without caching Fireb
   };
   assert.equal((await check(scope + 'reader.html?resume=1', 'navigate')).url, scope + 'reader.html');
   assert.equal((await check(scope, 'navigate')).url, scope);
+  assert.equal((await check(scope + '?library=1', 'navigate')).url, scope);
+  assert.equal((await check(scope + 'js/storage/reading-session.js')).url, scope + 'js/storage/reading-session.js');
   assert.equal((await check(scope + 'js/core/epub-blocks.js')).url, scope + 'js/core/epub-blocks.js');
   assert.ok(await check('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js'));
   assert.equal(check('https://firestore.googleapis.com/v1/projects/example'), undefined);

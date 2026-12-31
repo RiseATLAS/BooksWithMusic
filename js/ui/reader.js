@@ -5,6 +5,7 @@ import { MusicManager } from '../core/music-manager.js';
 import { MoodProcessor } from '../core/mood-processor.js';
 import { saveBookProgress } from '../storage/firestore-storage.js';
 import { auth } from '../config/firebase-config.js';
+import { resolveResumeBook, rememberBook, LIBRARY_URL } from '../storage/reading-session.js';
 
 /**
  * ReaderUI - EPUB Reader with Layout Engine-Based Pagination
@@ -381,30 +382,16 @@ export class ReaderUI {
   }
 
   async initializeReader() {
-    const bookId = sessionStorage.getItem('currentBookId');
-    
-    if (!bookId) {
-      alert('No book selected. Redirecting to library...');
-      window.location.href = './index.html';
-      return;
-    }
-
     try {
-      // Set initialization flag
       this._isInitializing = true;
-      
-      // Load book data from IndexedDB
-      const book = await this.db.getBook(bookId);
-      
+      // A direct reader URL also works after Android discards the original tab.
+      const book = await resolveResumeBook(this.db, { preferTab: true });
       if (!book) {
-        throw new Error('Book not found in database');
+        window.location.replace(LIBRARY_URL);
+        return;
       }
-      
-      // Validate book data
-      if (!book.chapters || book.chapters.length === 0) {
-        throw new Error('No chapters found in book data');
-      }
-      
+      rememberBook(book.id);
+
       this.currentBook = { id: book.id, title: book.title, author: book.author };
       this.chapters = book.chapters;
 
@@ -437,7 +424,8 @@ export class ReaderUI {
     } catch (error) {
       console.error(' Reader init failed:', error);
       alert('Failed to load book: ' + error.message);
-      window.location.href = './';
+      this.currentBook = null;
+      window.location.replace(LIBRARY_URL);
     }
   }
 
