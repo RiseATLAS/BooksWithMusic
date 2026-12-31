@@ -28,6 +28,7 @@ import { ReaderUI } from "./ui/reader.js";
 import { SettingsUI } from "./ui/settings.js";
 import { MusicPanelUI } from "./ui/music-panel.js";
 import { DatabaseManager } from "./storage/indexeddb.js";
+import { isExplicitLibrary, resolveResumeBook, rememberBook, LIBRARY_URL, READER_URL } from "./storage/reading-session.js";
 import {
   initAuth,
   onAuthStateChanged,
@@ -55,6 +56,18 @@ class BooksWithMusicApp {
     try {
       await this.db.initialize();
 
+      // A normal launch resumes a locally cached book before any network sync.
+      // Explicit library navigation never redirects back into the reader.
+      const onReaderPage = window.location.pathname.endsWith("/reader.html");
+      if (!onReaderPage && !isExplicitLibrary(window.location.search)) {
+        const book = await resolveResumeBook(this.db);
+        if (book) {
+          rememberBook(book.id);
+          window.location.replace(READER_URL);
+          return;
+        }
+      }
+
       // Initialize Firebase Authentication
       initAuth();
       this.settings.loadSettings();
@@ -70,6 +83,7 @@ class BooksWithMusicApp {
         
         // Now initialize reader with settings already applied
         await this.reader.initializeReader();
+        if (!this.reader.currentBook) return;
 
         // Complete settings initialization (UI sync, event listeners)
         this.settings.setupEventListeners();
@@ -273,7 +287,7 @@ class BooksWithMusicApp {
               
               // Redirect to home page after sign out from reader
               setTimeout(() => {
-                window.location.href = "./";
+                window.location.href = LIBRARY_URL;
               }, 500);
             } catch (error) {
               console.error("Sign-out error:", error);
@@ -340,7 +354,7 @@ class BooksWithMusicApp {
 
   async showLibrary() {
     await this.reader.saveProgress();
-    window.location.href = './';
+    window.location.href = LIBRARY_URL;
   }
 
   async registerServiceWorker() {

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v20261231-1037';
+const CACHE_VERSION = 'v20261231-1257';
 const CACHE_NAME = 'books-with-music-' + CACHE_VERSION;
 const scope = self.registration.scope;
 
@@ -10,7 +10,7 @@ const files = [
   'js/core/acoustic-catalog.js', 'js/core/audio-player.js', 'js/core/epub-blocks.js',
   'js/core/epub-parser.js', 'js/core/music-manager.js', 'js/core/mood-processor.js',
   'js/core/narrative-text.js', 'js/core/text-layout-engine.js',
-  'js/storage/cache-manager.js', 'js/storage/firestore-storage.js', 'js/storage/indexeddb.js',
+  'js/storage/cache-manager.js', 'js/storage/firestore-storage.js', 'js/storage/indexeddb.js', 'js/storage/reading-session.js',
   'js/ui/library.js', 'js/ui/music-panel.js', 'js/ui/reader.js', 'js/ui/settings.js',
 ];
 const versionedFiles = [
