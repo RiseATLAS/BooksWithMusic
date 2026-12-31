@@ -40,3 +40,8 @@ The December 30, 2026 batch adds Kiln of Red Clay, Pennants over the Lists,
 Lanterns on the Mere, Hall of Judgment and Rune in the Ash. These are original
 instrumental arrangements of the same individually recorded CC0 notes; each
 track's exact instrument sources are credited in the catalog.
+
+The December 31, 2026 batch adds Bread before Sunrise, Salt at the Quay,
+The Bridal Garland, The Locked Stair and Above the Cloudline. Each is a newly
+composed instrumental arrangement using the same documented individually
+recorded CC0 notes, with precise instrument credits in the acoustic catalog.

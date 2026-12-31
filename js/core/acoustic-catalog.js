@@ -591,6 +591,71 @@ const entries = [
     currentSceneOnly:true,
     scenePhrases:['traced a glowing rune in the circle','began the arcane incantation','the runes flared with magic'],
     sceneSignals:[[['rune','runes','sigil','sigils','incantation'],['spell','magic','enchantment','ritual','circle','power'],['traced','chanted','inscribed','glowed','flared','cast','summoned','sparked']]]
+  },
+  {
+    slug:'bread-before-sunrise', title:'Bread before Sunrise', bpm:82, meter:'4/4', mode:'F Mixolydian-inflected', duration:40.976,
+    energy:2, intensity:1, tension:1, valence:4, tempo:'moderate',
+    genre:'medieval-inspired domestic artisan folk', instruments:['nylon-string guitar','concert harp','tambourine'],
+    timbre:['gentle alternating strings','soft occasional jingles','acoustic','no vocals'], sampleCredits:[guitarCredit,harpCredit,percussionCredit],
+    texture:'Hushed plucking and answering harp phrases over an irregular domestic work rhythm',
+    moods:['peaceful','joyful','romantic'], scenes:['kneading bread dough','baking bread','preparing loaves'],
+    settings:['bakehouse','bakery oven','village bakery'], timeOfDay:['dawn','morning','day'],
+    styleTags:['domestic','warm','rustic','work rhythm','gentle','homely'], avoid:['battle','chase','horror','grief'],
+    currentSceneOnly:true,
+    scenePhrases:['kneaded the bread dough','slid the loaves into the oven','shaped the dough into loaves'],
+    sceneSignals:[[['dough','loaves','bread'],['flour','yeast','oven','baker','bakehouse'],['kneaded','shaped','folded','baked','slid','sprinkled','proved']]]
+  },
+  {
+    slug:'salt-at-the-quay', title:'Salt at the Quay', bpm:108, meter:'2/4', mode:'E Dorian', duration:37.778,
+    energy:3, intensity:2, tension:1, valence:4, tempo:'upbeat',
+    genre:'medieval-inspired dockside work folk', instruments:['nylon-string guitar','wooden recorder','darbuka'],
+    timbre:['brisk low plucks','nimble woodwind','restrained dry drum accents','acoustic','no vocals'], sampleCredits:[guitarCredit,recorderCredit,percussionCredit],
+    texture:'Brisk duple-meter work rhythm with short interlocking recorder and string phrases',
+    moods:['adventure','joyful','peaceful'], scenes:['unloading merchant cargo','loading a ship at dock','working on the quayside'],
+    settings:['harbour quay','merchant docks','port warehouse'], timeOfDay:['morning','day','afternoon'],
+    styleTags:['nautical','work rhythm','rustic','busy','buoyant','folk'], avoid:['storm','battle','chase','grief','horror'],
+    currentSceneOnly:true,
+    scenePhrases:['unloaded the merchant cargo','carried barrels onto the quay','loaded sacks aboard the ship'],
+    sceneSignals:[[['dock','docks','quay','harbour','harbor','wharf'],['cargo','barrels','crates','sacks','bales'],['unloaded','loaded','hauled','carried','hoisted','stacked','lifted']]]
+  },
+  {
+    slug:'the-bridal-garland', title:'The Bridal Garland', bpm:64, beatUnit:'half note', meter:'3/2', mode:'D Ionian', duration:39.375,
+    energy:1, intensity:2, tension:1, valence:5, tempo:'slow',
+    genre:'medieval-inspired romantic ceremonial chamber folk', instruments:['bowed cello section','concert harp','ocarina'],
+    timbre:['warm low bowed tones','ringing harp','tender hollow wind','acoustic','no percussion','no vocals'], sampleCredits:[celloCredit,harpCredit,ocarinaCredit],
+    texture:'Broad triple-meter blessing with rising wind phrases, sustained cello and quiet harp accompaniment',
+    moods:['romantic','peaceful','joyful'], scenes:['wedding ceremony','marriage blessing','exchanging wedding vows'],
+    settings:['wedding chapel','bridal procession','marriage altar'], timeOfDay:['morning','day','evening'],
+    styleTags:['tender','ceremonial','hopeful','graceful','intimate','chamber'], avoid:['battle','horror','chase','funeral','siege'],
+    currentSceneOnly:true,
+    scenePhrases:['exchanged their wedding vows','the bride and groom exchanged rings','blessed their marriage at the altar'],
+    sceneSignals:[[['bride','groom','newlyweds','bridal'],['wedding','marriage','vows','rings','altar'],['married','exchanged','blessed','kissed','promised','joined','placed']]]
+  },
+  {
+    slug:'the-locked-stair', title:'The Locked Stair', bpm:168, beatUnit:'eighth note (84 quarter-note equivalent)', meter:'7/8', mode:'B Phrygian-inflected', duration:40,
+    energy:3, intensity:3, tension:4, valence:2, tempo:'moderate',
+    genre:'medieval-inspired stealth suspense chamber folk', instruments:['bowed cello section','nylon-string guitar','ocarina'],
+    timbre:['dark bowed pedals','muted plucked accents','narrow hollow wind','acoustic','no percussion','no vocals'], sampleCredits:[celloCredit,guitarCredit,ocarinaCredit],
+    texture:'Asymmetric seven-eighth pulse under low sustained tones and uneasy short wind gestures',
+    moods:['tense','dark','mysterious'], scenes:['escaping imprisonment','breaking out of a prison cell','sneaking past jailers'],
+    settings:['prison corridor','locked dungeon cell','jail stairwell'], timeOfDay:['night','evening'],
+    styleTags:['stealth','suspense','brooding','asymmetric meter','restrained','urgent'], avoid:['celebration','romance','rest','comedy'],
+    currentSceneOnly:true,
+    scenePhrases:['slipped out of the prison cell','escaped through the dungeon corridor','crept past the jailer'],
+    sceneSignals:[[['prison','dungeon','jail','jailer','gaoler'],['cell','bars','keys','lock','shackles'],['escaped','slipped','crept','unlocked','released','picked','sneaked']]]
+  },
+  {
+    slug:'above-the-cloudline', title:'Above the Cloudline', bpm:72, beatUnit:'dotted quarter', meter:'6/8', mode:'C Lydian-inflected', duration:40,
+    energy:2, intensity:2, tension:2, valence:5, tempo:'moderate',
+    genre:'medieval-inspired fantasy aerial chamber adventure', instruments:['bowed cello section','concert harp','wooden recorder'],
+    timbre:['light rippling harp','ascending woodwind','soft low strings','acoustic','no percussion','no vocals'], sampleCredits:[celloCredit,harpCredit,recorderCredit],
+    texture:'Compound-meter rising phrases and airy harp ripples over a spacious bowed foundation',
+    moods:['magical','adventure','epic'], scenes:['riding a flying creature','magical flight','soaring above the clouds'],
+    settings:['open sky','cloudline','dragon flight'], timeOfDay:['dawn','day','evening'],
+    styleTags:['aerial','wonder','expansive','fantastical','buoyant','soaring'], avoid:['horror','grief','battle','storm','tavern'],
+    currentSceneOnly:true,
+    scenePhrases:['soared above the clouds','flew on the back of a dragon','rode the griffin into the sky'],
+    sceneSignals:[[['dragon','griffin','wyvern','pegasus'],['wings','saddle','sky','clouds','air'],['soared','flew','glided','banked','climbed','ascended','swooped']]]
   }
 
 ];

@@ -309,3 +309,32 @@ test('December 30 cues recognize pottery, tournament crowds, fishing, judgment a
     assert.equal(plan([p(memory.sceneText+' '+scene,mood)])[0],slug);
   }
 });
+
+test('December 31 cues recognize live baking, dock work, wedding, escape and fantastical flight without recollection shifts', () => {
+  const cases = [
+    ['bread-before-sunrise','The baker dusted the table with flour and folded the dough into a smooth ball.',
+      'kneaded the bread dough','peaceful'],
+    ['salt-at-the-quay','The porters hauled crates from the hold and stacked them beside the wharf.',
+      'unloaded the merchant cargo','joyful'],
+    ['the-bridal-garland','The bride placed a ring on his hand. The priest blessed their marriage before the gathered families.',
+      'exchanged their wedding vows','romantic'],
+    ['the-locked-stair','The prisoner unlocked the cell with a stolen key, then crept past the gaoler.',
+      'slipped out of the prison cell','tense'],
+    ['above-the-cloudline','The griffin banked on its broad wings. She held tight to its saddle as they climbed into the air.',
+      'soared above the clouds','magical']
+  ];
+  const p = (sceneText,pageMood='peaceful') => ({sceneText,pageMood,lead:4,signal:7,energy:2,moodIntensity:2});
+  const quiet = p('She read quietly in the library by the hearth.');
+  const plan = pages => planAcousticCues(ACOUSTIC_TRACKS,pages).map(t=>t.slug);
+  for (const [slug, scene, phrase, mood] of cases) {
+    const live = p(scene,mood);
+    const memory = p('She remembered how '+phrase+' years ago. She returned to her book.');
+    const imagined = p('She imagined how '+phrase+'. She turned the page quietly.');
+    assert.equal(plan([live])[0],slug,scene);
+    assert.deepEqual(plan([quiet,live,live,quiet,quiet]),
+      ['candlelit-scriptorium','candlelit-scriptorium',slug,slug,'candlelit-scriptorium']);
+    assert.deepEqual(plan([quiet,memory,memory,imagined,imagined,quiet]),
+      Array(6).fill('candlelit-scriptorium'));
+    assert.equal(plan([p(memory.sceneText+' '+scene,mood)])[0],slug);
+  }
+});
