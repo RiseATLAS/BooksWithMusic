@@ -7472,7 +7472,6734 @@ const entries = [
     "currentSceneOnly": true,
     "beatUnit": "quarter note",
     "sampleCredits": [recorderCredit, harpCredit, guitarCredit, celloCredit, percussionCredit]
-  }
+  },
+{
+  "slug": "between-the-tides",
+  "title": "Between the Tides",
+  "bpm": 62,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "D Dorian",
+  "duration": 61.935,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 2,
+  "valence": 3,
+  "tempo": "slow",
+  "genre": "medieval coastal walking chamber folk",
+  "instruments": [
+    "concert harp",
+    "nylon-string guitar",
+    "bowed cello section"
+  ],
+  "timbre": [
+    "clear resonant harp plucks",
+    "rounded finger-plucked string attacks",
+    "warm bowed sonorities",
+    "acoustic",
+    "natural note decay",
+    "humanized timing",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Alternating harp figures and softly grounded strings over a tide-like rolling step.",
+  "moods": [
+    "adventure",
+    "peaceful",
+    "mysterious"
+  ],
+  "scenes": [
+    "crossing an exposed tidal causeway",
+    "walking to a tidal island",
+    "reaching an island during ebb tide"
+  ],
+  "settings": [
+    "tidal causeway",
+    "intertidal sandbar",
+    "sea-washed stones",
+    "tidal island footpath"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening"
+  ],
+  "styleTags": [
+    "measured",
+    "salt-air",
+    "patient",
+    "coastal",
+    "exploratory",
+    "pastoral",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "storm at sea",
+    "swimming",
+    "sea battle",
+    "ferry crossing",
+    "funeral"
+  ],
+  "scenePhrases": [
+    "crossed the exposed tidal causeway",
+    "followed the stones at low tide",
+    "walked the sandbar toward the island",
+    "crossed before the tide returned"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "tidal causeway",
+        "sandbar",
+        "sea-washed stones",
+        "intertidal causeway"
+      ],
+      [
+        "low tide",
+        "ebb tide",
+        "tide returned",
+        "retreating tide"
+      ],
+      [
+        "crossed",
+        "walked",
+        "followed",
+        "stepped"
+      ]
+    ]
+  ],
+  "sceneFamily": "tidal causeway crossing",
+  "narrativeFunctions": [
+    "time-limited passage",
+    "progress across exposed seabed",
+    "quiet wonder",
+    "reaching distant land"
+  ],
+  "environmentTags": [
+    "coast",
+    "sea-washed stones",
+    "shallow seawater",
+    "ebb tide",
+    "salt air"
+  ],
+  "movement": "steady unhurried steps with a slow rolling undertow",
+  "emotionalArc": "caution → openness → arrival",
+  "arrangement": "A: repeated harp rise over low strings; B: wider intervals and brighter descending turns; A′: return to the tide figure with lower resolving notes.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "They crossed the exposed tidal causeway while the sea lay at low tide, boots clicking on wet stones.",
+    "She followed the stones at low tide across the sandbar, walking carefully toward the tidal island."
+  ],
+  "nonMatchExamples": [
+    "He remembered how they crossed the exposed tidal causeway years ago. Now he studied the page in his room.",
+    "She imagined how she might walk the sandbar toward the island at low tide. The warm hearth held her attention."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [harpCredit, guitarCredit, celloCredit]
+},
+{
+  "slug": "the-white-expanse",
+  "title": "The White Expanse",
+  "bpm": 76,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "A Aeolian",
+  "duration": 63.158,
+  "energy": 2,
+  "intensity": 3,
+  "tension": 3,
+  "valence": 2,
+  "tempo": "moderate",
+  "genre": "medieval austere desert chamber",
+  "instruments": [
+    "bowed cello section",
+    "concert harp",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "warm bowed sonorities",
+    "clear resonant harp plucks",
+    "rounded finger-plucked string attacks",
+    "acoustic",
+    "natural note decay",
+    "humanized timing",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Long cello tones alternate with spare dry plucks and isolated higher answers.",
+  "moods": [
+    "adventure",
+    "mysterious",
+    "tense"
+  ],
+  "scenes": [
+    "walking across a dry salt pan",
+    "salt-flat navigation",
+    "crossing a crystallized lakebed"
+  ],
+  "settings": [
+    "white salt flats",
+    "dry salt lake",
+    "salt-crusted basin",
+    "salt pan"
+  ],
+  "timeOfDay": [
+    "day",
+    "afternoon"
+  ],
+  "styleTags": [
+    "stark",
+    "expansive",
+    "dry",
+    "restrained",
+    "endurance",
+    "desolate",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "sandstorm",
+    "city market",
+    "snowfall",
+    "sea battle",
+    "festival"
+  ],
+  "scenePhrases": [
+    "crossed the white salt flats",
+    "trudged over the salt pan",
+    "followed the salt crust across the basin",
+    "walked the crystallized lakebed"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "salt flat",
+        "salt flats",
+        "salt pan",
+        "salt crust",
+        "salt-crusted basin",
+        "crystallized lakebed"
+      ],
+      [
+        "dry",
+        "cracked",
+        "white",
+        "crusted",
+        "dazzling",
+        "crystallized"
+      ],
+      [
+        "crossed",
+        "trudged",
+        "walking",
+        "walked",
+        "followed"
+      ]
+    ]
+  ],
+  "sceneFamily": "salt-flat expedition",
+  "narrativeFunctions": [
+    "endurance through exposed terrain",
+    "finding direction without landmarks",
+    "feeling distance",
+    "struggle against thirst"
+  ],
+  "environmentTags": [
+    "salt crystals",
+    "white glare",
+    "sun-baked surface",
+    "bare horizon",
+    "cracked salt"
+  ],
+  "movement": "slow strides and lingering suspended notes",
+  "emotionalArc": "concentration → isolation → persistence",
+  "arrangement": "A: autumnal low cello phrases with gaps; B: climbing degree sequence over stark chord shifts; A′: broader low answer and an unresolved breath before the loop.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "They crossed the white salt flats under a dazzling sun, their boots crushing the dry crystals of the salt crust.",
+    "He trudged over the salt pan, following the cracked white salt crust all the way across the basin."
+  ],
+  "nonMatchExamples": [
+    "She remembered how they crossed the white salt flats years ago. She resumed reading.",
+    "He imagined how the salt crust might feel beneath his boots. He was still indoors by the fire."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [celloCredit, harpCredit, guitarCredit]
+},
+{
+  "slug": "five-steps-above-the-gorge",
+  "title": "Five Steps Above the Gorge",
+  "bpm": 74,
+  "meter": "5/4",
+  "beatUnit": "quarter note",
+  "mode": "E Phrygian",
+  "duration": 64.865,
+  "energy": 3,
+  "intensity": 3,
+  "tension": 4,
+  "valence": 2,
+  "tempo": "moderate",
+  "genre": "medieval precarious traversal chamber",
+  "instruments": [
+    "bowed cello section",
+    "nylon-string guitar",
+    "darbuka"
+  ],
+  "timbre": [
+    "warm bowed sonorities",
+    "rounded finger-plucked string attacks",
+    "restrained hand-struck drum",
+    "acoustic",
+    "natural note decay",
+    "humanized timing",
+    "no vocals"
+  ],
+  "texture": "Odd-meter plucked accents and low bowed weight, hand percussion sparing and foot-paced.",
+  "moods": [
+    "tense",
+    "adventure",
+    "mysterious"
+  ],
+  "scenes": [
+    "crossing a suspended rope bridge",
+    "careful ascent over a swaying bridge",
+    "moving over a hanging footbridge above a ravine"
+  ],
+  "settings": [
+    "suspension footbridge",
+    "woven rope bridge",
+    "deep gorge",
+    "plank bridge"
+  ],
+  "timeOfDay": [
+    "day",
+    "afternoon",
+    "evening"
+  ],
+  "styleTags": [
+    "precarious",
+    "measured",
+    "asymmetric",
+    "cautious",
+    "airborne",
+    "narrow",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "battle",
+    "siege",
+    "rope-making",
+    "fishing",
+    "festival"
+  ],
+  "scenePhrases": [
+    "stepped onto the swaying rope bridge",
+    "crossed the hanging bridge above the gorge",
+    "gripped the ropes of the suspension bridge",
+    "balanced on the planks across the ravine"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "rope bridge",
+        "swaying bridge",
+        "hanging bridge",
+        "suspension bridge",
+        "plank bridge"
+      ],
+      [
+        "gorge",
+        "ravine",
+        "chasm",
+        "empty drop",
+        "abyss"
+      ],
+      [
+        "stepped",
+        "crossed",
+        "balanced",
+        "gripped",
+        "walked"
+      ]
+    ]
+  ],
+  "sceneFamily": "precarious suspension bridge transit",
+  "narrativeFunctions": [
+    "height exposure",
+    "careful footing",
+    "crossing an obstacle",
+    "tension without combat"
+  ],
+  "environmentTags": [
+    "ropes",
+    "weathered planks",
+    "gorge",
+    "exposed drop",
+    "moving bridge"
+  ],
+  "movement": "unequal five-beat footing; tension between measured steps",
+  "emotionalArc": "trepidation → taut concentration → steady footing",
+  "arrangement": "A: narrow guitar semi-tone steps and low pulse; B: higher leaps and more unsettled alternating degrees; A′: recognisable opening gesture with grounded closure.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She stepped onto the swaying rope bridge above the ravine, gripped the ropes and felt the planks shift.",
+    "He crossed the hanging bridge above the gorge, balancing carefully over the empty drop between the cliffs."
+  ],
+  "nonMatchExamples": [
+    "He remembered how he crossed the hanging bridge above the gorge years ago. He set down his book.",
+    "She imagined how she might step onto the swaying rope bridge. The library was quiet."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [celloCredit, guitarCredit, percussionCredit]
+},
+{
+  "slug": "planks-through-the-reeds",
+  "title": "Planks through the Reeds",
+  "bpm": 56,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "C Mixolydian",
+  "duration": 64.286,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 3,
+  "tempo": "slow",
+  "genre": "medieval wetland wandering folk",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp"
+  ],
+  "timbre": [
+    "rounded finger-plucked string attacks",
+    "clear resonant harp plucks",
+    "acoustic",
+    "natural note decay",
+    "humanized timing",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Rippling twin plucked strings, little syncopated questions above a soft triple step.",
+  "moods": [
+    "peaceful",
+    "adventure",
+    "mysterious"
+  ],
+  "scenes": [
+    "walking the marsh boardwalk",
+    "following a plank path through reeds",
+    "crossing peat bog on wooden planks"
+  ],
+  "settings": [
+    "reed marsh boardwalk",
+    "wooden walkway over marsh",
+    "bog causeway",
+    "peat wetland"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "afternoon"
+  ],
+  "styleTags": [
+    "earthy",
+    "damp",
+    "subtle",
+    "wandering",
+    "light-footed",
+    "curious",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "ferry",
+    "fishing",
+    "sea storm",
+    "ambush",
+    "battle"
+  ],
+  "scenePhrases": [
+    "followed the boardwalk through the reeds",
+    "crossed the marsh on wooden planks",
+    "walked the causeway over the peat bog",
+    "followed the raised walkway across the marsh"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "boardwalk",
+        "raised walkway",
+        "plank path",
+        "wooden planks",
+        "bog causeway"
+      ],
+      [
+        "marsh",
+        "reeds",
+        "peat bog",
+        "wetland",
+        "bog"
+      ],
+      [
+        "followed",
+        "crossed",
+        "walked",
+        "stepped"
+      ]
+    ]
+  ],
+  "sceneFamily": "marsh boardwalk exploration",
+  "narrativeFunctions": [
+    "patient wetland navigation",
+    "careful observation",
+    "stepwise progress",
+    "quiet discovery"
+  ],
+  "environmentTags": [
+    "reeds",
+    "peat",
+    "brackish pools",
+    "raised wood",
+    "mud"
+  ],
+  "movement": "soft three-count walking rhythm with slight hesitation",
+  "emotionalArc": "curiosity → wandering warmth → gentle resolve",
+  "arrangement": "A: alternating guitar questions and harp echoes; B: higher answering tones; A′: return in a softer descending register.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She followed the boardwalk through the reeds, walking the raised walkway above the dark peat bog.",
+    "They crossed the marsh on wooden planks, following the narrow plank path between pools in the wetland."
+  ],
+  "nonMatchExamples": [
+    "He remembered how they crossed the marsh on wooden planks years ago. He read quietly by the hearth.",
+    "She imagined how she might follow the raised walkway across the marsh. The book remained open."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [guitarCredit, harpCredit]
+},
+{
+  "slug": "the-silent-oar",
+  "title": "The Silent Oar",
+  "bpm": 72,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "B Dorian",
+  "duration": 66.667,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval lake passage chamber folk",
+  "instruments": [
+    "concert harp",
+    "bowed cello section",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "clear resonant harp plucks",
+    "warm bowed sonorities",
+    "rounded finger-plucked string attacks",
+    "acoustic",
+    "natural note decay",
+    "humanized timing",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Gently repeated harp plucks with longer bowed counterweights and a rounded guitar undertone.",
+  "moods": [
+    "peaceful",
+    "adventure",
+    "magical"
+  ],
+  "scenes": [
+    "rowing a skiff across a still lake",
+    "paddling a small boat over calm inland water",
+    "oar-powered lake crossing"
+  ],
+  "settings": [
+    "small rowing boat",
+    "calm inland lake",
+    "quiet skiff",
+    "mirror lake"
+  ],
+  "timeOfDay": [
+    "dawn",
+    "morning",
+    "evening"
+  ],
+  "styleTags": [
+    "lyrical",
+    "fluid",
+    "contemplative",
+    "clear",
+    "inland-water",
+    "restful",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "ferry crossing",
+    "sea voyage",
+    "fishing",
+    "storm",
+    "ship cargo"
+  ],
+  "scenePhrases": [
+    "rowed the skiff across the lake",
+    "pulled the oars through still water",
+    "paddled the boat across the inland lake",
+    "crossed the mirror lake in a rowing boat"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "skiff",
+        "rowing boat",
+        "small boat",
+        "oars",
+        "paddles"
+      ],
+      [
+        "inland lake",
+        "still water",
+        "mirror lake",
+        "calm lake",
+        "lake"
+      ],
+      [
+        "rowed",
+        "rowing",
+        "pulled the oars",
+        "paddled",
+        "crossed"
+      ]
+    ]
+  ],
+  "sceneFamily": "quiet lake rowing passage",
+  "narrativeFunctions": [
+    "slow water travel",
+    "peaceful progression",
+    "private reflection while moving",
+    "arriving across still water"
+  ],
+  "environmentTags": [
+    "freshwater lake",
+    "oars",
+    "wooden boat",
+    "reflected sky",
+    "quiet shoreline"
+  ],
+  "movement": "rocking plucked rhythm and long horizontal arcs",
+  "emotionalArc": "settling → expansive ease → calm return",
+  "arrangement": "A: gently rocking four-note harp ascent; B: broadened upper line over bowed support; A′: lower sinking answers between rests.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "They rowed the skiff across the lake, pulling the oars through still water as the far shore slowly approached.",
+    "She paddled the boat across the inland lake, the calm lake reflected in the sides of the small rowing boat."
+  ],
+  "nonMatchExamples": [
+    "He remembered how they rowed the skiff across the lake years ago. He turned another page indoors.",
+    "She imagined how the oars might sound in still water. She stayed seated beside the hearth."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [harpCredit, celloCredit, guitarCredit]
+},
+{
+  "slug": "the-moving-shale",
+  "title": "The Moving Shale",
+  "bpm": 72,
+  "meter": "5/4",
+  "beatUnit": "quarter note",
+  "mode": "A Dorian",
+  "duration": 66.667,
+  "energy": 3,
+  "intensity": 3,
+  "tension": 3,
+  "valence": 3,
+  "tempo": "moderate",
+  "genre": "medieval rocky ascent chamber folk",
+  "instruments": [
+    "nylon-string guitar",
+    "bowed cello section",
+    "tambourine"
+  ],
+  "timbre": [
+    "rounded finger-plucked string attacks",
+    "warm bowed sonorities",
+    "soft metallic frame-drum jingles",
+    "acoustic",
+    "natural note decay",
+    "humanized timing",
+    "no vocals"
+  ],
+  "texture": "Uneven plucked accents and bowed low support, with discreet dry jingle punctuation.",
+  "moods": [
+    "adventure",
+    "tense",
+    "mysterious"
+  ],
+  "scenes": [
+    "climbing a loose scree slope",
+    "scrambling across shifting shale",
+    "mountain traverse across a steep talus field"
+  ],
+  "settings": [
+    "loose scree",
+    "shale slope",
+    "talus field",
+    "stony mountainside"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "afternoon"
+  ],
+  "styleTags": [
+    "rugged",
+    "asymmetric",
+    "purposeful",
+    "stony",
+    "physical",
+    "cautious",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "snow pass",
+    "battle",
+    "falling into a pit",
+    "earthquake",
+    "mine collapse"
+  ],
+  "scenePhrases": [
+    "climbed the loose scree slope",
+    "scrambled through the shifting shale",
+    "crossed the steep talus field",
+    "traversed the slope of sliding stones"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "scree",
+        "loose shale",
+        "talus",
+        "sliding stones",
+        "loose rock"
+      ],
+      [
+        "slope",
+        "mountainside",
+        "ridge",
+        "steep",
+        "ascent"
+      ],
+      [
+        "climbed",
+        "scrambled",
+        "crossed",
+        "traversed",
+        "clambered"
+      ]
+    ]
+  ],
+  "sceneFamily": "mountain scree traversal",
+  "narrativeFunctions": [
+    "slow physical struggle",
+    "maintaining balance",
+    "ascending rugged land",
+    "overcoming minor natural obstacles"
+  ],
+  "environmentTags": [
+    "loose shale",
+    "rock fragments",
+    "talus",
+    "steep mountain",
+    "dry stone"
+  ],
+  "movement": "asymmetrical staggered uphill pace",
+  "emotionalArc": "uncertain footing → effort → stable progress",
+  "arrangement": "A: taut rising guitar figures; B: sharper upper turns, unstable harmony; A′: return with shorter down-going answers before tonic closure.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "He climbed the loose scree slope, scrambling over shifting shale and bracing against the stony mountainside.",
+    "They crossed the steep talus field, traversing sliding stones on the mountainside until the ridge grew closer."
+  ],
+  "nonMatchExamples": [
+    "He remembered how he climbed the loose scree slope years ago. Now the room was quiet.",
+    "She imagined how it would feel to scramble through the shifting shale. She returned to her book."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [guitarCredit, celloCredit, percussionCredit]
+},
+{
+  "slug": "along-the-lantern-galleries",
+  "title": "Along the Lantern Galleries",
+  "bpm": 54,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "E Dorian",
+  "duration": 66.667,
+  "energy": 1,
+  "intensity": 2,
+  "tension": 2,
+  "valence": 2,
+  "tempo": "slow",
+  "genre": "medieval underground exploration chamber",
+  "instruments": [
+    "bowed cello section",
+    "concert harp"
+  ],
+  "timbre": [
+    "warm bowed sonorities",
+    "clear resonant harp plucks",
+    "acoustic",
+    "natural note decay",
+    "humanized timing",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Patient rounded bowed phrases in low register alternate with sparse luminous harp tones.",
+  "moods": [
+    "mysterious",
+    "adventure",
+    "peaceful"
+  ],
+  "scenes": [
+    "walking along an abandoned mine gallery",
+    "navigating a disused mining passage",
+    "exploring a mine shaft corridor"
+  ],
+  "settings": [
+    "abandoned mine gallery",
+    "mine adit",
+    "old mining tunnel",
+    "underground haulage passage"
+  ],
+  "timeOfDay": [
+    "day",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "enclosed",
+    "sparse",
+    "echoing",
+    "curious",
+    "shadowed",
+    "measured",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "cave magic",
+    "burial",
+    "prison escape",
+    "underground battle",
+    "mine collapse"
+  ],
+  "scenePhrases": [
+    "explored the abandoned mine gallery",
+    "walked the old mining tunnel",
+    "followed the rails down the mine adit",
+    "navigated the disused haulage passage"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "mine gallery",
+        "mining tunnel",
+        "mine adit",
+        "haulage passage",
+        "mine shaft"
+      ],
+      [
+        "abandoned",
+        "old",
+        "disused",
+        "empty",
+        "lantern",
+        "rails",
+        "timber"
+      ],
+      [
+        "explored",
+        "walked",
+        "followed",
+        "navigated",
+        "descended"
+      ]
+    ]
+  ],
+  "sceneFamily": "disused mine passage exploration",
+  "narrativeFunctions": [
+    "navigating subterranean passages",
+    "finding unexpected historical traces",
+    "cautious discovery",
+    "orienting in dim space"
+  ],
+  "environmentTags": [
+    "mine timber",
+    "old rock cuts",
+    "shuttered gallery",
+    "dim lanterns",
+    "old tracks"
+  ],
+  "movement": "quiet grouped three-beat steps and extended still notes",
+  "emotionalArc": "curiosity → enclosure → measured confidence",
+  "arrangement": "A: low cello questions against isolated harp; B: higher bowed tones and more distant intervals; A′: familiar notes recede into rests.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "They explored the abandoned mine gallery, following the old rails down the mine adit with their lanterns.",
+    "She walked the old mining tunnel, navigating the disused haulage passage by its timber supports."
+  ],
+  "nonMatchExamples": [
+    "He remembered how they explored the abandoned mine gallery years ago. He opened a book.",
+    "She imagined how it might feel to follow the rails down the mine adit. No one had left the room."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [celloCredit, harpCredit]
+},
+{
+  "slug": "the-terraces-of-green-stone",
+  "title": "The Terraces of Green Stone",
+  "bpm": 68,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "F Ionian",
+  "duration": 63.529,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval terraced hillside walking folk",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "tambourine"
+  ],
+  "timbre": [
+    "rounded finger-plucked string attacks",
+    "clear resonant harp plucks",
+    "soft metallic frame-drum jingles",
+    "acoustic",
+    "natural note decay",
+    "humanized timing",
+    "no vocals"
+  ],
+  "texture": "Bright harp turns and finger-plucked answers, with a soft jingle emphasizing the step.",
+  "moods": [
+    "joyful",
+    "adventure",
+    "peaceful"
+  ],
+  "scenes": [
+    "walking between dry stone agricultural terraces",
+    "ascending a terraced hillside path",
+    "following vineyard terraces uphill"
+  ],
+  "settings": [
+    "stone vineyard terraces",
+    "terraced hillside",
+    "dry stone retaining walls",
+    "vine-covered slope"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "afternoon"
+  ],
+  "styleTags": [
+    "sunlit",
+    "buoyant",
+    "terraced",
+    "pastoral",
+    "light",
+    "rural",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "harvesting grain",
+    "garden banquet",
+    "tavern",
+    "battle",
+    "festival dancing"
+  ],
+  "scenePhrases": [
+    "followed the uphill vineyard terraces",
+    "walked between the dry stone terraces",
+    "ascended the stepped hillside path",
+    "climbed between the vineyard retaining walls"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "vineyard terraces",
+        "vine-covered slope",
+        "dry stone terraces",
+        "terraced hillside",
+        "retaining walls"
+      ],
+      [
+        "path",
+        "steps",
+        "uphill",
+        "hillside",
+        "ascent"
+      ],
+      [
+        "walked",
+        "followed",
+        "ascended",
+        "climbed",
+        "wound"
+      ]
+    ]
+  ],
+  "sceneFamily": "terraced hillside path",
+  "narrativeFunctions": [
+    "gentle ascent",
+    "travel through cultivated landscape",
+    "rural appreciation",
+    "sunlit progress"
+  ],
+  "environmentTags": [
+    "dry stone walls",
+    "vines",
+    "green slope",
+    "terraces",
+    "sunlight"
+  ],
+  "movement": "light triple steps with little dancing turns",
+  "emotionalArc": "warm observation → light joy → contented onward motion",
+  "arrangement": "A: buoyant three-note leaps and upper plucked turns; B: brighter ascending progression; A′: first figures with a more conclusive descent.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "They followed the uphill vineyard terraces, climbing between the dry stone retaining walls along the winding path.",
+    "She walked between the dry stone terraces, ascending the stepped hillside path under the green vines."
+  ],
+  "nonMatchExamples": [
+    "He remembered how they walked between the dry stone terraces years ago. He went back to reading.",
+    "She imagined how she might ascend the stepped hillside path. Her chair was still by the hearth."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "dance",
+  "sampleCredits": [guitarCredit, harpCredit, percussionCredit]
+},
+{
+  "slug": "a-star-for-a-compass",
+  "title": "A Star for a Compass",
+  "bpm": 58,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "C Lydian",
+  "duration": 66.207,
+  "energy": 1,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 4,
+  "tempo": "slow",
+  "genre": "medieval nocturnal navigation chamber ambient",
+  "instruments": [
+    "concert harp",
+    "nylon-string guitar",
+    "bowed cello section"
+  ],
+  "timbre": [
+    "clear resonant harp plucks",
+    "rounded finger-plucked string attacks",
+    "warm bowed sonorities",
+    "acoustic",
+    "natural note decay",
+    "humanized timing",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Spatial harp answers and suspended string sonorities with considerable space between turns.",
+  "moods": [
+    "magical",
+    "peaceful",
+    "adventure"
+  ],
+  "scenes": [
+    "navigating a night road by stars",
+    "finding direction from constellations",
+    "travel guided by starlight"
+  ],
+  "settings": [
+    "starlit trail",
+    "open sky at night",
+    "unmarked night route",
+    "moonlit wilderness path"
+  ],
+  "timeOfDay": [
+    "night",
+    "evening"
+  ],
+  "styleTags": [
+    "luminous",
+    "nocturnal",
+    "quiet",
+    "attentive",
+    "slow",
+    "open",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "astronomy lesson",
+    "magical ritual",
+    "watch patrol",
+    "campfire conversation",
+    "battle"
+  ],
+  "scenePhrases": [
+    "followed the stars to find the road",
+    "navigated the night trail by the constellations",
+    "found their bearing from the pole star",
+    "used the stars to guide their journey"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "stars",
+        "constellations",
+        "pole star",
+        "north star",
+        "starlight"
+      ],
+      [
+        "bearing",
+        "direction",
+        "trail",
+        "road",
+        "journey",
+        "route"
+      ],
+      [
+        "followed",
+        "guided",
+        "found",
+        "navigated",
+        "walked"
+      ]
+    ]
+  ],
+  "sceneFamily": "starlight navigation",
+  "narrativeFunctions": [
+    "finding direction without daylight",
+    "quiet observation",
+    "travelling by natural signs",
+    "nighttime orientation"
+  ],
+  "environmentTags": [
+    "night sky",
+    "constellations",
+    "unmarked trail",
+    "dark horizon",
+    "starlight"
+  ],
+  "movement": "spacious pulses with delicate ascending intervals",
+  "emotionalArc": "uncertainty → recognition → clear direction",
+  "arrangement": "A: suspended bright intervals over modest chord motion; B: further-reaching high phrases; A′: quiet return to the initial star-like motif.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "They navigated the night trail by the constellations, following the stars to find the road across the wilderness.",
+    "She found their bearing from the pole star and used the stars to guide their journey along the unmarked night route."
+  ],
+  "nonMatchExamples": [
+    "He remembered how they navigated the night trail by the constellations years ago. He opened his book.",
+    "She imagined how the stars might guide their journey. She was still resting beside the hearth."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [harpCredit, guitarCredit, celloCredit]
+},
+{
+  "slug": "whitewater-far-below",
+  "title": "Whitewater Far Below",
+  "bpm": 80,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "G Mixolydian",
+  "duration": 60.0,
+  "energy": 3,
+  "intensity": 3,
+  "tension": 2,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval sea cliff travel folk",
+  "instruments": [
+    "nylon-string guitar",
+    "bowed cello section",
+    "darbuka",
+    "tambourine"
+  ],
+  "timbre": [
+    "rounded finger-plucked string attacks",
+    "warm bowed sonorities",
+    "restrained hand-struck drum",
+    "soft metallic frame-drum jingles",
+    "acoustic",
+    "natural note decay",
+    "humanized timing",
+    "no vocals"
+  ],
+  "texture": "Robust plucked melody over rounded bowed support and hand-drum footstep accents.",
+  "moods": [
+    "adventure",
+    "epic",
+    "peaceful"
+  ],
+  "scenes": [
+    "walking a clifftop coastal path",
+    "approaching a headland on a cliff trail",
+    "traversing a high sea cliff ledge"
+  ],
+  "settings": [
+    "coastal clifftop path",
+    "sea cliff trail",
+    "headland ridge",
+    "coastal escarpment"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "afternoon"
+  ],
+  "styleTags": [
+    "open",
+    "coastal",
+    "purposeful",
+    "bold",
+    "grounded",
+    "uplifting",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "storm aboard ship",
+    "ferry",
+    "falling",
+    "battle",
+    "festival"
+  ],
+  "scenePhrases": [
+    "followed the coastal clifftop path",
+    "walked the sea cliff trail above the surf",
+    "crossed the headland high above the waves",
+    "traversed the coastal ridge beside the precipice"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "clifftop",
+        "sea cliff",
+        "headland",
+        "coastal ridge",
+        "coastal escarpment"
+      ],
+      [
+        "surf",
+        "waves",
+        "sea",
+        "whitewater",
+        "ocean"
+      ],
+      [
+        "followed",
+        "walked",
+        "crossed",
+        "traversed",
+        "strode"
+      ]
+    ]
+  ],
+  "sceneFamily": "coastal clifftop trail",
+  "narrativeFunctions": [
+    "expansive scenic travel",
+    "exposed landscape crossing",
+    "reaching a vantage point",
+    "bold onward motion"
+  ],
+  "environmentTags": [
+    "sea spray",
+    "cliff edge",
+    "whitewater",
+    "headland",
+    "open coastline"
+  ],
+  "movement": "firm walking pulse with broad ascending melodic gestures",
+  "emotionalArc": "determination → open vista → buoyant resolve",
+  "arrangement": "A: strong guitar upward figures; B: wide-ranging high melody over shifting bass; A′: first phrase with a more rounded cadence.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "They followed the coastal clifftop path, walking the sea cliff trail above the surf until the headland came into view.",
+    "She crossed the headland high above the waves, traversing the coastal ridge beside the precipice."
+  ],
+  "nonMatchExamples": [
+    "He remembered how he followed the coastal clifftop path years ago. The book lay before him.",
+    "She imagined how the surf might sound while walking the sea cliff trail. She remained in the library."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "march",
+  "sampleCredits": [guitarCredit, celloCredit, percussionCredit]
+},
+{
+  "slug": "rook-and-lantern",
+  "title": "Rook and Lantern",
+  "bpm": 96,
+  "meter": "5/4",
+  "beatUnit": "quarter note",
+  "mode": "D Dorian",
+  "duration": 68.75,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 2,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval-inspired chamber game music",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "bowed cello section"
+  ],
+  "timbre": [
+    "natural finger-plucked strings",
+    "resonant harp plucks",
+    "soft sustained bowed strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Uneven five-beat plucked question and answer, restrained bowed bass and light harp resonance.",
+  "moods": [
+    "peaceful",
+    "joyful",
+    "mysterious"
+  ],
+  "scenes": [
+    "playing a strategy board game",
+    "friendly game of wits",
+    "moving board game pieces",
+    "considering the next move"
+  ],
+  "settings": [
+    "gaming table",
+    "chessboard",
+    "fireside game",
+    "game of draughts"
+  ],
+  "timeOfDay": [
+    "evening",
+    "night",
+    "day"
+  ],
+  "styleTags": [
+    "nimble",
+    "thoughtful",
+    "wry",
+    "chamber folk",
+    "gentle rivalry",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "warfare",
+    "ambush",
+    "interrogation",
+    "torture",
+    "duel"
+  ],
+  "scenePhrases": [
+    "studied the chessboard",
+    "moved a carved game piece",
+    "played a game of draughts",
+    "considered his next move on the board"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "chessboard",
+        "game board",
+        "draughts",
+        "chess",
+        "board game"
+      ],
+      [
+        "rook",
+        "pawn",
+        "knight piece",
+        "game piece",
+        "checkmate",
+        "pieces"
+      ],
+      [
+        "moved",
+        "move",
+        "studied",
+        "considered",
+        "captured",
+        "played",
+        "game"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "friendly game of wits",
+    "indoor leisure"
+  ],
+  "narrativeFunctions": [
+    "playful competition",
+    "strategic thinking",
+    "companionable downtime",
+    "gentle conversation"
+  ],
+  "environmentTags": [
+    "carved wooden game pieces",
+    "lamplight",
+    "gaming table",
+    "fireside seating"
+  ],
+  "movement": "Light intermittent accents, deliberate pauses for the next move.",
+  "emotionalArc": "Curiosity → concentration → amused satisfaction.",
+  "arrangement": "A: low guitar motif and open plucked answers; B: rising, more searching degree sequence above contrasting harmony; A-prime: shortened returns and conclusive low-register cadence.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "He studied the chessboard, tapped a pawn and moved it while his friend considered the play.",
+    "At the gaming table she captured the rook, then pushed another carved piece across the chessboard with a grin."
+  ],
+  "nonMatchExamples": [
+    "He remembered how they studied the chessboard years ago. Now he lay asleep in bed.",
+    "She imagined how she might someday play chess with carved game pieces. The room was quiet."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [guitarCredit, harpCredit, celloCredit]
+},
+{
+  "slug": "syllables-by-the-window",
+  "title": "Syllables by the Window",
+  "bpm": 66,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "C Mixolydian",
+  "duration": 65.455,
+  "energy": 1,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 4,
+  "tempo": "slow",
+  "genre": "gentle medieval acoustic teaching miniature",
+  "instruments": [
+    "concert harp",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "resonant harp plucks",
+    "natural finger-plucked strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Reiterated three-beat melodic questions, answering harp patterns and warm low guitar arpeggiation.",
+  "moods": [
+    "peaceful",
+    "joyful",
+    "adventure"
+  ],
+  "scenes": [
+    "learning a foreign language",
+    "practising unfamiliar words",
+    "learning a new alphabet",
+    "a lesson in pronunciation"
+  ],
+  "settings": [
+    "language lesson",
+    "school bench",
+    "translation exercise",
+    "foreign vocabulary"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "afternoon"
+  ],
+  "styleTags": [
+    "patient",
+    "curious",
+    "gentle",
+    "repetitive",
+    "intimate",
+    "academic",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "battle",
+    "sword practice",
+    "magic ritual",
+    "interrogation"
+  ],
+  "scenePhrases": [
+    "practised the unfamiliar syllables",
+    "repeated the foreign words",
+    "traced the letters of the new alphabet",
+    "corrected her pronunciation"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "foreign tongue",
+        "new language",
+        "foreign language",
+        "foreign words",
+        "new alphabet",
+        "unfamiliar syllables"
+      ],
+      [
+        "pronunciation",
+        "syllable",
+        "vocabulary",
+        "alphabet",
+        "letters",
+        "translated",
+        "translation",
+        "accent"
+      ],
+      [
+        "repeated",
+        "practised",
+        "practicing",
+        "practiced",
+        "learned",
+        "corrected",
+        "taught",
+        "sounded"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "language study",
+    "patient tutoring"
+  ],
+  "narrativeFunctions": [
+    "learning new vocabulary",
+    "translating a foreign text",
+    "repeated pronunciation",
+    "academic progress"
+  ],
+  "environmentTags": [
+    "open book",
+    "school bench",
+    "ink marks",
+    "daylight"
+  ],
+  "movement": "Small recurring rises, clear cadential pauses.",
+  "emotionalArc": "Tentative effort → focused improvement → quiet clarity.",
+  "arrangement": "A: harp phrases with pauses, alternating guitar support; B: brighter upper responses and changed chord motion; A-prime: opening gesture returns, resolving by a gentler descent.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She repeated the foreign words until the tutor corrected her pronunciation in the new language.",
+    "He traced the letters of the new alphabet, sounding each syllable as the teacher corrected his pronunciation."
+  ],
+  "nonMatchExamples": [
+    "He remembered how she repeated the foreign words in a new language. He went back to sleep.",
+    "She imagined how she might someday learn the pronunciation of a foreign tongue. For now she rested in the garden."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [harpCredit, guitarCredit]
+},
+{
+  "slug": "the-common-stockpot",
+  "title": "The Common Stockpot",
+  "bpm": 72,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "G Mixolydian",
+  "duration": 60.0,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 5,
+  "tempo": "moderate",
+  "genre": "rustic medieval kitchen dance",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "tambourine"
+  ],
+  "timbre": [
+    "natural finger-plucked strings",
+    "resonant harp plucks",
+    "soft metallic tambourine jingles",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Lilting bright plucked tune with harp chords and restrained offbeat tambourine.",
+  "moods": [
+    "joyful",
+    "peaceful",
+    "adventure"
+  ],
+  "scenes": [
+    "cooking stew for supper",
+    "preparing vegetables in a shared kitchen",
+    "stirring a pot of broth",
+    "making food together"
+  ],
+  "settings": [
+    "kitchen hearth",
+    "iron stockpot",
+    "stew pot",
+    "cookhouse"
+  ],
+  "timeOfDay": [
+    "day",
+    "afternoon",
+    "evening"
+  ],
+  "styleTags": [
+    "rustic",
+    "lilting",
+    "warm",
+    "communal",
+    "playful",
+    "homely",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "battle",
+    "famine",
+    "poison",
+    "funeral"
+  ],
+  "scenePhrases": [
+    "stirred the simmering stew",
+    "chopped onions for the broth",
+    "seasoned the bubbling stockpot",
+    "dropped vegetables into the stew"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "stew",
+        "broth",
+        "stockpot",
+        "stew pot",
+        "soup"
+      ],
+      [
+        "stirred",
+        "chopped",
+        "seasoned",
+        "simmering",
+        "boiling",
+        "ladled",
+        "cooking"
+      ],
+      [
+        "onions",
+        "carrots",
+        "vegetables",
+        "herbs",
+        "pot",
+        "spoon",
+        "kitchen",
+        "hearth"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "communal cooking",
+    "domestic activity"
+  ],
+  "narrativeFunctions": [
+    "preparing a common meal",
+    "sharing kitchen tasks",
+    "conversing while cooking"
+  ],
+  "environmentTags": [
+    "iron stockpot",
+    "wooden spoon",
+    "chopped vegetables",
+    "kitchen fire"
+  ],
+  "movement": "Steady swaying work rhythm with light dancing accents.",
+  "emotionalArc": "Pleasant bustle → shared laughter → appetite and welcome.",
+  "arrangement": "A: guitar work tune; B: higher, brighter turns and faster stepwise answers; A-prime: dancing motif returns with alternative endings.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She stirred the simmering stew while the others chopped onions beside the kitchen hearth.",
+    "The cook ladled broth from the stockpot and dropped carrots and herbs into the iron pot."
+  ],
+  "nonMatchExamples": [
+    "He recalled how she stirred the simmering stew years ago. Now the room lay dark.",
+    "She imagined how she might someday cook broth in a large stockpot. She slept peacefully."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "dance",
+  "sampleCredits": [guitarCredit, harpCredit, percussionCredit]
+},
+{
+  "slug": "the-cradle-song-without-words",
+  "title": "The Cradle Song Without Words",
+  "bpm": 66,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "A Aeolian",
+  "duration": 65.455,
+  "energy": 1,
+  "intensity": 1,
+  "tension": 1,
+  "valence": 4,
+  "tempo": "slow",
+  "genre": "medieval-inspired intimate lullaby instrumental",
+  "instruments": [
+    "concert harp",
+    "bowed cello section"
+  ],
+  "timbre": [
+    "resonant harp plucks",
+    "soft sustained bowed strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Soft triple-meter harp motif floating over a sustained warm cello line, long breathing spaces.",
+  "moods": [
+    "peaceful",
+    "romantic",
+    "sad"
+  ],
+  "scenes": [
+    "soothing a restless child",
+    "rocking a baby to sleep",
+    "bedtime lullaby",
+    "comforting an infant"
+  ],
+  "settings": [
+    "cradle",
+    "childs bedside",
+    "nursery",
+    "cot"
+  ],
+  "timeOfDay": [
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "tender",
+    "hushed",
+    "rocking",
+    "sleepy",
+    "protective",
+    "minimal",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "duel",
+    "battle",
+    "festival",
+    "alarm"
+  ],
+  "scenePhrases": [
+    "rocked the baby to sleep",
+    "soothed the infant in its cradle",
+    "hummed a lullaby to the child",
+    "settled the little one into the cradle"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "baby",
+        "infant",
+        "child",
+        "little one"
+      ],
+      [
+        "cradle",
+        "cot",
+        "bedside",
+        "lullaby"
+      ],
+      [
+        "rocked",
+        "soothed",
+        "hummed",
+        "sleep",
+        "settled",
+        "cradled",
+        "sang"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "caregiving",
+    "bedtime"
+  ],
+  "narrativeFunctions": [
+    "comforting a child",
+    "reducing distress",
+    "settling a child to sleep",
+    "quiet family bonding"
+  ],
+  "environmentTags": [
+    "cradle blankets",
+    "warm room",
+    "dim lamp",
+    "bedside"
+  ],
+  "movement": "Gentle three-beat rocking, fading final gestures.",
+  "emotionalArc": "Restlessness → reassurance → comfortable sleep.",
+  "arrangement": "A: small harp rocking gesture with bowed support; B: higher reaching phrases and a shade of minor longing; A-prime: softened, descending restatement with a long final rest.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She rocked the baby to sleep in the cradle, humming until the infant finally relaxed.",
+    "The restless child settled into the cot as his father soothed him with a lullaby."
+  ],
+  "nonMatchExamples": [
+    "He remembered how she rocked the baby to sleep in the cradle years ago. He watched the still garden.",
+    "She imagined how she might someday soothe a baby in a cradle. For now she was resting."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [harpCredit, celloCredit]
+},
+{
+  "slug": "steam-on-cedarwood",
+  "title": "Steam on Cedarwood",
+  "bpm": 60,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "F Lydian",
+  "duration": 60.0,
+  "energy": 1,
+  "intensity": 1,
+  "tension": 1,
+  "valence": 4,
+  "tempo": "slow",
+  "genre": "medieval chamber pastoral for quiet repose",
+  "instruments": [
+    "bowed cello section",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "soft sustained bowed strings",
+    "natural finger-plucked strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Long, unhurried bowed phrases, breathing nylon-string accompaniment and bright modal fourths.",
+  "moods": [
+    "peaceful",
+    "romantic",
+    "joyful"
+  ],
+  "scenes": [
+    "relaxing in a hot bath",
+    "washing away the dust of travel",
+    "soaking in warmed water",
+    "bathing alone in comfort"
+  ],
+  "settings": [
+    "wooden bath tub",
+    "bathhouse",
+    "steaming bathtub",
+    "washing room"
+  ],
+  "timeOfDay": [
+    "day",
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "serene",
+    "soft",
+    "unhurried",
+    "restorative",
+    "warm",
+    "floating",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "pursuit",
+    "battle",
+    "drowning",
+    "torture",
+    "disease"
+  ],
+  "scenePhrases": [
+    "sank into the hot bath",
+    "soaked in the steaming tub",
+    "washed the dust from his skin",
+    "relaxed in the wooden bathtub"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "bath",
+        "bathwater",
+        "bath tub",
+        "bathhouse",
+        "bathtub",
+        "tub"
+      ],
+      [
+        "steaming",
+        "warm water",
+        "hot water",
+        "heated water",
+        "soap",
+        "washed",
+        "washing"
+      ],
+      [
+        "soaked",
+        "sank",
+        "relaxed",
+        "bathed",
+        "scrubbed",
+        "washed"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "bathing and recovery",
+    "bodily rest"
+  ],
+  "narrativeFunctions": [
+    "washing and refreshing",
+    "recovering from a journey",
+    "taking care of oneself"
+  ],
+  "environmentTags": [
+    "warm water",
+    "steam",
+    "wooden tub",
+    "soft cloth",
+    "lamplight"
+  ],
+  "movement": "Floating long notes over slow arpeggiated ripples.",
+  "emotionalArc": "Physical relief → sensory comfort → deep repose.",
+  "arrangement": "A: low cello phrase and widely spaced plucks; B: luminous ascending fourths in a more elevated register; A-prime: opening colors return and settle gradually.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "He sank into the hot bath and soaked away the dirt in the steaming tub.",
+    "In the bathhouse she relaxed in the warm water as steam rose from the wooden bathtub."
+  ],
+  "nonMatchExamples": [
+    "He recalled how he sank into the hot bath years ago. His room was quiet.",
+    "She imagined what it would be like to soak in a steaming tub. For now she rested in bed."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [celloCredit, guitarCredit]
+},
+{
+  "slug": "brush-and-bridle",
+  "title": "Brush and Bridle",
+  "bpm": 88,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "E Dorian",
+  "duration": 65.455,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval stableyard acoustic work song",
+  "instruments": [
+    "nylon-string guitar",
+    "bowed cello section",
+    "darbuka"
+  ],
+  "timbre": [
+    "natural finger-plucked strings",
+    "soft sustained bowed strings",
+    "quiet skin drum accents",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Warm articulate guitar and softly grounded cello pulse with a gentle hand-drum marking bouts of work.",
+  "moods": [
+    "peaceful",
+    "joyful",
+    "adventure"
+  ],
+  "scenes": [
+    "grooming a horse in a stable",
+    "brushing a horses coat",
+    "feeding and tending horses",
+    "cleaning a horse after travel"
+  ],
+  "settings": [
+    "horse stall",
+    "stables",
+    "stable yard",
+    "grooming area"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "afternoon"
+  ],
+  "styleTags": [
+    "steady",
+    "earthy",
+    "friendly",
+    "rustic",
+    "warm",
+    "work rhythm",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "chase",
+    "battle",
+    "mounted charge",
+    "sword practice",
+    "animal attack"
+  ],
+  "scenePhrases": [
+    "brushed the horses coat",
+    "combed the horses mane",
+    "groomed the mare in the stable",
+    "cleaned the horses hooves"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "stable",
+        "stables",
+        "stall",
+        "horse stall"
+      ],
+      [
+        "horse",
+        "mare",
+        "stallion",
+        "pony",
+        "gelding"
+      ],
+      [
+        "brush",
+        "brushed",
+        "combed",
+        "groomed",
+        "grooming",
+        "hooves",
+        "mane",
+        "fed"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "stable care",
+    "companion animal care"
+  ],
+  "narrativeFunctions": [
+    "bonding with an animal",
+    "tending mounts",
+    "quiet daily duties"
+  ],
+  "environmentTags": [
+    "horse coat",
+    "mane",
+    "grooming brush",
+    "wooden horse stall",
+    "fresh straw"
+  ],
+  "movement": "Patient regular hand movements with a soft grounded pulse.",
+  "emotionalArc": "Companionable work → easy affection → readiness for the day.",
+  "arrangement": "A: measured guitar phrase, bowed bass and quiet hand accents; B: higher playful motif with busier chord changes; A-prime: original work rhythm returns with longer pauses.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "He groomed the mare in the stable, then combed the horses mane and offered a handful of oats.",
+    "At the horse stall she brushed the horses coat and cleaned the muddy hooves."
+  ],
+  "nonMatchExamples": [
+    "He remembered how he groomed the mare in the stable years ago. He sat silently.",
+    "She imagined how she might someday brush a horses coat in the stable. She continued reading peacefully."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [guitarCredit, celloCredit, percussionCredit]
+},
+{
+  "slug": "a-stitch-at-the-cuff",
+  "title": "A Stitch at the Cuff",
+  "bpm": 70,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "B Aeolian",
+  "duration": 61.714,
+  "energy": 1,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 4,
+  "tempo": "slow",
+  "genre": "medieval domestic needlework miniature",
+  "instruments": [
+    "concert harp",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "resonant harp plucks",
+    "natural finger-plucked strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Small interlaced harp and guitar figures like stitches in a slow, patient triple meter.",
+  "moods": [
+    "peaceful",
+    "sad",
+    "joyful"
+  ],
+  "scenes": [
+    "repairing a torn garment",
+    "sewing a patch onto clothing",
+    "mending a cloak by hand",
+    "repairing loose seams"
+  ],
+  "settings": [
+    "sewing basket",
+    "needlework corner",
+    "mending bench",
+    "tailors table"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening"
+  ],
+  "styleTags": [
+    "methodical",
+    "delicate",
+    "graceful",
+    "repetitive",
+    "handmade",
+    "domestic",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "battle",
+    "bleeding",
+    "surgical stitches",
+    "smithing",
+    "weaving at a loom"
+  ],
+  "scenePhrases": [
+    "stitched the torn cuff",
+    "sewed a patch onto the cloak",
+    "mended the hole in his shirt",
+    "threaded a needle to mend"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "needle",
+        "thread",
+        "stitches",
+        "sewing needle"
+      ],
+      [
+        "cloth",
+        "garment",
+        "cuff",
+        "cloak",
+        "shirt",
+        "tunic",
+        "sleeve",
+        "seam"
+      ],
+      [
+        "mended",
+        "repaired",
+        "stitched",
+        "sewed",
+        "sewing",
+        "patch",
+        "patched"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "hand mending",
+    "domestic craft"
+  ],
+  "narrativeFunctions": [
+    "repairing possessions",
+    "quiet manual labor",
+    "small acts of helpfulness"
+  ],
+  "environmentTags": [
+    "cloth scraps",
+    "needle and thread",
+    "sewing basket",
+    "loose seam",
+    "soft lamplight"
+  ],
+  "movement": "Fine repeating small gestures with modest arch-shaped phrases.",
+  "emotionalArc": "Careful attention → rhythmic flow → quiet accomplishment.",
+  "arrangement": "A: small, close interweaving motif; B: wider and higher phrases over a darker chord sequence; A-prime: stitches return with slightly fuller cadence.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She threaded a needle to mend the cuff, stitched the torn cuff closed and smoothed the cloth.",
+    "He sewed a patch onto the cloak, pulling the thread tight through the damaged seam."
+  ],
+  "nonMatchExamples": [
+    "She recalled how she sewed a patch onto the cloak before their journey. She went back to bed.",
+    "He imagined how he might someday mend the hole in his shirt. He watched the clouds."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [harpCredit, guitarCredit]
+},
+{
+  "slug": "the-kettles-whisper",
+  "title": "The Kettle’s Whisper",
+  "bpm": 70,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "D Mixolydian",
+  "duration": 61.714,
+  "energy": 1,
+  "intensity": 1,
+  "tension": 1,
+  "valence": 5,
+  "tempo": "slow",
+  "genre": "soft medieval fireside chamber music",
+  "instruments": [
+    "concert harp",
+    "bowed cello section"
+  ],
+  "timbre": [
+    "resonant harp plucks",
+    "soft sustained bowed strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Low sustained bowed tones and spare watery harp motifs, leaving room for a companionable silence.",
+  "moods": [
+    "peaceful",
+    "joyful",
+    "romantic"
+  ],
+  "scenes": [
+    "brewing tea for company",
+    "pouring a cup of tea",
+    "sharing hot tea by the hearth",
+    "waiting for tea to steep"
+  ],
+  "settings": [
+    "tea table",
+    "tea kettle",
+    "fireside tea setting",
+    "earthenware teacups"
+  ],
+  "timeOfDay": [
+    "morning",
+    "afternoon",
+    "evening"
+  ],
+  "styleTags": [
+    "soft",
+    "comforting",
+    "unhurried",
+    "fragrant",
+    "warm",
+    "domestic",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "battle",
+    "poisoning",
+    "herbal remedy",
+    "healing ritual",
+    "funeral"
+  ],
+  "scenePhrases": [
+    "poured the freshly brewed tea",
+    "waited for the tea to steep",
+    "filled the teacups with hot tea",
+    "set the steaming teapot on the table"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "tea",
+        "teapot",
+        "teacup",
+        "tea kettle"
+      ],
+      [
+        "poured",
+        "steeped",
+        "steeping",
+        "brewed",
+        "brewing",
+        "filled"
+      ],
+      [
+        "cup",
+        "teacup",
+        "kettle",
+        "pot",
+        "water",
+        "table"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "tea respite",
+    "quiet hospitality"
+  ],
+  "narrativeFunctions": [
+    "brewing and serving refreshments",
+    "quiet conversation",
+    "companionable silence"
+  ],
+  "environmentTags": [
+    "earthenware teacup",
+    "steam",
+    "tea leaves",
+    "warm table",
+    "kettle"
+  ],
+  "movement": "Gentle notes and very little forward motion.",
+  "emotionalArc": "Quiet anticipation → shared warmth → contented stillness.",
+  "arrangement": "A: simple harp motif with long rests; B: raised, rounder melodic line over a warmer bowed harmonic change; A-prime: return of the first notes punctuated by silence.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She poured the freshly brewed tea into earthenware cups and set the steaming teapot on the table.",
+    "He waited for the tea to steep in the kettle and filled his companions teacups."
+  ],
+  "nonMatchExamples": [
+    "She remembered how she poured the freshly brewed tea many years ago. She closed her eyes.",
+    "He imagined how he might someday brew tea in a fine kettle. For now he returned to bed."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [harpCredit, celloCredit]
+},
+{
+  "slug": "lines-across-the-parchment",
+  "title": "Lines Across the Parchment",
+  "bpm": 90,
+  "meter": "5/4",
+  "beatUnit": "quarter note",
+  "mode": "G Dorian",
+  "duration": 66.667,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 2,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval learned chamber folk for cartography",
+  "instruments": [
+    "concert harp",
+    "nylon-string guitar",
+    "bowed cello section"
+  ],
+  "timbre": [
+    "resonant harp plucks",
+    "natural finger-plucked strings",
+    "soft sustained bowed strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Patient five-beat harp lines, answering guitar intervals and low bowed support; slightly irregular cadence.",
+  "moods": [
+    "peaceful",
+    "adventure",
+    "mysterious"
+  ],
+  "scenes": [
+    "drawing a map at a desk",
+    "plotting a route onto a parchment map",
+    "copying a coastline",
+    "making a geographical chart"
+  ],
+  "settings": [
+    "mapmakers desk",
+    "cartography table",
+    "parchment map",
+    "chartmakers workroom"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening"
+  ],
+  "styleTags": [
+    "measured",
+    "curious",
+    "academic",
+    "patient",
+    "precise",
+    "thoughtful",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "battle",
+    "active travel",
+    "pursuit",
+    "storm",
+    "magic ritual"
+  ],
+  "scenePhrases": [
+    "traced the coastline onto the map",
+    "drew a new line on the parchment map",
+    "charted the river bend in ink",
+    "inked the borders of the map"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "map",
+        "maps",
+        "chart",
+        "parchment map",
+        "cartography"
+      ],
+      [
+        "ink",
+        "quill",
+        "parchment",
+        "desk",
+        "ruler",
+        "compass",
+        "line"
+      ],
+      [
+        "drew",
+        "traced",
+        "charted",
+        "inked",
+        "sketched",
+        "copied",
+        "mapped"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "mapmaking study",
+    "cartography"
+  ],
+  "narrativeFunctions": [
+    "explaining a route",
+    "working with maps",
+    "recording unfamiliar terrain",
+    "geographic study"
+  ],
+  "environmentTags": [
+    "inked coastlines",
+    "ruler",
+    "quill",
+    "geographic chart",
+    "compass points"
+  ],
+  "movement": "Precise yet wandering five-beat motion.",
+  "emotionalArc": "Analytical curiosity → concentrated work → clearer understanding.",
+  "arrangement": "A: narrow measured harp motif, low open harmony; B: searching higher contour and ambiguous modal turning points; A-prime: opening lines return with an orderly tonic cadence.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She traced the coastline onto the map with her quill, then charted the river bend in ink.",
+    "At the mapmakers desk he sketched the mountains onto the parchment map with a ruler and ink."
+  ],
+  "nonMatchExamples": [
+    "He remembered how she traced the coastline onto the map long ago. He sat quietly.",
+    "She imagined how she might someday draw a parchment map in ink. For now she was asleep."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [harpCredit, guitarCredit, celloCredit]
+},
+{
+  "slug": "baskets-of-white-linen",
+  "title": "Baskets of White Linen",
+  "bpm": 92,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "C Dorian",
+  "duration": 62.609,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 5,
+  "tempo": "moderate",
+  "genre": "light medieval acoustic kitchen and household dance",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "tambourine"
+  ],
+  "timbre": [
+    "natural finger-plucked strings",
+    "resonant harp plucks",
+    "soft metallic tambourine jingles",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Buoyant repeated acoustic gestures over plucked bass, warm harp accompaniment and occasional soft jingle.",
+  "moods": [
+    "joyful",
+    "peaceful",
+    "adventure"
+  ],
+  "scenes": [
+    "putting away clean linen",
+    "folding the household laundry",
+    "sweeping a room and tidying",
+    "washing clothes by hand"
+  ],
+  "settings": [
+    "washhouse",
+    "linen cupboard",
+    "household courtyard",
+    "laundry room"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "afternoon"
+  ],
+  "styleTags": [
+    "airy",
+    "homely",
+    "rhythmic",
+    "tidy",
+    "easygoing",
+    "rustic",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "battle",
+    "bloodstain",
+    "field hospital",
+    "duel",
+    "funeral"
+  ],
+  "scenePhrases": [
+    "folded the freshly washed linen",
+    "hung the clothes out to dry",
+    "swept the dust from the floor",
+    "carried a basket of clean laundry"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "linen",
+        "laundry",
+        "clothes",
+        "washing",
+        "sheets"
+      ],
+      [
+        "basket",
+        "cupboard",
+        "clothesline",
+        "line",
+        "washhouse",
+        "floor"
+      ],
+      [
+        "folded",
+        "hung",
+        "washed",
+        "swept",
+        "tidied",
+        "put away",
+        "carried"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "housekeeping",
+    "domestic rhythm"
+  ],
+  "narrativeFunctions": [
+    "cleaning a room",
+    "sorting and washing clothes",
+    "restoring order",
+    "ordinary daily activities"
+  ],
+  "environmentTags": [
+    "clean linen",
+    "woven basket",
+    "sunny courtyard",
+    "broom",
+    "open shutters"
+  ],
+  "movement": "Steady bouncy gestures with a lightly swaying handwork pulse.",
+  "emotionalArc": "Routine motion → pleasant flow → satisfaction.",
+  "arrangement": "A: bouncy plucked phrase; B: higher playful question and answer over changing roots; A-prime: original work motif returns, ending with a modest resolving turn.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She folded the freshly washed linen, carried the basket of clean laundry and put away the sheets in the cupboard.",
+    "He hung the clothes out to dry on a line in the courtyard, then tidied the washhouse."
+  ],
+  "nonMatchExamples": [
+    "She remembered how she folded the freshly washed linen in other days. Her new room was still.",
+    "He imagined how he might someday hang the clothes out to dry. He sat quietly."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "dance",
+  "sampleCredits": [guitarCredit, harpCredit, percussionCredit]
+},
+{
+  "slug": "shields-at-the-command",
+  "title": "Shields at the Command",
+  "bpm": 92,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "A Dorian",
+  "duration": 62.609,
+  "energy": 4,
+  "intensity": 3,
+  "tension": 3,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval-inspired formation drill chamber march",
+  "instruments": [
+    "nylon-string guitar",
+    "bowed cello section",
+    "darbuka"
+  ],
+  "timbre": [
+    "warm woody fingerplucks",
+    "soft bowed low strings",
+    "muted hand-drum skin",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Firm guitar phrases over a bowed low underpinning and deliberate hand-drum pulse.",
+  "moods": [
+    "adventure",
+    "tense",
+    "epic"
+  ],
+  "scenes": [
+    "shield wall drill",
+    "formation rehearsal",
+    "locking shields in practice",
+    "militia formation practice"
+  ],
+  "settings": [
+    "practice shield line",
+    "militia drill field",
+    "formation ground"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day"
+  ],
+  "styleTags": [
+    "stately",
+    "discipline",
+    "resolute",
+    "unison",
+    "marching",
+    "collective effort",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "wedding",
+    "funeral",
+    "sleep",
+    "feast"
+  ],
+  "scenePhrases": [
+    "locked their shields in the drill",
+    "rehearsed the shield wall formation",
+    "practised closing the shield ranks"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "shield wall",
+        "shield ranks",
+        "shield line",
+        "shields"
+      ],
+      [
+        "rehearsed",
+        "practised",
+        "practiced",
+        "drill"
+      ],
+      [
+        "formation",
+        "militia",
+        "instructor",
+        "recruits",
+        "locked"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "collective military training"
+  ],
+  "narrativeFunctions": [
+    "learning unit discipline",
+    "cooperative practice",
+    "obeying a leader",
+    "training defense"
+  ],
+  "environmentTags": [
+    "open drill ground",
+    "practice shields",
+    "daylight",
+    "ordered ranks"
+  ],
+  "movement": "sturdy grounded four-beat movement",
+  "emotionalArc": "anticipation → coordinated resolve → earned cohesion",
+  "arrangement": "A: tightly bounded ascending and answering guitar phrases; B: more spacious, higher arch and altered roots; A-prime: first contour returns with descending answers and firmer cadences.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "The recruits locked their shields in the drill while their instructor called the next formation.",
+    "In the militia drill field they rehearsed the shield wall formation until every gap closed."
+  ],
+  "nonMatchExamples": [
+    "She remembered how they rehearsed the shield wall formation years ago. She read in her room.",
+    "He imagined how they might practise closing the shield ranks tomorrow. He turned another page."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "march",
+  "sampleCredits": [guitarCredit, celloCredit, percussionCredit]
+},
+{
+  "slug": "oak-post-and-lance",
+  "title": "Oak Post and Lance",
+  "bpm": 60,
+  "meter": "6/8",
+  "beatUnit": "dotted quarter",
+  "mode": "D Mixolydian",
+  "duration": 64.0,
+  "energy": 4,
+  "intensity": 3,
+  "tension": 2,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval-inspired cantering string folk for equestrian practice",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "darbuka",
+    "tambourine"
+  ],
+  "timbre": [
+    "warm woody fingerplucks",
+    "resonant plucked harp strings",
+    "muted hand-drum skin",
+    "light metal jingles",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Bright harp runs ride above uneven guitar figures and lightly struck hand percussion.",
+  "moods": [
+    "adventure",
+    "joyful",
+    "epic"
+  ],
+  "scenes": [
+    "mounted lance practice",
+    "striking the quintain",
+    "jousting drill",
+    "practicing the lance from horseback"
+  ],
+  "settings": [
+    "tiltyard practice lane",
+    "quintain post",
+    "practice jousting ground"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "afternoon"
+  ],
+  "styleTags": [
+    "equestrian",
+    "agile",
+    "exertion",
+    "playful discipline",
+    "bouncing",
+    "competitive",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "funeral",
+    "wedding",
+    "sleep",
+    "grief"
+  ],
+  "scenePhrases": [
+    "practised striking the quintain",
+    "rode at the wooden quintain",
+    "repeated the mounted lance drill"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "quintain",
+        "tiltyard",
+        "training lance",
+        "lance drill"
+      ],
+      [
+        "practised",
+        "practiced",
+        "drill",
+        "repeated",
+        "trained"
+      ],
+      [
+        "mounted",
+        "horse",
+        "horseback",
+        "rode",
+        "lance"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "mounted martial practice"
+  ],
+  "narrativeFunctions": [
+    "rehearsing mounted skill",
+    "repeated skill attempt",
+    "competitive improvement",
+    "learning timing"
+  ],
+  "environmentTags": [
+    "quintain post",
+    "horse arena",
+    "sand track",
+    "daylight"
+  ],
+  "movement": "lilting compound canter and short sustained pauses",
+  "emotionalArc": "eager approach → playful difficulty → confident repetition",
+  "arrangement": "A: climbing three-note harp figures with skips; B: higher leaping responses and deliberate gaps; A-prime: earlier canter contour returns with longer upper answers and a grounded close.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "On horseback he practised striking the quintain, turned, and began the mounted exercise again.",
+    "The squire rode at the wooden quintain and swung round the post for another lance drill."
+  ],
+  "nonMatchExamples": [
+    "He remembered how he rode at the wooden quintain months ago. He opened the letter.",
+    "She imagined how she might practise striking the quintain at the school. She sat quietly."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "dance",
+  "sampleCredits": [guitarCredit, harpCredit, percussionCredit]
+},
+{
+  "slug": "a-staff-against-the-dust",
+  "title": "A Staff Against the Dust",
+  "bpm": 96,
+  "meter": "5/4",
+  "beatUnit": "quarter note",
+  "mode": "E Dorian",
+  "duration": 62.5,
+  "energy": 3,
+  "intensity": 3,
+  "tension": 3,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval-inspired asymmetric practice dance",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "tambourine"
+  ],
+  "timbre": [
+    "warm woody fingerplucks",
+    "resonant plucked harp strings",
+    "light metal jingles",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Dry pluck strokes against bright harp replies and restrained jingles, grouped unevenly.",
+  "moods": [
+    "adventure",
+    "joyful",
+    "tense"
+  ],
+  "scenes": [
+    "quarterstaff practice",
+    "training with wooden staves",
+    "staff sparring",
+    "staff exercise"
+  ],
+  "settings": [
+    "staff training ring",
+    "dusty practice field",
+    "wooden staff lesson"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day"
+  ],
+  "styleTags": [
+    "nimble",
+    "asymmetric",
+    "focused",
+    "rhythmic",
+    "quick responses",
+    "dry plucks",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "funeral",
+    "romance",
+    "sleep",
+    "battlefield"
+  ],
+  "scenePhrases": [
+    "practised with quarterstaves",
+    "repeated the staff exercise",
+    "trained with wooden staves"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "quarterstaff",
+        "quarterstaves",
+        "wooden staff",
+        "wooden staves",
+        "staff sparring"
+      ],
+      [
+        "practised",
+        "practiced",
+        "drilled",
+        "training",
+        "exercise"
+      ],
+      [
+        "teacher",
+        "instructor",
+        "pupil",
+        "partner",
+        "novice",
+        "lesson"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "staff skill practice"
+  ],
+  "narrativeFunctions": [
+    "learning agility",
+    "friendly sparring",
+    "repeating technique",
+    "testing coordination"
+  ],
+  "environmentTags": [
+    "outdoor training ring",
+    "wooden staves",
+    "dust",
+    "open air"
+  ],
+  "movement": "five-beat broken-footed swing",
+  "emotionalArc": "curiosity → vigorous focus → mastery",
+  "arrangement": "A: clipped guitar motif with uneven rests; B: harp-friendly open upper leaps and a contrasting harmonic route; A-prime: motif transformed with rising extension and quiet final landing.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "The pupil practised with quarterstaves until his teacher called the end of the staff exercise.",
+    "They trained with wooden staves on the dusty practice field while their instructor corrected the rhythm."
+  ],
+  "nonMatchExamples": [
+    "She remembered how they practised with quarterstaves last spring. She poured more tea.",
+    "He imagined how he might train with wooden staves at dawn. He sat down to read."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [guitarCredit, harpCredit, percussionCredit]
+},
+{
+  "slug": "a-grip-and-a-breath",
+  "title": "A Grip and a Breath",
+  "bpm": 84,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "G Dorian",
+  "duration": 60.0,
+  "energy": 3,
+  "intensity": 3,
+  "tension": 2,
+  "valence": 3,
+  "tempo": "moderate",
+  "genre": "earthy medieval-inspired grappling chamber folk",
+  "instruments": [
+    "bowed cello section",
+    "nylon-string guitar",
+    "darbuka"
+  ],
+  "timbre": [
+    "soft bowed low strings",
+    "warm woody fingerplucks",
+    "muted hand-drum skin",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Close, muscular bowed melody and offbeat fingerplucked answers with understated drum taps.",
+  "moods": [
+    "adventure",
+    "tense",
+    "joyful"
+  ],
+  "scenes": [
+    "wrestling practice",
+    "grappling lesson",
+    "training holds",
+    "unarmed sparring"
+  ],
+  "settings": [
+    "wrestling yard",
+    "practice sand ring",
+    "grappling lesson"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day"
+  ],
+  "styleTags": [
+    "earthy",
+    "grounded",
+    "athletic",
+    "breathing",
+    "focused",
+    "rhythmic restraint",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "wedding",
+    "funeral",
+    "battlefield",
+    "sleep"
+  ],
+  "scenePhrases": [
+    "practised wrestling holds",
+    "rehearsed the grappling exercise",
+    "trained at wrestling in the sand"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "wrestling",
+        "wrestlers",
+        "grappling",
+        "training holds"
+      ],
+      [
+        "practised",
+        "practiced",
+        "trained",
+        "exercise",
+        "lesson"
+      ],
+      [
+        "sand",
+        "practice",
+        "instructor",
+        "coach",
+        "pair",
+        "partner"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "unarmed martial instruction"
+  ],
+  "narrativeFunctions": [
+    "learning leverage",
+    "strength training",
+    "turn-taking practice",
+    "discipline"
+  ],
+  "environmentTags": [
+    "sand ring",
+    "sweaty clothes",
+    "practice ground",
+    "daylight"
+  ],
+  "movement": "compact three-beat pulses and pauses",
+  "emotionalArc": "effort → strain → control",
+  "arrangement": "A: cello dips and grounded rising replies; B: higher sighing notes over less settled bass; A-prime: lower answer opens out into a calmer final cadence.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "Two novices practised wrestling holds in the sand while the instructor watched their exercise.",
+    "The partners rehearsed the grappling exercise in the wrestling yard, separating at each call."
+  ],
+  "nonMatchExamples": [
+    "He remembered how they practised wrestling holds at the school. He studied the map.",
+    "She imagined how she might rehearse the grappling exercise. She rested beside the hearth."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [celloCredit, guitarCredit, percussionCredit]
+},
+{
+  "slug": "the-beast-in-the-clearing",
+  "title": "The Beast in the Clearing",
+  "bpm": 150,
+  "meter": "7/8",
+  "beatUnit": "eighth note",
+  "mode": "B Phrygian",
+  "duration": 67.2,
+  "energy": 5,
+  "intensity": 5,
+  "tension": 5,
+  "valence": 1,
+  "tempo": "moderate",
+  "genre": "medieval-inspired dark creature encounter strings",
+  "instruments": [
+    "bowed cello section",
+    "nylon-string guitar",
+    "darbuka"
+  ],
+  "timbre": [
+    "soft bowed low strings",
+    "warm woody fingerplucks",
+    "muted hand-drum skin",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Uneven low bowed surges, sharp plucked responses, and sparse skin-drum accents.",
+  "moods": [
+    "tense",
+    "dark",
+    "epic"
+  ],
+  "scenes": [
+    "fighting a giant monster",
+    "repelling a monstrous beast",
+    "creature attack",
+    "struggling against a giant creature"
+  ],
+  "settings": [
+    "beast lair",
+    "monster den",
+    "forest combat clearing"
+  ],
+  "timeOfDay": [
+    "night",
+    "day",
+    "evening"
+  ],
+  "styleTags": [
+    "predatory",
+    "dangerous",
+    "unstable",
+    "dramatic",
+    "low bowed",
+    "asymmetric",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "tournament",
+    "harvest",
+    "wedding",
+    "sleep"
+  ],
+  "scenePhrases": [
+    "the giant creature lunged at them",
+    "fought the monstrous clawed beast",
+    "the monster attacked from its lair"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "monster",
+        "monstrous beast",
+        "giant creature",
+        "clawed beast"
+      ],
+      [
+        "attacked",
+        "lunged",
+        "fought",
+        "charged",
+        "struck"
+      ],
+      [
+        "fangs",
+        "claws",
+        "lair",
+        "beast",
+        "roared",
+        "clearing"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "live fantastical creature combat"
+  ],
+  "narrativeFunctions": [
+    "survival struggle",
+    "monster encounter",
+    "protecting companions",
+    "escaping a creature"
+  ],
+  "environmentTags": [
+    "claws and fangs",
+    "dark clearing",
+    "lair",
+    "shadows"
+  ],
+  "movement": "irregular surging seven-eighth movement",
+  "emotionalArc": "alarm → peril → defiant resistance",
+  "arrangement": "A: low uneven bowed contour with biting plucks; B: stronger upper register questions over unstable modal roots; A-prime: lower opening gesture returns fragmented then stabilizes.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "From the lair the giant creature lunged at them, its claws slicing the air as the beast roared.",
+    "They fought the monstrous clawed beast in its forest clearing while it snapped and charged at them."
+  ],
+  "nonMatchExamples": [
+    "He remembered how they fought the monstrous clawed beast years ago. He polished his cup.",
+    "She imagined how the monster might attack from its lair. She watched the quiet hearth."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [celloCredit, guitarCredit, percussionCredit]
+},
+{
+  "slug": "sigils-in-collision",
+  "title": "Sigils in Collision",
+  "bpm": 110,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "F Aeolian",
+  "duration": 61.091,
+  "energy": 5,
+  "intensity": 5,
+  "tension": 5,
+  "valence": 2,
+  "tempo": "moderate",
+  "genre": "medieval-inspired arcane combat string chamber",
+  "instruments": [
+    "concert harp",
+    "bowed cello section",
+    "nylon-string guitar",
+    "darbuka"
+  ],
+  "timbre": [
+    "resonant plucked harp strings",
+    "soft bowed low strings",
+    "warm woody fingerplucks",
+    "muted hand-drum skin",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Fast accented harp contours interrupted by low bowed and dry plucked answers.",
+  "moods": [
+    "magical",
+    "tense",
+    "epic"
+  ],
+  "scenes": [
+    "duel between mages",
+    "magical combat",
+    "clashing spells in battle",
+    "arcane contest"
+  ],
+  "settings": [
+    "dueling circle of mages",
+    "spell combat chamber",
+    "sorcery duel ground"
+  ],
+  "timeOfDay": [
+    "day",
+    "night",
+    "evening"
+  ],
+  "styleTags": [
+    "arcane",
+    "combative",
+    "flickering",
+    "pulsing",
+    "dramatic",
+    "urgent",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "first spell",
+    "spell lesson",
+    "study",
+    "wedding",
+    "sleep"
+  ],
+  "scenePhrases": [
+    "traded spells in a magical duel",
+    "their spells collided in combat",
+    "the sorcerers fought with magic"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "dueling mages",
+        "magical duel",
+        "sorcerers",
+        "mages",
+        "wizards"
+      ],
+      [
+        "fought",
+        "collided",
+        "attacked",
+        "clashed",
+        "hurled",
+        "traded"
+      ],
+      [
+        "spells",
+        "magic",
+        "sigils",
+        "spellfire",
+        "sorcery"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "live arcane combat"
+  ],
+  "narrativeFunctions": [
+    "arcane conflict",
+    "deflecting enchantments",
+    "rival sorcerers",
+    "magical peril"
+  ],
+  "environmentTags": [
+    "runes and sigils",
+    "spell flashes",
+    "dueling chamber",
+    "magical energy"
+  ],
+  "movement": "urgent four-beat shifting accent",
+  "emotionalArc": "tension → raging conflict → guarded resolve",
+  "arrangement": "A: angular jumping harp lines; B: expanded register and contrary falling figures; A-prime: the original opening alternates with altered higher endings and a descending cadence.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "The rival mages traded spells in a magical duel, each flash making the chamber blaze.",
+    "The sorcerers fought with magic; their spells collided in combat and the sigils on the wall flickered."
+  ],
+  "nonMatchExamples": [
+    "She remembered how they traded spells in a magical duel. She returned to her studies.",
+    "He imagined how the sorcerers might fight with magic. He opened a quiet book."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [harpCredit, celloCredit, guitarCredit, percussionCredit]
+},
+{
+  "slug": "the-table-overturned",
+  "title": "The Table Overturned",
+  "bpm": 120,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "C Mixolydian",
+  "duration": 64.0,
+  "energy": 5,
+  "intensity": 4,
+  "tension": 4,
+  "valence": 2,
+  "tempo": "fast",
+  "genre": "rousing medieval tavern scuffle folk",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "darbuka",
+    "tambourine"
+  ],
+  "timbre": [
+    "warm woody fingerplucks",
+    "resonant plucked harp strings",
+    "muted hand-drum skin",
+    "light metal jingles",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Scrappy uneven guitar and harp runs, low drum punctuation, and intermittent bright jingling.",
+  "moods": [
+    "tense",
+    "adventure",
+    "dark"
+  ],
+  "scenes": [
+    "tavern brawl",
+    "fisticuffs in an inn",
+    "barroom scuffle",
+    "drunken brawl"
+  ],
+  "settings": [
+    "inn fight",
+    "tavern tables",
+    "common room scuffle"
+  ],
+  "timeOfDay": [
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "raucous",
+    "ragged",
+    "physical",
+    "chaotic",
+    "driven",
+    "rustic",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "friendly banter",
+    "quiet meal",
+    "wedding dance",
+    "funeral"
+  ],
+  "scenePhrases": [
+    "a brawl broke out in the tavern",
+    "traded punches in the crowded inn",
+    "the barroom scuffle overturned a table"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "tavern",
+        "inn",
+        "barroom",
+        "common room"
+      ],
+      [
+        "brawl",
+        "fisticuffs",
+        "scuffle",
+        "punches"
+      ],
+      [
+        "overturned",
+        "fought",
+        "struck",
+        "traded",
+        "shattered",
+        "crashed"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "live indoor scuffle"
+  ],
+  "narrativeFunctions": [
+    "rising disorder",
+    "unplanned fistfight",
+    "tavern mayhem",
+    "escaping angry melee"
+  ],
+  "environmentTags": [
+    "crowded inn",
+    "overturned furniture",
+    "spilled drinks",
+    "lamplight"
+  ],
+  "movement": "lurching fast four-beat pulse",
+  "emotionalArc": "disruption → chaotic exertion → breathless regrouping",
+  "arrangement": "A: jagged short guitar leaps with rests at awkward corners; B: more sustained, crooked upper-register lines over changing modal roots; A-prime: an altered return, shorter notes and a descending resolution.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "A brawl broke out in the tavern and the crowded room scattered as chairs crashed.",
+    "The men traded punches in the crowded inn, overturning a table during the barroom scuffle."
+  ],
+  "nonMatchExamples": [
+    "He remembered how a brawl broke out in the tavern long before. He sipped his tea.",
+    "They imagined how they might trade punches in the crowded inn. They continued their peaceful supper."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "dance",
+  "sampleCredits": [guitarCredit, harpCredit, percussionCredit]
+},
+{
+  "slug": "a-hand-above-the-current",
+  "title": "A Hand Above the Current",
+  "bpm": 55,
+  "meter": "6/8",
+  "beatUnit": "dotted quarter",
+  "mode": "D Dorian",
+  "duration": 61.091,
+  "energy": 4,
+  "intensity": 4,
+  "tension": 5,
+  "valence": 2,
+  "tempo": "moderate",
+  "genre": "medieval-inspired rescue suspense chamber strings",
+  "instruments": [
+    "bowed cello section",
+    "concert harp",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "soft bowed low strings",
+    "resonant plucked harp strings",
+    "warm woody fingerplucks",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Rolling acoustic arpeggios beneath long bowed, wave-shaped phrases with sudden held gaps.",
+  "moods": [
+    "tense",
+    "dark",
+    "adventure"
+  ],
+  "scenes": [
+    "rescuing a drowning companion",
+    "saving a person swept into a river",
+    "pulling a struggling swimmer ashore",
+    "water rescue"
+  ],
+  "settings": [
+    "flooded river bank",
+    "rescue at the water edge",
+    "torrent bank"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening"
+  ],
+  "styleTags": [
+    "urgent",
+    "surging",
+    "human",
+    "rescue",
+    "waterlike",
+    "held breath",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "ferry ride",
+    "quiet fishing",
+    "wedding",
+    "sleep"
+  ],
+  "scenePhrases": [
+    "pulled the drowning child ashore",
+    "rescued the swimmer from the current",
+    "hauled his companion out of the torrent"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "drowning",
+        "swimmer",
+        "swept away",
+        "torrent"
+      ],
+      [
+        "rescued",
+        "hauled",
+        "pulled",
+        "dragged",
+        "saved"
+      ],
+      [
+        "ashore",
+        "current",
+        "water",
+        "river",
+        "bank"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "immediate drowning rescue"
+  ],
+  "narrativeFunctions": [
+    "saving a companion",
+    "rushing to help",
+    "survival emergency",
+    "relief at recovery"
+  ],
+  "environmentTags": [
+    "rushing water",
+    "river bank",
+    "wet clothing",
+    "current"
+  ],
+  "movement": "rolling two-beat surge, wide rises and sinking answers",
+  "emotionalArc": "panic → urgent effort → cautious relief",
+  "arrangement": "A: bowed rising and dipping rescue motif; B: wider higher-reaching arcs and a less stable harmonic path; A-prime: beginning contour resolves downward, leaving space for a final breath.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "At the flooded river bank she pulled the drowning child ashore as the current kept tugging downstream.",
+    "He rescued the swimmer from the current and dragged her from the water onto the muddy bank."
+  ],
+  "nonMatchExamples": [
+    "She remembered how her father rescued the swimmer from the current years ago. She read quietly.",
+    "He imagined how he might pull a drowning child ashore. He turned the page."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [celloCredit, harpCredit, guitarCredit]
+},
+{
+  "slug": "the-road-bears-two",
+  "title": "The Road Bears Two",
+  "bpm": 64,
+  "meter": "3/2",
+  "beatUnit": "half note",
+  "mode": "E Aeolian",
+  "duration": 67.5,
+  "energy": 2,
+  "intensity": 3,
+  "tension": 3,
+  "valence": 2,
+  "tempo": "fast",
+  "genre": "medieval-inspired burdened procession chamber lament",
+  "instruments": [
+    "bowed cello section",
+    "nylon-string guitar",
+    "concert harp"
+  ],
+  "timbre": [
+    "soft bowed low strings",
+    "warm woody fingerplucks",
+    "resonant plucked harp strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Weighty, long cello breaths and patient, low pluck steps, with occasional high harp glints.",
+  "moods": [
+    "sad",
+    "tense",
+    "epic"
+  ],
+  "scenes": [
+    "carrying a wounded companion",
+    "evacuating injured survivors",
+    "transporting casualties on makeshift stretchers",
+    "escaping danger while bearing the injured"
+  ],
+  "settings": [
+    "evacuation route",
+    "wounded stretcher party",
+    "field path to shelter"
+  ],
+  "timeOfDay": [
+    "day",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "burdened",
+    "dignified",
+    "determined",
+    "weary",
+    "steady",
+    "protective",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "victory celebration",
+    "wedding",
+    "funeral burial",
+    "sparring lesson"
+  ],
+  "scenePhrases": [
+    "carried the wounded man on a stretcher",
+    "evacuated the injured survivors",
+    "bore their injured companion toward shelter"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "wounded",
+        "injured",
+        "casualties"
+      ],
+      [
+        "carried",
+        "evacuated",
+        "bore",
+        "transported"
+      ],
+      [
+        "stretcher",
+        "litter",
+        "shelter",
+        "refuge",
+        "on his back",
+        "on her back"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "casualty evacuation"
+  ],
+  "narrativeFunctions": [
+    "protecting the vulnerable",
+    "struggling toward refuge",
+    "companionship under hardship",
+    "enduring physical burden"
+  ],
+  "environmentTags": [
+    "rough road",
+    "makeshift stretcher",
+    "weary companions",
+    "open air"
+  ],
+  "movement": "slow broad three-half-note stepping cadence",
+  "emotionalArc": "grief → determined endurance → tentative shelter",
+  "arrangement": "A: weighted descending cello motif, gentle dotted-feeling replies; B: an ascending effortful arch over altered harmonic roots; A-prime: the weary opening turns upward to a subdued close.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "They carried the wounded man on a stretcher along the road toward shelter, refusing to leave him behind.",
+    "The companions evacuated the injured survivors on makeshift litters, making a painful way toward refuge."
+  ],
+  "nonMatchExamples": [
+    "He remembered how they carried the wounded man on a stretcher after the old battle. He read by the window.",
+    "She imagined how they might evacuate the injured survivors. The room remained peaceful."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "march",
+  "sampleCredits": [celloCredit, guitarCredit, harpCredit]
+},
+{
+  "slug": "linen-by-the-lamplight",
+  "title": "Linen by the Lamplight",
+  "bpm": 56,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "A Aeolian",
+  "duration": 64.286,
+  "energy": 1,
+  "intensity": 2,
+  "tension": 2,
+  "valence": 3,
+  "tempo": "slow",
+  "genre": "quiet medieval-inspired wound-care string chamber",
+  "instruments": [
+    "concert harp",
+    "bowed cello section",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "resonant plucked harp strings",
+    "soft bowed low strings",
+    "warm woody fingerplucks",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Sparse resonant harp phrases over soft low strings and unhurried finger-picked responses.",
+  "moods": [
+    "peaceful",
+    "sad",
+    "romantic"
+  ],
+  "scenes": [
+    "bandaging a companion’s wounds",
+    "dressing injuries after conflict",
+    "changing wound dressings",
+    "wound care in recovery"
+  ],
+  "settings": [
+    "infirmary bed",
+    "recovery chamber",
+    "healer’s bedside"
+  ],
+  "timeOfDay": [
+    "morning",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "gentle",
+    "human",
+    "careful",
+    "reassuring",
+    "hushed",
+    "nurturing",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "active combat",
+    "pursuit",
+    "wedding dance",
+    "herbal preparation"
+  ],
+  "scenePhrases": [
+    "changed the bandages on his wound",
+    "wrapped the injured arm in clean linen",
+    "dressed her wounds in the infirmary"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "wound",
+        "wounds",
+        "injured arm",
+        "injury"
+      ],
+      [
+        "bandage",
+        "bandages",
+        "dressing",
+        "linen"
+      ],
+      [
+        "wrapped",
+        "changed",
+        "dressed",
+        "tended"
+      ],
+      [
+        "infirmary",
+        "bedside",
+        "healer",
+        "companion",
+        "patient"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "quiet physical recovery"
+  ],
+  "narrativeFunctions": [
+    "gentle caregiving",
+    "quiet medical respite",
+    "trust in a caretaker",
+    "tending injuries"
+  ],
+  "environmentTags": [
+    "clean linen",
+    "bedside",
+    "lamp glow",
+    "quiet room"
+  ],
+  "movement": "almost motionless triple pulse with spacious short gestures",
+  "emotionalArc": "concern → tenderness → cautious comfort",
+  "arrangement": "A: a three-note descending harp motif with rests; B: higher tender replies and more open modal harmony; A-prime: shortened return resolves gently downward.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "At the infirmary bed she changed the bandages on his wound while the exhausted patient rested.",
+    "The healer wrapped the injured arm in clean linen and dressed her wounds in the infirmary."
+  ],
+  "nonMatchExamples": [
+    "She remembered how they dressed her wounds in the infirmary last winter. She turned a book page.",
+    "He imagined how the healer might change the bandages on his wound. He read silently."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [harpCredit, celloCredit, guitarCredit]
+},
+{
+  "slug": "ink-under-the-seal",
+  "title": "Ink Under the Seal",
+  "bpm": 60,
+  "meter": "4/4",
+  "mode": "D Dorian",
+  "duration": 64.0,
+  "energy": 1,
+  "intensity": 2,
+  "tension": 3,
+  "valence": 2,
+  "tempo": "slow",
+  "beatUnit": "quarter note",
+  "genre": "medieval chamber suspense for documentary forgery",
+  "instruments": [
+    "nylon-string guitar",
+    "bowed cello section"
+  ],
+  "timbre": [
+    "dry finger-plucked nylon strings",
+    "low bowed acoustic strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Small clipped guitar phrases arranged against a sustained low cello foundation; the middle rises and becomes less settled.",
+  "moods": [
+    "mysterious",
+    "tense",
+    "dark"
+  ],
+  "scenes": [
+    "counterfeiting a royal charter",
+    "altering an official decree",
+    "forging a signature on parchment",
+    "falsifying written authority"
+  ],
+  "settings": [
+    "chancery desk",
+    "document maker’s workshop",
+    "scribe’s private workroom",
+    "royal seal cabinet"
+  ],
+  "timeOfDay": [
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "discreet",
+    "methodical",
+    "restrained",
+    "crafty",
+    "uneasy",
+    "lute-like",
+    "shadowed",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "battle",
+    "wedding ceremony",
+    "celebration",
+    "poetry recital",
+    "reaping grain"
+  ],
+  "scenePhrases": [
+    "forged the royal charter",
+    "copied the magistrate’s signature",
+    "falsified the official decree",
+    "forging a signature on parchment"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "charter",
+        "decree",
+        "writ",
+        "document"
+      ],
+      [
+        "forged",
+        "counterfeited",
+        "falsified",
+        "forging",
+        "fabricated"
+      ],
+      [
+        "seal",
+        "signature",
+        "parchment",
+        "ink"
+      ]
+    ],
+    [
+      [
+        "signature",
+        "handwriting"
+      ],
+      [
+        "copied",
+        "imitated",
+        "traced",
+        "forged"
+      ],
+      [
+        "writ",
+        "magistrate",
+        "charter",
+        "decree"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "forgery and falsified documents"
+  ],
+  "narrativeFunctions": [
+    "fabricating official papers",
+    "imitation of authority",
+    "concealing illicit written changes",
+    "counterfeiting documents"
+  ],
+  "environmentTags": [
+    "parchment",
+    "ink",
+    "seal impression",
+    "copied handwriting",
+    "desk lamplight"
+  ],
+  "movement": "contained hand gestures and hesitating pauses",
+  "emotionalArc": "quiet concentration → rising anxiety → concealed composure",
+  "arrangement": "A: careful clipped plucks, dark support; B: higher questioning register; A′: low returns with altered answer and unresolved shade.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "At the chancery desk the scribe forged the royal charter, tracing the signature onto parchment before imitating the seal.",
+    "In the document maker’s workshop she copied the magistrate’s signature onto the false writ and pressed its forged seal."
+  ],
+  "nonMatchExamples": [
+    "He remembered how the scribe forged the royal charter years ago. He closed the book and rested.",
+    "She imagined how she might falsify an official decree someday. The hearth was warm."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [guitarCredit, celloCredit]
+},
+{
+  "slug": "the-keeper-of-missing-coins",
+  "title": "The Keeper of Missing Coins",
+  "bpm": 54,
+  "meter": "3/4",
+  "mode": "A Aeolian",
+  "duration": 66.667,
+  "energy": 1,
+  "intensity": 2,
+  "tension": 3,
+  "valence": 2,
+  "tempo": "slow",
+  "beatUnit": "quarter note",
+  "genre": "medieval accounting mystery in plucked and bowed chamber folk",
+  "instruments": [
+    "concert harp",
+    "bowed cello section",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "soft resonating harp wire",
+    "low bowed acoustic strings",
+    "dry finger-plucked nylon strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Low measured bookkeeper pulse under harp questions, unsettled climbing harmonies, spare acoustic answering tones.",
+  "moods": [
+    "mysterious",
+    "dark",
+    "tense"
+  ],
+  "scenes": [
+    "discovering embezzled funds in accounts",
+    "auditing a fraudulent ledger",
+    "finding missing treasury coins",
+    "checking contradictory account entries"
+  ],
+  "settings": [
+    "treasury accounts room",
+    "tally clerk’s desk",
+    "counting house",
+    "vault bookkeeping desk"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening"
+  ],
+  "styleTags": [
+    "calculating",
+    "quiet",
+    "wary",
+    "probing",
+    "darkly precise",
+    "measured",
+    "understated",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "festival",
+    "sparring lesson",
+    "market bargaining",
+    "wedding",
+    "battle"
+  ],
+  "scenePhrases": [
+    "discovered the fraudulent ledger",
+    "found the missing treasury coins",
+    "audited the steward’s accounts",
+    "the account entries did not agree"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "ledger",
+        "accounts",
+        "tallies",
+        "account book"
+      ],
+      [
+        "missing",
+        "embezzled",
+        "fraudulent",
+        "discrepancy",
+        "forged"
+      ],
+      [
+        "treasury",
+        "steward",
+        "coins",
+        "vault"
+      ]
+    ],
+    [
+      [
+        "steward",
+        "treasurer",
+        "keeper"
+      ],
+      [
+        "audited",
+        "counted",
+        "tallied",
+        "checked"
+      ],
+      [
+        "fraud",
+        "missing",
+        "unaccounted",
+        "stolen"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "financial fraud investigation"
+  ],
+  "narrativeFunctions": [
+    "audit and discrepancies",
+    "exposure of theft through accounts",
+    "corrupt steward discovered",
+    "slow accumulating evidence"
+  ],
+  "environmentTags": [
+    "account book",
+    "tallies",
+    "coin chest",
+    "scratched entries",
+    "inked numbers"
+  ],
+  "movement": "deliberate counting and tentative examination",
+  "emotionalArc": "methodical patience → growing suspicion → uneasy certainty",
+  "arrangement": "A: quiet triple-meter harp phrases; B: climbing questioning contour with cello underneath; A′: transformed low phrases with a restrained cadence.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "At the treasury accounts room he discovered the fraudulent ledger and set the missing coins beside the steward’s altered tallies.",
+    "At the tally clerk’s desk she audited the steward’s accounts, finding a discrepancy in the missing treasury coins."
+  ],
+  "nonMatchExamples": [
+    "She remembered how the clerk discovered the fraudulent ledger years ago. Now she read quietly by the fire.",
+    "He imagined how a steward might embezzle coins from the treasury. He went back to sleep."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [harpCredit, celloCredit, guitarCredit]
+},
+{
+  "slug": "a-cup-left-untouched",
+  "title": "A Cup Left Untouched",
+  "bpm": 66,
+  "meter": "3/4",
+  "mode": "E Phrygian",
+  "duration": 65.455,
+  "energy": 2,
+  "intensity": 3,
+  "tension": 4,
+  "valence": 2,
+  "tempo": "moderate",
+  "beatUnit": "quarter note",
+  "genre": "medieval Phrygian dark chamber suspense",
+  "instruments": [
+    "bowed cello section",
+    "concert harp"
+  ],
+  "timbre": [
+    "low bowed acoustic strings",
+    "soft resonating harp wire",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Bowed line with close, unsettled pitch steps; harp answers separated by rests; higher middle develops the threatening color.",
+  "moods": [
+    "tense",
+    "mysterious",
+    "dark"
+  ],
+  "scenes": [
+    "suspecting poison in a drink",
+    "discovering a poisoned cup",
+    "testing a drink for poison",
+    "realizing a meal may be tainted"
+  ],
+  "settings": [
+    "banquet cup holder",
+    "wine service table",
+    "poisoned goblet at feast",
+    "private dining table"
+  ],
+  "timeOfDay": [
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "poised dread",
+    "subtle danger",
+    "restrained",
+    "suspicious",
+    "shadowy",
+    "slow-burn",
+    "tense",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "wedding dance",
+    "friendly supper",
+    "celebration",
+    "open warfare",
+    "mourning"
+  ],
+  "scenePhrases": [
+    "suspected the wine was poisoned",
+    "found poison in the goblet",
+    "noticed the tainted drink",
+    "suspecting poison in a drink"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "wine",
+        "goblet",
+        "cup",
+        "drink",
+        "meal"
+      ],
+      [
+        "poison",
+        "poisoned",
+        "tainted",
+        "venom"
+      ],
+      [
+        "suspected",
+        "noticed",
+        "testing",
+        "tested",
+        "found",
+        "refused",
+        "discovered"
+      ]
+    ],
+    [
+      [
+        "poison",
+        "poisoned",
+        "tainted"
+      ],
+      [
+        "banquet",
+        "feast",
+        "goblet"
+      ],
+      [
+        "detected",
+        "suspicion",
+        "untouched",
+        "refused"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "suspected poison"
+  ],
+  "narrativeFunctions": [
+    "discovering concealed danger",
+    "food or drink suspected poisoned",
+    "uncertain threat at a feast",
+    "dread beneath outward courtesy"
+  ],
+  "environmentTags": [
+    "untouched wine",
+    "goblet",
+    "tableware",
+    "strange scent",
+    "serving plate"
+  ],
+  "movement": "held breath and tiny cautious movements",
+  "emotionalArc": "courteous calm → sudden private suspicion → dread not yet resolved",
+  "arrangement": "A: close bowed motif and harp accents; B: elevated contour and unstable modal colors; A′: altered descending returns with pauses.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "At the wine service table she suspected the wine was poisoned, caught the strange scent and left the tainted cup untouched.",
+    "His hand stopped above the banquet table when the servant found poison in the goblet; nobody else had noticed the tainted drink."
+  ],
+  "nonMatchExamples": [
+    "He remembered how she once found poison in the goblet. Now the cup held clean water and he read his book.",
+    "She imagined how someone might have poisoned the wine. The table was empty and the fire was warm."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [celloCredit, harpCredit]
+},
+{
+  "slug": "a-door-left-unbarred",
+  "title": "A Door Left Unbarred",
+  "bpm": 76,
+  "meter": "5/4",
+  "mode": "G Dorian",
+  "duration": 63.158,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 3,
+  "valence": 2,
+  "tempo": "moderate",
+  "beatUnit": "quarter note",
+  "genre": "medieval asymmetric chamber mystery",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "bowed cello section"
+  ],
+  "timbre": [
+    "dry finger-plucked nylon strings",
+    "soft resonating harp wire",
+    "low bowed acoustic strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Five-beat irregular plucked pattern, small harp echoes and unsettled cello pedal for a quiet search of a disturbed room.",
+  "moods": [
+    "mysterious",
+    "tense",
+    "dark"
+  ],
+  "scenes": [
+    "discovering a burglarized room",
+    "examining a robbed chamber",
+    "finding a cabinet rifled through",
+    "noticing a burglary after the thief fled"
+  ],
+  "settings": [
+    "ransacked chamber",
+    "robbed study",
+    "broken chest in private quarters",
+    "burgled storeroom"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening"
+  ],
+  "styleTags": [
+    "investigative",
+    "off-balance",
+    "cautious",
+    "mysterious",
+    "inward",
+    "uneasy",
+    "forensic mood",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "fleeing pursuers",
+    "sword practice",
+    "wedding revelry",
+    "battle",
+    "crafting"
+  ],
+  "scenePhrases": [
+    "discovered the ransacked chamber",
+    "found the cabinet rifled through",
+    "examined the broken chest",
+    "returned to the robbed room"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "ransacked",
+        "burgled",
+        "robbed",
+        "rifled"
+      ],
+      [
+        "chamber",
+        "study",
+        "room",
+        "storeroom"
+      ],
+      [
+        "missing",
+        "discovered",
+        "found",
+        "noticed",
+        "examined",
+        "stolen"
+      ]
+    ],
+    [
+      [
+        "chest",
+        "cabinet",
+        "drawer"
+      ],
+      [
+        "broken",
+        "splintered",
+        "rifled",
+        "forced"
+      ],
+      [
+        "stolen",
+        "missing",
+        "burglary",
+        "thief"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "burglary aftermath"
+  ],
+  "narrativeFunctions": [
+    "noticing signs of forced entry",
+    "discovering stolen property",
+    "examining disturbed storage",
+    "quiet crime scene investigation"
+  ],
+  "environmentTags": [
+    "broken latch",
+    "splintered chest",
+    "open drawers",
+    "scattered clothing",
+    "empty shelf"
+  ],
+  "movement": "hesitant footfalls and careful inspection",
+  "emotionalArc": "ordinary return → disquiet at disturbed possessions → piecing together what happened",
+  "arrangement": "A: crooked quintuple plucked question; B: raised register with unsettled double answers; A′: lowered motif with longer gaps.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She returned to the robbed room and discovered the ransacked chamber, its broken chest empty and the papers scattered.",
+    "In the burgled storeroom the steward found the cabinet rifled through and noticed that the silver had been stolen."
+  ],
+  "nonMatchExamples": [
+    "She remembered how she discovered the ransacked chamber months ago. She looked at the intact shelf and relaxed.",
+    "He imagined how a burglar could rifle through the cabinet. He retired to read."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [guitarCredit, harpCredit, celloCredit]
+},
+{
+  "slug": "the-stall-where-he-pauses",
+  "title": "The Stall Where He Pauses",
+  "bpm": 90,
+  "meter": "4/4",
+  "mode": "C Dorian",
+  "duration": 64.0,
+  "energy": 3,
+  "intensity": 2,
+  "tension": 3,
+  "valence": 3,
+  "tempo": "moderate",
+  "beatUnit": "quarter note",
+  "genre": "medieval acoustic urban surveillance pulse",
+  "instruments": [
+    "concert harp",
+    "nylon-string guitar",
+    "darbuka"
+  ],
+  "timbre": [
+    "soft resonating harp wire",
+    "dry finger-plucked nylon strings",
+    "resonant hand drum",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "A lightly syncopated harp line under restrained guitar plucks and a walking hand drum pulse.",
+  "moods": [
+    "tense",
+    "adventure",
+    "mysterious"
+  ],
+  "scenes": [
+    "shadowing a suspect through a crowd",
+    "following a suspect unnoticed",
+    "keeping a courier in sight",
+    "watching a person from a distance"
+  ],
+  "settings": [
+    "crowded street market",
+    "market passage",
+    "busy town lane",
+    "merchant quarter"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "afternoon"
+  ],
+  "styleTags": [
+    "measured stride",
+    "discreet",
+    "observant",
+    "moving suspense",
+    "busy street",
+    "patient",
+    "restless",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "running from pursuers",
+    "open battle",
+    "archery practice",
+    "festival dance",
+    "ceremony"
+  ],
+  "scenePhrases": [
+    "shadowed the suspect through the crowd",
+    "followed the suspect unnoticed",
+    "kept the courier in sight",
+    "trailed the man from stall to stall"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "suspect",
+        "courier",
+        "informant",
+        "spymaster"
+      ],
+      [
+        "shadowed",
+        "tailed",
+        "trailed",
+        "followed"
+      ],
+      [
+        "unnoticed",
+        "distance",
+        "crowd",
+        "stalls",
+        "watching"
+      ]
+    ],
+    [
+      [
+        "market",
+        "crowd",
+        "street",
+        "lane"
+      ],
+      [
+        "suspect",
+        "courier"
+      ],
+      [
+        "kept",
+        "followed",
+        "shadowed",
+        "tracked"
+      ],
+      [
+        "sight",
+        "distance",
+        "unnoticed"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "discreet surveillance"
+  ],
+  "narrativeFunctions": [
+    "tailing a suspected person",
+    "quiet tracking through a city",
+    "maintaining visual contact",
+    "concealed investigation"
+  ],
+  "environmentTags": [
+    "crowds",
+    "shop awnings",
+    "market stalls",
+    "cobblestones",
+    "passing carts"
+  ],
+  "movement": "ordinary walking with deliberate pauses and restart",
+  "emotionalArc": "curiosity → careful persistence → continued uncertain pursuit",
+  "arrangement": "A: measured four-beat plucks; B: more elevated and alert response; A′: altered walking motif with softer answers.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "Through the crowded street market she shadowed the suspect through the crowd and kept the courier in sight from behind the shop awnings.",
+    "In the merchant quarter he trailed the man from stall to stall, following the suspect unnoticed at a distance."
+  ],
+  "nonMatchExamples": [
+    "He remembered how he followed the suspect unnoticed years ago. He sat with a book in the evening.",
+    "She imagined how she might shadow a courier through a crowd. Nothing moved in the quiet room."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "march",
+  "sampleCredits": [harpCredit, guitarCredit, percussionCredit]
+},
+{
+  "slug": "names-in-the-ashes",
+  "title": "Names in the Ashes",
+  "bpm": 72,
+  "meter": "4/4",
+  "mode": "F Aeolian",
+  "duration": 66.667,
+  "energy": 2,
+  "intensity": 3,
+  "tension": 4,
+  "valence": 1,
+  "tempo": "moderate",
+  "beatUnit": "quarter note",
+  "genre": "medieval chamber blackmail suspense",
+  "instruments": [
+    "bowed cello section",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "low bowed acoustic strings",
+    "dry finger-plucked nylon strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Narrow dark cello phrases broken by quiet plucked chords, a high urgent middle with pressure held under the surface.",
+  "moods": [
+    "tense",
+    "dark",
+    "mysterious"
+  ],
+  "scenes": [
+    "blackmailing someone with a private secret",
+    "threatening to expose damaging letters",
+    "extorting a favour by threatening revelation",
+    "coercing silence with incriminating proof"
+  ],
+  "settings": [
+    "sealed private chamber",
+    "blackmailer’s rendezvous",
+    "secluded meeting corner",
+    "off-record meeting"
+  ],
+  "timeOfDay": [
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "intimate dread",
+    "coercive",
+    "restrained",
+    "brooding",
+    "threat under courtesy",
+    "unresolved",
+    "secretive",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "open battle",
+    "wedding feast",
+    "fencing lesson",
+    "court hearing",
+    "funeral"
+  ],
+  "scenePhrases": [
+    "threatened to expose her secret",
+    "blackmailed the magistrate",
+    "demanded a favour for his silence",
+    "threatened to publish the letters"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "blackmail",
+        "blackmailed",
+        "extorted",
+        "extortion"
+      ],
+      [
+        "secret",
+        "scandal",
+        "letters",
+        "proof",
+        "silence"
+      ],
+      [
+        "demanded",
+        "threatened",
+        "forced",
+        "coerced",
+        "expose"
+      ]
+    ],
+    [
+      [
+        "threatened",
+        "threat",
+        "demanded"
+      ],
+      [
+        "expose",
+        "reveal",
+        "publish"
+      ],
+      [
+        "secret",
+        "scandal",
+        "letters",
+        "affair"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "blackmail"
+  ],
+  "narrativeFunctions": [
+    "coercion using private information",
+    "threatening damaging exposure",
+    "forcing a secret favour",
+    "moral pressure without violence"
+  ],
+  "environmentTags": [
+    "incriminating letter",
+    "secret names",
+    "sealed paper",
+    "hidden scandal",
+    "candle"
+  ],
+  "movement": "contained stillness and uncomfortable proximity",
+  "emotionalArc": "controlled politeness → tightening dread → quiet unresolved leverage",
+  "arrangement": "A: laconic bows and separated plucks; B: heightened melodic range and uneasy lift; A′: darker answers with lingering gaps.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "At the secluded meeting corner the blackmailer threatened to expose her secret unless she granted a favour for his silence.",
+    "In a sealed private chamber he blackmailed the magistrate with incriminating letters and threatened to publish the letters if refused."
+  ],
+  "nonMatchExamples": [
+    "She remembered how he once blackmailed the magistrate years ago. She drew the curtains and went to sleep.",
+    "He imagined how someone might threaten to expose a secret someday. He stretched by the fire."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [celloCredit, guitarCredit]
+},
+{
+  "slug": "silver-for-the-captive",
+  "title": "Silver for the Captive",
+  "bpm": 80,
+  "meter": "4/4",
+  "mode": "B Phrygian",
+  "duration": 66.0,
+  "energy": 2,
+  "intensity": 3,
+  "tension": 4,
+  "valence": 2,
+  "tempo": "moderate",
+  "beatUnit": "quarter note",
+  "genre": "medieval tense ransom parley with alternating plucks and hand drum",
+  "instruments": [
+    "nylon-string guitar",
+    "bowed cello section",
+    "darbuka"
+  ],
+  "timbre": [
+    "dry finger-plucked nylon strings",
+    "low bowed acoustic strings",
+    "resonant hand drum",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "A measured but uneasy string pulse; cello underpinning and sparse darbuka accents keep formal negotiation under pressure.",
+  "moods": [
+    "tense",
+    "dark",
+    "mysterious"
+  ],
+  "scenes": [
+    "negotiating the ransom of a captive",
+    "paying ransom for a prisoner",
+    "arranging a hostage exchange",
+    "bartering for a captive’s safe release"
+  ],
+  "settings": [
+    "ransom meeting",
+    "guarded exchange site",
+    "parley ground",
+    "neutral courtyard"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening"
+  ],
+  "styleTags": [
+    "somber",
+    "urgent",
+    "formal",
+    "constrained",
+    "fraught",
+    "nervous",
+    "steadily pacing",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "friendly market bargaining",
+    "wedding",
+    "judicial hearing",
+    "festival",
+    "active open battle"
+  ],
+  "scenePhrases": [
+    "negotiated the captive’s ransom",
+    "agreed to a hostage exchange",
+    "paid ransom for the prisoner",
+    "bargained for the captive’s release"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "ransom",
+        "hostage",
+        "captive",
+        "prisoner"
+      ],
+      [
+        "ransom",
+        "payment",
+        "exchange",
+        "release"
+      ],
+      [
+        "negotiated",
+        "bargained",
+        "paid",
+        "agreed",
+        "demanded"
+      ]
+    ],
+    [
+      [
+        "captive",
+        "hostage",
+        "prisoner"
+      ],
+      [
+        "ransom",
+        "exchange"
+      ],
+      [
+        "envoy",
+        "parley",
+        "chest",
+        "negotiated",
+        "release"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "ransom and hostage negotiation"
+  ],
+  "narrativeFunctions": [
+    "bargaining for release",
+    "hostage exchange",
+    "payment under threat",
+    "dangerous negotiated compromise"
+  ],
+  "environmentTags": [
+    "ransom money",
+    "captive",
+    "envoy",
+    "sealed chest",
+    "guarded meeting"
+  ],
+  "movement": "deliberate gestures and measured accompaniment",
+  "emotionalArc": "tense formality → increasing pressure → unsettled hope for release",
+  "arrangement": "A: close plucked patterns and pulse; B: ascending register and rarer rests; A′: descent into a restrained, unresolved delivery.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "At the guarded exchange site the envoy negotiated the captive’s ransom and laid the silver in the sealed chest for a promised release.",
+    "On the parley ground she bargained for the captive’s release and agreed to a hostage exchange before nightfall."
+  ],
+  "nonMatchExamples": [
+    "He remembered how the envoy negotiated the captive’s ransom years ago. He listened quietly to the fire.",
+    "She imagined how the lord might pay ransom for a prisoner someday. She closed her book."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [guitarCredit, celloCredit, percussionCredit]
+},
+{
+  "slug": "the-cipher-of-small-moons",
+  "title": "The Cipher of Small Moons",
+  "bpm": 65,
+  "meter": "3/4",
+  "mode": "A Dorian",
+  "duration": 66.462,
+  "energy": 1,
+  "intensity": 2,
+  "tension": 2,
+  "valence": 3,
+  "tempo": "moderate",
+  "beatUnit": "quarter note",
+  "genre": "medieval curious chamber folk for coded writing",
+  "instruments": [
+    "concert harp",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "soft resonating harp wire",
+    "dry finger-plucked nylon strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Harp line with small repeating figures and guitar arpeggios; brighter middle in higher register, altered closure.",
+  "moods": [
+    "mysterious",
+    "magical",
+    "peaceful"
+  ],
+  "scenes": [
+    "decoding an encrypted letter",
+    "solving a ciphered message",
+    "breaking a substitution cipher",
+    "discovering the meaning of coded symbols"
+  ],
+  "settings": [
+    "cipher desk",
+    "cryptographer’s worktable",
+    "coded manuscript",
+    "private puzzle chamber"
+  ],
+  "timeOfDay": [
+    "day",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "patient",
+    "scholarly",
+    "perplexed",
+    "pattern-seeking",
+    "curious",
+    "discreet",
+    "delicate",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "battle",
+    "sparring",
+    "festival dance",
+    "eavesdropping",
+    "wedding ceremony"
+  ],
+  "scenePhrases": [
+    "decoded the encrypted letter",
+    "solved the ciphered message",
+    "broke the substitution cipher",
+    "unraveled the coded symbols"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "cipher",
+        "ciphered",
+        "encrypted",
+        "coded",
+        "cryptogram"
+      ],
+      [
+        "message",
+        "letter",
+        "symbols",
+        "writing"
+      ],
+      [
+        "decoded",
+        "deciphered",
+        "solved",
+        "broke",
+        "unraveled",
+        "cracked"
+      ]
+    ],
+    [
+      [
+        "cipher key",
+        "code key",
+        "substitution cipher"
+      ],
+      [
+        "matched",
+        "worked",
+        "deciphered",
+        "decoded",
+        "solved"
+      ],
+      [
+        "symbols",
+        "letter",
+        "message",
+        "manuscript"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "cipher and cryptogram decoding"
+  ],
+  "narrativeFunctions": [
+    "deciphering clues",
+    "finding a hidden meaning in writing",
+    "discovery through precision",
+    "solving an encoded message"
+  ],
+  "environmentTags": [
+    "cipher key",
+    "coded symbols",
+    "letter frequency",
+    "marks on paper",
+    "lamp"
+  ],
+  "movement": "small repeated motions and incremental progress",
+  "emotionalArc": "puzzlement → flashes of comprehension → quiet success",
+  "arrangement": "A: delicate triple-note harp patterns; B: rising patterns and longer leaps; A′: varied return with answering cadences.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "At the cipher desk she decoded the encrypted letter, matching symbols against the key until their meaning emerged.",
+    "At the cryptographer’s worktable he broke the substitution cipher and unraveled the coded symbols, one letter at a time."
+  ],
+  "nonMatchExamples": [
+    "He remembered how he decoded the encrypted letter years ago. Now he turned the page of a novel.",
+    "She imagined how she might solve a ciphered message someday. She looked out of the window."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [harpCredit, guitarCredit]
+},
+{
+  "slug": "an-hour-that-could-not-be",
+  "title": "An Hour That Could Not Be",
+  "bpm": 56,
+  "meter": "4/4",
+  "mode": "C Aeolian",
+  "duration": 68.571,
+  "energy": 1,
+  "intensity": 2,
+  "tension": 3,
+  "valence": 2,
+  "tempo": "slow",
+  "beatUnit": "quarter note",
+  "genre": "medieval investigative slow chamber folk",
+  "instruments": [
+    "concert harp",
+    "bowed cello section",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "soft resonating harp wire",
+    "low bowed acoustic strings",
+    "dry finger-plucked nylon strings",
+    "acoustic",
+    "no vocals",
+    "no percussion"
+  ],
+  "texture": "Low resonant line with harp punctuation and measured guitar support; middle phrase climbs like pieces of testimony converging.",
+  "moods": [
+    "mysterious",
+    "tense",
+    "dark"
+  ],
+  "scenes": [
+    "discovering a suspect’s contradictory alibi",
+    "comparing incompatible witness accounts",
+    "testing a timeline against an alibi",
+    "spotting a contradiction in testimony"
+  ],
+  "settings": [
+    "investigator’s desk",
+    "guardroom inquiry",
+    "witness statements desk",
+    "private timeline of events"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening"
+  ],
+  "styleTags": [
+    "analytical",
+    "hesitant",
+    "probing",
+    "thoughtful suspense",
+    "grave",
+    "discerning",
+    "doubtful",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "formal courtroom verdict",
+    "forceful interrogation",
+    "open battle",
+    "wedding dance",
+    "festival"
+  ],
+  "scenePhrases": [
+    "the alibi contradicted the witness",
+    "compared the witness accounts",
+    "found a contradiction in the alibi",
+    "the hour did not fit the alibi"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "alibi",
+        "timeline",
+        "witness accounts",
+        "witness statements"
+      ],
+      [
+        "contradicted",
+        "contradiction",
+        "conflicting",
+        "incompatible",
+        "disagreed"
+      ],
+      [
+        "hour",
+        "time",
+        "statement",
+        "testimony",
+        "witness"
+      ]
+    ],
+    [
+      [
+        "witness accounts",
+        "alibi"
+      ],
+      [
+        "compared",
+        "checked",
+        "examined",
+        "tested"
+      ],
+      [
+        "contradictory",
+        "contradiction",
+        "inconsistent",
+        "timeline"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "alibi contradiction and witness comparison"
+  ],
+  "narrativeFunctions": [
+    "piecing together timelines",
+    "detecting incompatible testimony",
+    "uncovering weaknesses in an alibi",
+    "reasoning through a contradiction"
+  ],
+  "environmentTags": [
+    "chronology",
+    "witness accounts",
+    "time of events",
+    "notes",
+    "written statements"
+  ],
+  "movement": "still attention, pauses as facts are reconciled",
+  "emotionalArc": "skepticism → startling contradiction → cautious inference",
+  "arrangement": "A: low questions with open space; B: rising altered steps; A′: spare low return and gently unsettled cadence.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "At the investigator’s desk she compared the witness accounts and found a contradiction in the alibi: the hour and the testimony could not agree.",
+    "At the guardroom inquiry the alibi contradicted the witness, so he checked each written time and found the hour did not fit the alibi."
+  ],
+  "nonMatchExamples": [
+    "She remembered how the alibi contradicted the witness years ago. She sipped tea by the hearth.",
+    "He imagined how a detective might compare conflicting witness accounts. He was only reading a novel."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [harpCredit, celloCredit, guitarCredit]
+},
+{
+  "slug": "the-colour-of-another-banner",
+  "title": "The Colour of Another Banner",
+  "bpm": 98,
+  "meter": "4/4",
+  "mode": "D Mixolydian",
+  "duration": 63.673,
+  "energy": 3,
+  "intensity": 3,
+  "tension": 3,
+  "valence": 3,
+  "tempo": "upbeat",
+  "beatUnit": "quarter note",
+  "genre": "medieval spy-recruitment chamber folk with hushed rhythmic momentum",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "bowed cello section",
+    "tambourine"
+  ],
+  "timbre": [
+    "dry finger-plucked nylon strings",
+    "soft resonating harp wire",
+    "low bowed acoustic strings",
+    "soft metal jingle",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Firm plucked melody and responding harp, supported by cello and occasional tambourine color; the higher middle brings furtive resolve.",
+  "moods": [
+    "mysterious",
+    "tense",
+    "adventure"
+  ],
+  "scenes": [
+    "recruiting a secret informant",
+    "enlisting a double agent",
+    "asking a spy to change allegiance",
+    "persuading an informant to serve a rival patron"
+  ],
+  "settings": [
+    "clandestine rendezvous",
+    "spymaster’s private study",
+    "hidden meeting room",
+    "off-record gathering"
+  ],
+  "timeOfDay": [
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "calculating",
+    "guarded",
+    "purposeful",
+    "secretive",
+    "resolute",
+    "brisk undercurrent",
+    "diplomatic",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "public oath of allegiance",
+    "battle",
+    "wedding",
+    "commercial bargaining",
+    "celebration"
+  ],
+  "scenePhrases": [
+    "recruited a secret informant",
+    "enlisted the double agent",
+    "persuaded the spy to change allegiance",
+    "offered the informant a covert assignment"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "spy",
+        "informant",
+        "double agent",
+        "spymaster"
+      ],
+      [
+        "recruited",
+        "enlisted",
+        "persuaded",
+        "offered",
+        "agreed"
+      ],
+      [
+        "allegiance",
+        "covert",
+        "secret",
+        "patron",
+        "assignment"
+      ]
+    ],
+    [
+      [
+        "double agent",
+        "informant"
+      ],
+      [
+        "serve",
+        "recruit",
+        "recruited",
+        "enlisted",
+        "change"
+      ],
+      [
+        "rival",
+        "allegiance",
+        "patron",
+        "spymaster"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "clandestine informant recruitment"
+  ],
+  "narrativeFunctions": [
+    "recruiting a spy",
+    "switching covert loyalty",
+    "secret offer of allegiance",
+    "political intelligence arrangement"
+  ],
+  "environmentTags": [
+    "secret patron",
+    "covert assignment",
+    "hidden meeting",
+    "private allegiance",
+    "coded promise"
+  ],
+  "movement": "small decisive gestures and low restrained forward pulse",
+  "emotionalArc": "guarded approach → growing resolve → ambiguous allegiance",
+  "arrangement": "A: brief interlocking plucks; B: heightened register and countermotion; A′: altered return with stronger resolve yet modal unease.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "At the clandestine rendezvous she recruited a secret informant and offered the informant a covert assignment for her rival patron.",
+    "In the spymaster’s private study he enlisted the double agent and persuaded the spy to change allegiance without telling his old master."
+  ],
+  "nonMatchExamples": [
+    "She remembered how the spymaster enlisted the double agent years ago. She turned the page and listened to rain.",
+    "He imagined how a rival patron might recruit a secret informant someday. Now he was sitting by the fire."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [guitarCredit, harpCredit, celloCredit, percussionCredit]
+},
+{
+  "slug": "the-doorway-of-stars",
+  "title": "The Doorway of Stars",
+  "bpm": 68,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "C Lydian",
+  "duration": 63.529,
+  "energy": 2,
+  "intensity": 3,
+  "tension": 2,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval inspired luminous chamber folk",
+  "instruments": [
+    "concert harp",
+    "bowed cello section",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "round harp plucks",
+    "warm low bowed sustain",
+    "fingerpicked guitar resonance",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Slowly unfurling harp intervals over resonant guitar and long low bowed harmony; middle section suspends the tonal center.",
+  "moods": [
+    "magical",
+    "mysterious",
+    "adventure"
+  ],
+  "scenes": [
+    "crossing a magical portal",
+    "opening a doorway between worlds",
+    "stepping from one realm into another"
+  ],
+  "settings": [
+    "enchanted archway",
+    "planar threshold",
+    "portal chamber"
+  ],
+  "timeOfDay": [
+    "day",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "ethereal",
+    "luminous",
+    "expansive",
+    "threshold wonder",
+    "modal suspension",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "battle",
+    "haggling",
+    "training",
+    "fishing"
+  ],
+  "scenePhrases": [
+    "stepped through the shimmering portal",
+    "arch opened onto another world",
+    "crossed the threshold between realms"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "portal",
+        "enchanted archway",
+        "magical gateway"
+      ],
+      [
+        "stepped",
+        "crossed",
+        "passed through",
+        "walked through"
+      ],
+      [
+        "shimmering",
+        "opened",
+        "realm",
+        "world",
+        "otherworld"
+      ]
+    ],
+    [
+      [
+        "gateway between worlds",
+        "doorway between worlds",
+        "portal chamber"
+      ],
+      [
+        "opened",
+        "unfolded",
+        "revealed"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "wonder",
+    "magical passage"
+  ],
+  "narrativeFunctions": [
+    "crossing a boundary between realms",
+    "revealing a new world",
+    "entering a fantastical domain"
+  ],
+  "environmentTags": [
+    "glimmering threshold",
+    "unfamiliar horizon",
+    "light beyond an archway"
+  ],
+  "movement": "Slow swaying triple feel, rising to a higher harp register in the middle.",
+  "emotionalArc": "Curiosity → awe → quiet resolve.",
+  "arrangement": "A: open harp intervals and gentle guitar; B: ascendant harp phrase over altered bass roots; A-prime: lower register recalls the opening with an extended final cadence.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She stepped through the shimmering portal and saw another realm open beyond it.",
+    "The enchanted archway opened onto another world. He crossed its threshold between realms and looked back."
+  ],
+  "nonMatchExamples": [
+    "She remembered how she had stepped through the shimmering portal long ago. She did not leave her bed.",
+    "He imagined what might happen if a magical gateway opened onto another world. He remained at his ordinary table."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [harpCredit, celloCredit, guitarCredit]
+},
+{
+  "slug": "the-shapes-beneath-the-skin",
+  "title": "The Shapes Beneath the Skin",
+  "bpm": 92,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "A Dorian",
+  "duration": 62.609,
+  "energy": 3,
+  "intensity": 3,
+  "tension": 3,
+  "valence": 3,
+  "tempo": "moderate",
+  "genre": "medieval modal metamorphosis chamber folk",
+  "instruments": [
+    "bowed cello section",
+    "nylon-string guitar",
+    "tambourine"
+  ],
+  "timbre": [
+    "flexible cello line",
+    "dry nylon accents",
+    "light tambourine shimmer",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "A mobile bowed figure emerges from plucked offbeats, expands in the central section, then resolves to a less restless rhythmic outline.",
+  "moods": [
+    "magical",
+    "mysterious",
+    "tense"
+  ],
+  "scenes": [
+    "animal shapeshifting",
+    "supernatural metamorphosis",
+    "changing bodily form"
+  ],
+  "settings": [
+    "enchanted grove",
+    "shapeshifter sanctuary",
+    "moonlit glade"
+  ],
+  "timeOfDay": [
+    "day",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "transformative",
+    "restless",
+    "organic",
+    "uncanny",
+    "elastic melody",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "ordinary disguise",
+    "market",
+    "meal",
+    "wedding",
+    "training"
+  ],
+  "scenePhrases": [
+    "body changed into a wolf",
+    "shifted into animal form",
+    "limbs transformed before their eyes"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "shifted",
+        "changed",
+        "transformed",
+        "metamorphosed"
+      ],
+      [
+        "animal form",
+        "wolf form",
+        "beast form",
+        "bear form",
+        "body",
+        "limbs"
+      ],
+      [
+        "fur",
+        "claws",
+        "paws",
+        "muzzle",
+        "feathers",
+        "wings"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "wonder",
+    "magical metamorphosis"
+  ],
+  "narrativeFunctions": [
+    "changing species in front of others",
+    "revealing a hidden animal nature",
+    "recognizing altered form"
+  ],
+  "environmentTags": [
+    "shifting anatomy",
+    "animal coat",
+    "uncanny movement"
+  ],
+  "movement": "Alternation of small quick pulses and broad bowed arcs.",
+  "emotionalArc": "Strangeness → restless wonder → composure in the new shape.",
+  "arrangement": "A: cello figure and short guitar pulses; B: higher cello contour with irregular answers; A-prime: more settled return to the initial contour and final held tone.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "Her body changed into a wolf before their eyes, and she lifted a newly furred paw.",
+    "As he shifted into animal form, his limbs transformed, his fingers shortening to claws."
+  ],
+  "nonMatchExamples": [
+    "She remembered how her body changed into a wolf long ago. Now she was human and sitting at dinner.",
+    "He imagined how his limbs might transform someday. His body remained unchanged."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [celloCredit, guitarCredit, percussionCredit]
+},
+{
+  "slug": "the-light-in-the-wound",
+  "title": "The Light in the Wound",
+  "bpm": 60,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "D Dorian",
+  "duration": 64.0,
+  "energy": 1,
+  "intensity": 2,
+  "tension": 2,
+  "valence": 4,
+  "tempo": "slow",
+  "genre": "medieval acoustic healing lament",
+  "instruments": [
+    "bowed cello section",
+    "concert harp"
+  ],
+  "timbre": [
+    "soft bowed line",
+    "low harp resonance",
+    "open intervals",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Close cello and harp responses with broad spaces between phrases, widening register toward the middle before a quiet cadence.",
+  "moods": [
+    "magical",
+    "peaceful",
+    "sad"
+  ],
+  "scenes": [
+    "healing by magic",
+    "supernatural wound closure",
+    "healing spell restoring an injured person"
+  ],
+  "settings": [
+    "infirmary",
+    "healing chamber",
+    "bedside"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "tender",
+    "restorative",
+    "intimate",
+    "restrained",
+    "gentle marvel",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "herbal remedy preparation",
+    "combat",
+    "celebration",
+    "interrogation"
+  ],
+  "scenePhrases": [
+    "healing magic closed the wound",
+    "healing light flowed into the wound",
+    "sealed the injury with magic"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "healing magic",
+        "healing spell",
+        "healing light",
+        "restorative magic"
+      ],
+      [
+        "wound",
+        "injury",
+        "broken bone",
+        "injured"
+      ],
+      [
+        "close",
+        "closed",
+        "sealed",
+        "knitted",
+        "mended",
+        "flowed"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "wonder",
+    "magical healing"
+  ],
+  "narrativeFunctions": [
+    "attending an injured companion through magic",
+    "witnessing miraculous recovery",
+    "closing an injury without ordinary medicine"
+  ],
+  "environmentTags": [
+    "glimmering hands",
+    "healing light",
+    "patient bedside"
+  ],
+  "movement": "Unhurried legato notes, delicate harp responses and generous cadential rests.",
+  "emotionalArc": "Pain and worry → tender concentration → quiet relief.",
+  "arrangement": "A: low cello replies to spare harp; B: rises over warmer harmonies; A-prime: opening gestures transformed into reassuring descending phrases.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She watched healing magic close the wound as radiant light gathered around his bruised arm.",
+    "At the bedside the healing light flowed into the wound, knitting the injured flesh as he breathed steadily."
+  ],
+  "nonMatchExamples": [
+    "He remembered how healing magic closed the wound years ago. His present injury was treated with bandages.",
+    "She imagined how a healing spell could repair his injury, but no spell was cast."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [celloCredit, harpCredit]
+},
+{
+  "slug": "a-circle-to-keep-the-night",
+  "title": "A Circle to Keep the Night",
+  "bpm": 80,
+  "meter": "5/4",
+  "beatUnit": "quarter note",
+  "mode": "E Phrygian",
+  "duration": 67.5,
+  "energy": 2,
+  "intensity": 3,
+  "tension": 4,
+  "valence": 2,
+  "tempo": "moderate",
+  "genre": "medieval asymmetric occult acoustic chamber",
+  "instruments": [
+    "nylon-string guitar",
+    "bowed cello section",
+    "darbuka"
+  ],
+  "timbre": [
+    "low bowed sustain",
+    "muted guitar plucks",
+    "soft clay drum",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Measured asymmetric five-count guitar line over sustained cello tones with discreet low drum punctuation.",
+  "moods": [
+    "magical",
+    "tense",
+    "mysterious"
+  ],
+  "scenes": [
+    "erecting a magical barrier",
+    "holding a protective spell",
+    "preventing entry with magical wards"
+  ],
+  "settings": [
+    "boundary ward",
+    "protected shelter",
+    "enchanted circle"
+  ],
+  "timeOfDay": [
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "uneasy",
+    "ritualistic",
+    "watchful",
+    "protective",
+    "dark modal",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "ordinary fence",
+    "sword practice",
+    "court bargaining",
+    "harvest"
+  ],
+  "scenePhrases": [
+    "protective ward rose around them",
+    "magical barrier held back the darkness",
+    "renewed the protective wards"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "protective ward",
+        "protective spell",
+        "magical barrier",
+        "warding spell",
+        "warding circle"
+      ],
+      [
+        "raised",
+        "reinforced",
+        "held",
+        "renewed",
+        "strengthened"
+      ],
+      [
+        "barrier",
+        "boundary",
+        "circle",
+        "around them",
+        "darkness",
+        "outside"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "wonder",
+    "protective magic"
+  ],
+  "narrativeFunctions": [
+    "conjuring shelter against supernatural threat",
+    "maintaining a ward",
+    "enforcing an enchanted boundary"
+  ],
+  "environmentTags": [
+    "faint circular markings",
+    "darkness outside",
+    "shielding light"
+  ],
+  "movement": "Uneven five-beat motion and brief restrained accents.",
+  "emotionalArc": "Anxiety → concentration → precarious safety.",
+  "arrangement": "A: low guitar and bowed pedal; B: expanded guitar intervals climb above the low drum; A-prime: terse recollection of the opening with compressed cadential steps.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She reinforced the protective ward around them and watched the glowing barrier hold back the darkness.",
+    "He renewed the protective wards, strengthening the magical barrier just outside their shelter."
+  ],
+  "nonMatchExamples": [
+    "She remembered how the magical barrier held back the darkness last winter. Her ordinary room was safe.",
+    "He wondered what it would take to raise a protective ward around them someday. He had cast nothing."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [guitarCredit, celloCredit, percussionCredit]
+},
+{
+  "slug": "the-hour-seen-before",
+  "title": "The Hour Seen Before",
+  "bpm": 65,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "B Aeolian",
+  "duration": 66.462,
+  "energy": 2,
+  "intensity": 3,
+  "tension": 3,
+  "valence": 2,
+  "tempo": "moderate",
+  "genre": "medieval prophetic vision chamber",
+  "instruments": [
+    "concert harp",
+    "bowed cello section",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "dreamlike harp",
+    "resonant muted guitar",
+    "soft bowed low notes",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "An irregularly interrupted harp line hangs over low sustained strings; the middle phrase reaches upward before returning to an uncertain cadence.",
+  "moods": [
+    "mysterious",
+    "magical",
+    "tense"
+  ],
+  "scenes": [
+    "receiving a prophetic vision",
+    "seeing an omen during trance",
+    "witnessing future events through a seer"
+  ],
+  "settings": [
+    "oracle chamber",
+    "seer shrine",
+    "vision trance"
+  ],
+  "timeOfDay": [
+    "day",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "dreamlike",
+    "uncertain",
+    "suspended",
+    "visionary",
+    "foreboding",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "ordinary dream",
+    "court bargaining",
+    "archery practice",
+    "market"
+  ],
+  "scenePhrases": [
+    "prophetic vision seized her",
+    "seer fell into a trance",
+    "saw a vision of the future"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "prophetic vision",
+        "prophecy",
+        "seer",
+        "oracle",
+        "premonition"
+      ],
+      [
+        "vision",
+        "trance",
+        "future",
+        "foreseen",
+        "foretelling"
+      ],
+      [
+        "seized",
+        "saw",
+        "fell",
+        "appeared",
+        "flashed",
+        "revealed",
+        "entered"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "wonder",
+    "prophecy"
+  ],
+  "narrativeFunctions": [
+    "revealing a future possibility",
+    "interruption by supernatural insight",
+    "interpreting a sudden revelation"
+  ],
+  "environmentTags": [
+    "oracle shrine",
+    "vision imagery",
+    "momentary stillness"
+  ],
+  "movement": "Deliberate sustained pulses, irregularly staggered harp responses.",
+  "emotionalArc": "Anticipation → disquieting revelation → unresolved reflection.",
+  "arrangement": "A: incomplete harp phrases against reserved guitar; B: brighter high fragments above displaced roots; A-prime: draws the opening figure into an uncertain final low resolution.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "A prophetic vision seized her; scenes of the future flashed before her unfocused eyes.",
+    "The seer fell into a trance at the oracle chamber and saw a vision of the future."
+  ],
+  "nonMatchExamples": [
+    "She remembered how a prophetic vision seized her years ago. Nothing strange happened during dinner.",
+    "He dreamed of one day visiting an oracle and seeing a vision of the future, but he had no such vision."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [harpCredit, celloCredit, guitarCredit]
+},
+{
+  "slug": "leaves-above-the-world",
+  "title": "Leaves Above the World",
+  "bpm": 70,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "F Lydian",
+  "duration": 61.714,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 5,
+  "tempo": "moderate",
+  "genre": "medieval pastoral wonder chamber",
+  "instruments": [
+    "concert harp",
+    "nylon-string guitar",
+    "bowed cello section"
+  ],
+  "timbre": [
+    "glassy harp plucks",
+    "warm guitar",
+    "broad cello sustain",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "A spreading three-beat arpeggio under widely spaced melodic branches and warm sustained low strings.",
+  "moods": [
+    "magical",
+    "peaceful",
+    "adventure"
+  ],
+  "scenes": [
+    "marvelling at a colossal sacred tree",
+    "encountering the world tree",
+    "standing beneath enormous enchanted branches"
+  ],
+  "settings": [
+    "ancient sacred grove",
+    "colossal world tree",
+    "giant tree sanctuary"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening"
+  ],
+  "styleTags": [
+    "sublime",
+    "pastoral",
+    "open",
+    "reverent",
+    "sunlit wonder",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "ordinary woodland walk",
+    "logging",
+    "ambush",
+    "market",
+    "funeral"
+  ],
+  "scenePhrases": [
+    "sacred tree towered above them",
+    "stood beneath the world tree",
+    "gazed up at the colossal tree"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "sacred tree",
+        "world tree",
+        "colossal tree",
+        "giant tree",
+        "ancient magical tree"
+      ],
+      [
+        "branches",
+        "canopy",
+        "trunk",
+        "roots"
+      ],
+      [
+        "towered",
+        "gazed",
+        "looked up",
+        "stood beneath",
+        "marvelled",
+        "beheld"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "wonder",
+    "natural marvel"
+  ],
+  "narrativeFunctions": [
+    "confronting immense living scale",
+    "arriving at a sacred natural landmark",
+    "finding wonder in ancient growth"
+  ],
+  "environmentTags": [
+    "immense canopy",
+    "sunlight through leaves",
+    "vast trunk",
+    "ancient roots"
+  ],
+  "movement": "Slow triple sway with gently expanding spaces and rising melodic spans.",
+  "emotionalArc": "Quiet approach → reverence at enormous scale → inward peace.",
+  "arrangement": "A: rising harp figures under a rounded guitar response; B: high reaching notes and wide cello-supported bass roots; A-prime: lower answers broaden into a tranquil close.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "The sacred tree towered above them; they stood beneath the world tree and marvelled at the immense canopy.",
+    "She gazed up at the colossal tree, its living branches reaching far beyond the clouds."
+  ],
+  "nonMatchExamples": [
+    "She remembered how she had stood beneath the world tree many years before. Today she walked a quiet woodland path.",
+    "He imagined what the colossal tree might look like if he found it someday. There was only a small oak beside him."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [harpCredit, guitarCredit, celloCredit]
+},
+{
+  "slug": "the-stone-that-stirs",
+  "title": "The Stone That Stirs",
+  "bpm": 84,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "G Mixolydian",
+  "duration": 62.857,
+  "energy": 3,
+  "intensity": 3,
+  "tension": 2,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval enchanted relic chamber folk",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "bowed cello section",
+    "tambourine"
+  ],
+  "timbre": [
+    "nimble guitar attacks",
+    "bright harp resonance",
+    "soft bowed texture",
+    "subdued jingles",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "A rippling plucked figure over resonant cello with occasional small metallic percussive accents; a climbing middle becomes more animated.",
+  "moods": [
+    "magical",
+    "mysterious",
+    "adventure"
+  ],
+  "scenes": [
+    "awakening a dormant magical object",
+    "enchanted artifact opening or activating",
+    "touching a relic that responds"
+  ],
+  "settings": [
+    "relic pedestal",
+    "artifact vault",
+    "enchanted object"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "curious",
+    "awakening",
+    "numinous",
+    "rhythmic",
+    "bright uncertainty",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "ordinary crafting",
+    "smithing",
+    "political intrigue",
+    "field battle"
+  ],
+  "scenePhrases": [
+    "dormant relic awakened at his touch",
+    "enchanted artifact began to glow",
+    "ancient relic pulsed with magic"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "dormant relic",
+        "enchanted artifact",
+        "magical relic",
+        "ancient relic"
+      ],
+      [
+        "awakened",
+        "activated",
+        "glowed",
+        "pulsed",
+        "responded",
+        "stirred"
+      ],
+      [
+        "touch",
+        "touched",
+        "hand",
+        "pedestal",
+        "magic",
+        "light"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "wonder",
+    "artifact activation"
+  ],
+  "narrativeFunctions": [
+    "revealing an artifact’s latent power",
+    "responding to touch",
+    "witnessing an object awaken"
+  ],
+  "environmentTags": [
+    "relic pedestal",
+    "radiant object",
+    "enchanted markings"
+  ],
+  "movement": "Small plucked pulses gather upward and relax toward the endpoint.",
+  "emotionalArc": "Curiosity → surprising animation → settled fascination.",
+  "arrangement": "A: clipped guitar articulation with harp answer; B: expanding upward intervals and warm cello; A-prime: steady low return with thinner tambourine accents.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "The dormant relic awakened at his touch, pulsing with a strange light above its pedestal.",
+    "She laid a hand on the pedestal, and the enchanted artifact began to glow. The ancient relic pulsed with magic."
+  ],
+  "nonMatchExamples": [
+    "She recalled how the enchanted artifact began to glow. Now the stone sat dark on the shelf.",
+    "He imagined how an ancient relic might awaken at his touch someday, though the object before him was lifeless."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "pulse",
+  "sampleCredits": [guitarCredit, harpCredit, celloCredit, percussionCredit]
+},
+{
+  "slug": "the-debt-of-the-heart",
+  "title": "The Debt of the Heart",
+  "bpm": 56,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "G Aeolian",
+  "duration": 68.571,
+  "energy": 1,
+  "intensity": 2,
+  "tension": 3,
+  "valence": 1,
+  "tempo": "slow",
+  "genre": "medieval subdued acoustic remorse lament",
+  "instruments": [
+    "bowed cello section",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "low tender bowed sustain",
+    "bare guitar intervals",
+    "quiet finger plucks",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "A bowed line sinks through bare plucked intervals, grows more searching in the middle, then accepts a restrained cadence.",
+  "moods": [
+    "sad",
+    "dark",
+    "peaceful"
+  ],
+  "scenes": [
+    "feeling remorse over harm done",
+    "facing personal guilt",
+    "ashamed of ones own actions"
+  ],
+  "settings": [
+    "private room",
+    "quiet solitude",
+    "secluded bench"
+  ],
+  "timeOfDay": [
+    "day",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "regretful",
+    "burdened",
+    "fragile",
+    "honest",
+    "slow lament",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "actual battle",
+    "joyous feast",
+    "political negotiation",
+    "wedding",
+    "funeral"
+  ],
+  "scenePhrases": [
+    "guilt weighed on his conscience",
+    "ashamed of what she had done",
+    "remorse washed over him"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "guilt",
+        "remorse",
+        "ashamed",
+        "conscience"
+      ],
+      [
+        "his fault",
+        "her fault",
+        "own actions",
+        "what she had done",
+        "what he had done",
+        "hurt someone",
+        "hurting them"
+      ],
+      [
+        "felt",
+        "weighed",
+        "admitted",
+        "could not forgive",
+        "washed over",
+        "gnawed"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "emotion",
+    "remorse and guilt"
+  ],
+  "narrativeFunctions": [
+    "confronting harm one caused",
+    "admitting responsibility",
+    "recognizing moral injury"
+  ],
+  "environmentTags": [
+    "private stillness",
+    "downcast posture",
+    "quiet surroundings"
+  ],
+  "movement": "Slow suspended cello phrases and almost motionless guitar.",
+  "emotionalArc": "Shame → painful acknowledgment → solemn contrition.",
+  "arrangement": "A: descending cello and bare guitar; B: wider higher cello arcs over changing bass roots; A-prime: shorter return to the original lament with unresolved inflection before the close.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "Guilt weighed on his conscience; remorse washed over him when he admitted that it was his fault.",
+    "She sat alone, ashamed of what she had done, unable to dismiss the guilt of hurting them."
+  ],
+  "nonMatchExamples": [
+    "She remembered how guilt weighed on his conscience years earlier. Today her companion was happy.",
+    "He imagined how guilty he might feel if he hurt someone someday, but he had done nothing wrong."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "sparse",
+  "sampleCredits": [celloCredit, guitarCredit]
+},
+{
+  "slug": "bread-offered-with-empty-hands",
+  "title": "Bread Offered with Empty Hands",
+  "bpm": 84,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "D Ionian",
+  "duration": 60.0,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 5,
+  "tempo": "moderate",
+  "genre": "medieval tender acoustic gratitude ballad",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "bowed cello section"
+  ],
+  "timbre": [
+    "rounded fingerpicked guitar",
+    "answering harp",
+    "soft sustained bowed bass",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Gently buoyant plucks and warm bowed support, expanding to bright intervals in the middle and returning to a rounded final phrase.",
+  "moods": [
+    "peaceful",
+    "joyful",
+    "romantic"
+  ],
+  "scenes": [
+    "expressing heartfelt gratitude",
+    "deeply touched by unexpected kindness",
+    "thanking someone for a selfless act"
+  ],
+  "settings": [
+    "humble dwelling",
+    "doorstep",
+    "quiet gathering"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening"
+  ],
+  "styleTags": [
+    "warm",
+    "affectionate",
+    "grateful",
+    "unassuming",
+    "gentle sway",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "ordinary meal",
+    "formal oath",
+    "battle",
+    "sad farewell",
+    "merchant bargaining"
+  ],
+  "scenePhrases": [
+    "overwhelmed by their kindness",
+    "tears of gratitude filled her eyes",
+    "thanked him for his selfless kindness"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "gratitude",
+        "grateful",
+        "kindness",
+        "selfless gift"
+      ],
+      [
+        "overwhelmed",
+        "touched",
+        "thanked",
+        "thank you",
+        "tears"
+      ],
+      [
+        "offered",
+        "shared",
+        "helped",
+        "given",
+        "gift",
+        "kindness",
+        "selfless"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "emotion",
+    "heartfelt gratitude"
+  ],
+  "narrativeFunctions": [
+    "receiving a remarkable act of generosity",
+    "expressing thanks",
+    "being moved by unexpected goodwill"
+  ],
+  "environmentTags": [
+    "humble gift",
+    "gentle gestures",
+    "quiet company"
+  ],
+  "movement": "Gentle triple pulse, rising and answering plucks without sharp accents.",
+  "emotionalArc": "Surprise → gratitude → warmth and connection.",
+  "arrangement": "A: small guitar gestures and harp replies; B: outward-reaching brighter phrases over a wider bass line; A-prime: familiar intervals in a gentle cadence.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She was overwhelmed by their kindness, and tears of gratitude filled her eyes when they offered what little they had.",
+    "He was deeply touched by the selfless gift; he thanked them for their kindness and held their hands."
+  ],
+  "nonMatchExamples": [
+    "She remembered how tears of gratitude filled her eyes years ago. Now she quietly sharpened her quill.",
+    "He imagined how grateful he would be if someone were to offer him a selfless gift. No gift had arrived."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "dance",
+  "sampleCredits": [guitarCredit, harpCredit, celloCredit]
+},
+{
+  "slug": "the-name-she-kept",
+  "title": "The Name She Kept",
+  "bpm": 74,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "C Dorian",
+  "duration": 64.865,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 2,
+  "valence": 4,
+  "tempo": "moderate",
+  "genre": "medieval introspective chamber ballad",
+  "instruments": [
+    "nylon-string guitar",
+    "bowed cello section",
+    "concert harp"
+  ],
+  "timbre": [
+    "intimate nylon guitar",
+    "warm harp intervals",
+    "gentle bowed sustain",
+    "acoustic",
+    "no vocals"
+  ],
+  "texture": "Measured guitar melody supported by harp and broad cello tones; searching harmony opens outward in the middle and settles tenderly.",
+  "moods": [
+    "peaceful",
+    "sad",
+    "magical"
+  ],
+  "scenes": [
+    "accepting ones true self",
+    "embracing a long-hidden identity",
+    "learning not to be ashamed of who one is"
+  ],
+  "settings": [
+    "quiet room",
+    "private sanctuary",
+    "secluded woodland seat"
+  ],
+  "timeOfDay": [
+    "morning",
+    "day",
+    "evening",
+    "night"
+  ],
+  "styleTags": [
+    "accepting",
+    "vulnerable",
+    "hopeful",
+    "introspective",
+    "dignified",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "avoid": [
+    "physical disguise",
+    "interrogation",
+    "rivalry",
+    "tournament",
+    "grief over death"
+  ],
+  "scenePhrases": [
+    "accepted who she truly was",
+    "no longer ashamed of his true self",
+    "embraced the person he had become"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "true self",
+        "true identity",
+        "who she truly was",
+        "who he truly was",
+        "person he had become",
+        "person she had become"
+      ],
+      [
+        "accepted",
+        "embraced",
+        "acknowledged",
+        "no longer ashamed",
+        "made peace"
+      ],
+      [
+        "felt",
+        "identity",
+        "true self",
+        "finally",
+        "relief",
+        "at last"
+      ]
+    ]
+  ],
+  "sceneFamily": [
+    "emotion",
+    "self-acceptance"
+  ],
+  "narrativeFunctions": [
+    "reconciling with ones own identity",
+    "recognizing personal worth",
+    "letting go of internal shame"
+  ],
+  "environmentTags": [
+    "quiet solitude",
+    "unguarded posture",
+    "private surroundings"
+  ],
+  "movement": "An inward gentle four-beat arc that opens into higher phrases before calming.",
+  "emotionalArc": "Vulnerability → recognition → grounded self-acceptance.",
+  "arrangement": "A: narrow guitar lines and cello pedals; B: higher intervals, stronger consonance and open harp; A-prime: transformed opening over reassuring bass descent.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She finally accepted who she truly was, and relief replaced her shame at last.",
+    "He felt no longer ashamed of his true self; he embraced the person he had become with quiet relief."
+  ],
+  "nonMatchExamples": [
+    "She remembered how she accepted who she truly was many years ago. She read her book today.",
+    "He imagined that perhaps someday he might accept his true identity. For now his doubts remained."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "flowing",
+  "sampleCredits": [guitarCredit, celloCredit, harpCredit]
+}
 ];
 
 // Additional per-cue narrative and musical metadata for the original 55 recordings.

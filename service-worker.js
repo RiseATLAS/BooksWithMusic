@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v20261231-1257';
+const CACHE_VERSION = 'v20261231-1310';
 const CACHE_NAME = 'books-with-music-' + CACHE_VERSION;
 const scope = self.registration.scope;
 
