@@ -60,3 +60,16 @@ carefully chosen scene and setting aliases, instrumental style descriptions,
 and narrative context. New cues contain phrase and corroborating scene
 signals, scene exclusions, and original synthetic matching examples. The
 scene-switch planning algorithm is unchanged.
+
+## December 31, 2026: wind-free strings expansion
+
+Fifty new original developed instrumental scores bring the catalog to 155.
+This batch uses only the documented individual nylon-string guitar, concert
+harp (small sample bank), soft sustained cello-section and hand percussion
+(darbuka and tambourine) recordings above. There are no flute, recorder,
+ocarina or other wind recordings in these 50 cues. Every cue has its own
+original harmonic and melodic score in strings-expansion-20261231-scores.json,
+developed A–B–A-prime arrangement, precise per-cue sample credits, descriptive
+tags and current-scene positive and negative examples. The acoustic matching
+algorithm, all 105 previous audio files, and reader resume behavior are
+unchanged.
