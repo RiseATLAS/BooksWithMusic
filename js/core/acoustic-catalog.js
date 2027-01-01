@@ -14199,6 +14199,620 @@ const entries = [
   "leadInstrument": "nylon-string guitar",
   "arrangementPattern": "flowing",
   "sampleCredits": [guitarCredit, celloCredit, harpCredit]
+},
+{
+  "slug": "a-wheel-on-the-road",
+  "title": "A Wheel on the Road",
+  "bpm": 104,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "A Mixolydian",
+  "genre": "medieval-inspired working folk",
+  "duration": 64.61538461538461,
+  "energy": 3,
+  "intensity": 2,
+  "tension": 2,
+  "valence": 4,
+  "tempo": "upbeat",
+  "moods": [
+    "adventure",
+    "peaceful",
+    "joyful"
+  ],
+  "scenes": [
+    "wagon repair",
+    "mending a broken wheel",
+    "fixing a cart axle",
+    "roadside repairs"
+  ],
+  "settings": [
+    "stalled wagon",
+    "roadside cart",
+    "broken cart wheel"
+  ],
+  "movement": "Brisk uneven handwork, steady four-beat pulse.",
+  "texture": "Lute-like alternating bass, answering harp and light low hand drum.",
+  "arrangement": "A: clipped plucks and bass. B: higher harp answers and open fifths. A-prime: altered melody with lighter cadential drums.",
+  "styleTags": [
+    "work song",
+    "steady",
+    "earthy",
+    "practical",
+    "nimble",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "scenePhrases": [
+    "wagon wheel had broken",
+    "repair the cart axle",
+    "replaced the broken spoke"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "wagon",
+        "cart",
+        "carriage"
+      ],
+      [
+        "broken wheel",
+        "cracked axle",
+        "broken spoke",
+        "wheel came off"
+      ],
+      [
+        "repair",
+        "mended",
+        "fixed",
+        "replaced",
+        "hammered",
+        "lifted"
+      ]
+    ]
+  ],
+  "avoid": [
+    "battle",
+    "chase",
+    "ritual",
+    "harvest"
+  ],
+  "sceneFamily": [
+    "roadside craft",
+    "travel interruption"
+  ],
+  "narrativeFunctions": [
+    "repairing transport",
+    "working together",
+    "resuming journey"
+  ],
+  "environmentTags": [
+    "wooden spokes",
+    "wheel hub",
+    "roadside tools"
+  ],
+  "emotionalArc": "Frustration \u2192 industrious focus \u2192 renewed momentum.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "The wagon wheel had broken; they lifted the cart and mended the cracked axle with their tools.",
+    "The cart lurched to a halt. He replaced the broken spoke and fixed the wheel before they set off."
+  ],
+  "nonMatchExamples": [
+    "She remembered how the wagon wheel had broken on their last journey. Today she read by the fire.",
+    "He imagined that someday he might repair the cart axle; for now he rested quietly."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "syncopated alternating bass",
+  "instruments": [
+    "nylon-string guitar",
+    "concert harp",
+    "darbuka"
+  ],
+  "timbre": [
+    "acoustic",
+    "natural recorded notes",
+    "finger-plucked",
+    "human timing",
+    "no vocals",
+    "wind-free",
+    "restrained hand percussion"
+  ],
+  "timeOfDay": ["morning", "day", "evening"],
+  "sampleCredits": [guitarCredit, harpCredit, percussionCredit]
+},
+{
+  "slug": "berries-in-the-underwood",
+  "title": "Berries in the Underwood",
+  "bpm": 68,
+  "meter": "3/4",
+  "beatUnit": "quarter note",
+  "mode": "F Lydian",
+  "genre": "pastoral medieval-inspired chamber folk",
+  "duration": 63.529411764705884,
+  "energy": 2,
+  "intensity": 1,
+  "tension": 1,
+  "valence": 5,
+  "tempo": "moderate",
+  "moods": [
+    "peaceful",
+    "adventure",
+    "joyful"
+  ],
+  "scenes": [
+    "gathering wild berries",
+    "foraging for mushrooms",
+    "picking berries",
+    "collecting edible plants"
+  ],
+  "settings": [
+    "wild berry patch",
+    "forest undergrowth",
+    "woodland foraging",
+    "bramble thicket"
+  ],
+  "movement": "Unhurried walking and small gathering gestures in a triple lilt.",
+  "texture": "Clear harp arpeggios with soft, spaced guitar responses.",
+  "arrangement": "A: small harp phrases. B: luminous upper notes and more flowing guitar answers. A-prime: lower intervals settle into stillness.",
+  "styleTags": [
+    "pastoral",
+    "delicate",
+    "rustic",
+    "sunlit",
+    "gentle lilt",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "scenePhrases": [
+    "gathered wild berries",
+    "foraging for mushrooms",
+    "picked ripe berries"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "berries",
+        "mushrooms",
+        "wild edible plants"
+      ],
+      [
+        "picked",
+        "gathered",
+        "foraging",
+        "collected",
+        "filled her basket"
+      ],
+      [
+        "woods",
+        "forest",
+        "thicket",
+        "basket",
+        "undergrowth"
+      ]
+    ]
+  ],
+  "avoid": [
+    "battle",
+    "pursuit",
+    "poisoning",
+    "grief"
+  ],
+  "sceneFamily": [
+    "woodland foraging",
+    "food gathering"
+  ],
+  "narrativeFunctions": [
+    "collecting provisions",
+    "quiet woodland exploration",
+    "companionable task"
+  ],
+  "environmentTags": [
+    "leafy undergrowth",
+    "brambles",
+    "wicker baskets"
+  ],
+  "emotionalArc": "Curiosity \u2192 simple pleasure \u2192 warmth.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She gathered wild berries from the bramble thicket, filling a wicker basket as she wandered through the woods.",
+    "They went foraging for mushrooms in the forest and collected edible plants in their baskets."
+  ],
+  "nonMatchExamples": [
+    "She remembered how they gathered wild berries when they were children. She turned the page quietly.",
+    "He imagined that someday he might go foraging for mushrooms. He stayed at the desk."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "gentle triple arpeggios",
+  "instruments": [
+    "concert harp",
+    "nylon-string guitar"
+  ],
+  "timbre": [
+    "acoustic",
+    "natural recorded notes",
+    "finger-plucked",
+    "human timing",
+    "no vocals",
+    "wind-free",
+    "no percussion"
+  ],
+  "timeOfDay": ["morning", "day", "evening"],
+  "sampleCredits": [harpCredit, guitarCredit]
+},
+{
+  "slug": "the-tailors-measure",
+  "title": "The Tailor\u2019s Measure",
+  "bpm": 74,
+  "meter": "5/4",
+  "beatUnit": "quarter note",
+  "mode": "C Dorian",
+  "genre": "medieval-inspired chamber artisan folk",
+  "duration": 64.86486486486487,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 2,
+  "valence": 4,
+  "tempo": "moderate",
+  "moods": [
+    "peaceful",
+    "joyful",
+    "romantic"
+  ],
+  "scenes": [
+    "tailor fitting",
+    "measuring for a garment",
+    "trying on a new robe",
+    "choosing fabric for clothes"
+  ],
+  "settings": [
+    "tailor shop",
+    "dressmaker workshop",
+    "fitting room"
+  ],
+  "movement": "Measured turns and inspection; a lightly asymmetric pulse.",
+  "texture": "Fingerpicked guitar phrases with soft bowed cello and selective harp notes.",
+  "arrangement": "A: low plucked questions. B: brighter harp answer and moving cello. A-prime: transformed opening motif and quieter bass.",
+  "styleTags": [
+    "lightly courtly",
+    "measured",
+    "intimate",
+    "craft",
+    "playful restraint",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "scenePhrases": [
+    "tailor took his measurements",
+    "fitted the new doublet",
+    "measured her for a gown"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "tailor",
+        "dressmaker",
+        "seamstress"
+      ],
+      [
+        "measurements",
+        "measured",
+        "fitted",
+        "fitting"
+      ],
+      [
+        "robe",
+        "gown",
+        "doublet",
+        "garment",
+        "cloth"
+      ]
+    ]
+  ],
+  "avoid": [
+    "battle",
+    "grief",
+    "interrogation",
+    "chase"
+  ],
+  "sceneFamily": [
+    "garment fitting",
+    "ordinary social errands"
+  ],
+  "narrativeFunctions": [
+    "getting fitted for clothes",
+    "choosing garments",
+    "talking with artisans"
+  ],
+  "environmentTags": [
+    "measuring tape",
+    "fabric bolts",
+    "fitting mirror"
+  ],
+  "emotionalArc": "Self-consciousness \u2192 relaxed conversation \u2192 satisfaction.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "The tailor took his measurements, turning the new doublet carefully while they discussed the cloth.",
+    "The dressmaker measured her for a gown, holding the fabric against her shoulders as she fitted the garment."
+  ],
+  "nonMatchExamples": [
+    "He remembered how the tailor took his measurements years ago. Now he read quietly.",
+    "She imagined that someday a dressmaker would measure her for a gown. She returned to her writing."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "nylon-string guitar",
+  "arrangementPattern": "five-beat conversational plucks",
+  "instruments": [
+    "nylon-string guitar",
+    "bowed cello section",
+    "concert harp"
+  ],
+  "timbre": [
+    "acoustic",
+    "natural recorded notes",
+    "finger-plucked",
+    "human timing",
+    "no vocals",
+    "wind-free",
+    "soft bowed sustain",
+    "no percussion"
+  ],
+  "timeOfDay": ["morning", "day", "evening"],
+  "sampleCredits": [guitarCredit, celloCredit, harpCredit]
+},
+{
+  "slug": "a-letter-with-good-tidings",
+  "title": "A Letter with Good Tidings",
+  "bpm": 60,
+  "meter": "6/8",
+  "beatUnit": "dotted quarter note",
+  "mode": "D Ionian",
+  "genre": "medieval-inspired lyrical chamber",
+  "duration": 64.0,
+  "energy": 2,
+  "intensity": 2,
+  "tension": 1,
+  "valence": 5,
+  "tempo": "slow",
+  "moods": [
+    "joyful",
+    "peaceful",
+    "romantic"
+  ],
+  "scenes": [
+    "receiving good news",
+    "reading a joyful letter",
+    "happy tidings",
+    "sharing good news"
+  ],
+  "settings": [
+    "messenger with a letter",
+    "private chamber",
+    "family gathering"
+  ],
+  "movement": "Still at first, then uplift through widening compound phrases.",
+  "texture": "Warm bowed cello melody against softly rolled harp intervals.",
+  "arrangement": "A: intimate cello over suspended harp. B: ascending D-major theme with brighter chords. A-prime: gentle descending response and quiet tonic.",
+  "styleTags": [
+    "lyrical",
+    "hopeful",
+    "tender",
+    "restrained celebration",
+    "warm",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "scenePhrases": [
+    "letter brought good news",
+    "opened the letter and smiled",
+    "messenger brought glad tidings"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "letter",
+        "message",
+        "messenger",
+        "dispatch"
+      ],
+      [
+        "good news",
+        "glad tidings",
+        "joyful news",
+        "wonderful news",
+        "happy news"
+      ],
+      [
+        "read",
+        "opened",
+        "received",
+        "brought",
+        "smiled",
+        "laughed",
+        "embraced"
+      ]
+    ]
+  ],
+  "avoid": [
+    "bad news",
+    "bereavement",
+    "battle",
+    "interrogation"
+  ],
+  "sceneFamily": [
+    "hopeful correspondence",
+    "emotional dialogue"
+  ],
+  "narrativeFunctions": [
+    "receiving positive news",
+    "sharing relief",
+    "gentle celebration"
+  ],
+  "environmentTags": [
+    "sealed envelope",
+    "warm interior",
+    "close companions"
+  ],
+  "emotionalArc": "Anticipation \u2192 relief \u2192 quiet happiness.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "She opened the letter and smiled; it brought good news at last, and she read the joyful message aloud.",
+    "The messenger brought glad tidings. They embraced upon hearing the wonderful news in his letter."
+  ],
+  "nonMatchExamples": [
+    "She remembered how the letter brought good news last summer. Today she read her book quietly.",
+    "He imagined that someday a messenger would bring glad tidings. For now he waited in silence."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "bowed cello section",
+  "arrangementPattern": "soft compound-time lyrical arc",
+  "instruments": [
+    "bowed cello section",
+    "concert harp"
+  ],
+  "timbre": [
+    "acoustic",
+    "natural recorded notes",
+    "finger-plucked",
+    "human timing",
+    "no vocals",
+    "wind-free",
+    "soft bowed sustain",
+    "no percussion"
+  ],
+  "timeOfDay": ["morning", "day", "evening"],
+  "sampleCredits": [celloCredit, harpCredit]
+},
+{
+  "slug": "shelves-before-winter",
+  "title": "Shelves Before Winter",
+  "bpm": 60,
+  "meter": "4/4",
+  "beatUnit": "quarter note",
+  "mode": "G Aeolian",
+  "genre": "medieval-inspired domestic folk ambient",
+  "duration": 64.0,
+  "energy": 1,
+  "intensity": 1,
+  "tension": 1,
+  "valence": 4,
+  "tempo": "slow",
+  "moods": [
+    "peaceful",
+    "adventure",
+    "sad"
+  ],
+  "scenes": [
+    "preserving food",
+    "packing winter provisions",
+    "salting meat",
+    "storing vegetables for winter"
+  ],
+  "settings": [
+    "pantry shelves",
+    "storehouse",
+    "winter larder",
+    "root cellar"
+  ],
+  "movement": "Slow, repetitive lifting and arranging; steady breathing spaces.",
+  "texture": "Muted harp and lute-like plucks with lower bowed warmth.",
+  "arrangement": "A: spacious low harp. B: cello counterline and slightly higher guitar. A-prime: opening theme softened and returned to tonic.",
+  "styleTags": [
+    "domestic",
+    "warm",
+    "practical",
+    "restful",
+    "old folk",
+    "wind-free",
+    "string-led",
+    "developed arrangement"
+  ],
+  "scenePhrases": [
+    "stocked the winter larder",
+    "preserving food for winter",
+    "salted meat for the winter"
+  ],
+  "sceneSignals": [
+    [
+      [
+        "larder",
+        "pantry",
+        "storehouse",
+        "cellar"
+      ],
+      [
+        "winter",
+        "cold months"
+      ],
+      [
+        "preserving",
+        "salted",
+        "stored",
+        "stocked",
+        "provisions",
+        "packed"
+      ]
+    ]
+  ],
+  "avoid": [
+    "battle",
+    "festival",
+    "pursuit",
+    "horror"
+  ],
+  "sceneFamily": [
+    "domestic provisioning",
+    "routine household work"
+  ],
+  "narrativeFunctions": [
+    "preparing for winter",
+    "storing supplies",
+    "quiet household chores"
+  ],
+  "environmentTags": [
+    "wooden shelves",
+    "jars and sacks",
+    "cool storeroom"
+  ],
+  "emotionalArc": "Quiet concentration \u2192 reassurance \u2192 contentment.",
+  "currentSceneOnly": true,
+  "matchExamples": [
+    "They stocked the winter larder with salted meat and packed the pantry shelves with provisions for the cold months.",
+    "She was preserving food for winter, storing vegetables and jars in the root cellar."
+  ],
+  "nonMatchExamples": [
+    "He remembered how they stocked the winter larder before the old frost. He went back to his book.",
+    "She imagined that someday she could stock a winter larder. She sat quietly by the fire."
+  ],
+  "metadataVersion": 2,
+  "fluteFree": true,
+  "leadInstrument": "concert harp",
+  "arrangementPattern": "spaced plucked chorale",
+  "instruments": [
+    "concert harp",
+    "nylon-string guitar",
+    "bowed cello section"
+  ],
+  "timbre": [
+    "acoustic",
+    "natural recorded notes",
+    "finger-plucked",
+    "human timing",
+    "no vocals",
+    "wind-free",
+    "soft bowed sustain",
+    "no percussion"
+  ],
+  "timeOfDay": ["morning", "day", "evening"],
+  "sampleCredits": [harpCredit, guitarCredit, celloCredit]
 }
 ];
 
