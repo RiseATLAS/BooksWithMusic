@@ -73,3 +73,10 @@ developed A–B–A-prime arrangement, precise per-cue sample credits, descripti
 tags and current-scene positive and negative examples. The acoustic matching
 algorithm, all 105 previous audio files, and reader resume behavior are
 unchanged.
+
+## January 1, 2027: daily wind-free cues
+
+Five new original compositions use only the individual CC0 instrument notes
+listed above: guitar, harp, bowed cello and darbuka. The detailed catalog
+credits the exact instruments per cue. The authored musical scores are in
+daily-20270101-scores.json. No existing audio or matching logic was changed.

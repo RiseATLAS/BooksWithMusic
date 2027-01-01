@@ -1,0 +1,1375 @@
+[
+  {
+    "slug": "a-wheel-on-the-road",
+    "title": "A Wheel on the Road",
+    "bpm": 104,
+    "meter": "4/4",
+    "beatUnit": "quarter note",
+    "tonic": 57,
+    "mode": "A Mixolydian",
+    "scale": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      10
+    ],
+    "genre": "medieval-inspired working folk",
+    "lead": "nylon-string guitar",
+    "palette": [
+      "guitar",
+      "harp",
+      "darbuka"
+    ],
+    "pattern": "syncopated alternating bass",
+    "roots": [
+      0,
+      0,
+      3,
+      4,
+      0,
+      6,
+      3,
+      0,
+      1,
+      3,
+      4,
+      1,
+      6,
+      3,
+      4,
+      0,
+      0,
+      3,
+      0,
+      4,
+      6,
+      3,
+      4,
+      0,
+      0,
+      3,
+      4,
+      0
+    ],
+    "motifs": [
+      [
+        0,
+        2,
+        4,
+        2
+      ],
+      [
+        3,
+        null,
+        2,
+        0
+      ],
+      [
+        5,
+        4,
+        3,
+        null
+      ],
+      [
+        4,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        4,
+        5,
+        2
+      ],
+      [
+        6,
+        4,
+        2,
+        null
+      ],
+      [
+        3,
+        5,
+        4,
+        2
+      ],
+      [
+        1,
+        2,
+        0,
+        null
+      ],
+      [
+        2,
+        5,
+        6,
+        4
+      ],
+      [
+        3,
+        6,
+        5,
+        3
+      ],
+      [
+        4,
+        7,
+        6,
+        2
+      ],
+      [
+        5,
+        3,
+        1,
+        null
+      ],
+      [
+        6,
+        5,
+        4,
+        2
+      ],
+      [
+        3,
+        4,
+        2,
+        0
+      ],
+      [
+        4,
+        1,
+        2,
+        4
+      ],
+      [
+        2,
+        0,
+        null,
+        0
+      ],
+      [
+        4,
+        2,
+        0,
+        2
+      ],
+      [
+        3,
+        5,
+        4,
+        3
+      ],
+      [
+        2,
+        null,
+        4,
+        0
+      ],
+      [
+        4,
+        6,
+        5,
+        4
+      ],
+      [
+        6,
+        3,
+        4,
+        2
+      ],
+      [
+        3,
+        4,
+        5,
+        3
+      ],
+      [
+        4,
+        2,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        null,
+        0
+      ],
+      [
+        4,
+        2,
+        3,
+        4
+      ],
+      [
+        3,
+        2,
+        null,
+        1
+      ],
+      [
+        4,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        null,
+        2,
+        0
+      ]
+    ],
+    "energy": 3,
+    "intensity": 2,
+    "tension": 2,
+    "valence": 4,
+    "tempo": "upbeat",
+    "moods": [
+      "adventure",
+      "peaceful",
+      "joyful"
+    ],
+    "scenes": [
+      "wagon repair",
+      "mending a broken wheel",
+      "fixing a cart axle",
+      "roadside repairs"
+    ],
+    "settings": [
+      "stalled wagon",
+      "roadside cart",
+      "broken cart wheel"
+    ],
+    "styles": [
+      "work song",
+      "steady",
+      "earthy",
+      "practical",
+      "nimble"
+    ],
+    "phrases": [
+      "wagon wheel had broken",
+      "repair the cart axle",
+      "replaced the broken spoke"
+    ],
+    "signals": [
+      [
+        [
+          "wagon",
+          "cart",
+          "carriage"
+        ],
+        [
+          "broken wheel",
+          "cracked axle",
+          "broken spoke",
+          "wheel came off"
+        ],
+        [
+          "repair",
+          "mended",
+          "fixed",
+          "replaced",
+          "hammered",
+          "lifted"
+        ]
+      ]
+    ],
+    "avoid": [
+      "battle",
+      "chase",
+      "ritual",
+      "harvest"
+    ],
+    "family": [
+      "roadside craft",
+      "travel interruption"
+    ],
+    "functions": [
+      "repairing transport",
+      "working together",
+      "resuming journey"
+    ],
+    "environment": [
+      "wooden spokes",
+      "wheel hub",
+      "roadside tools"
+    ],
+    "movement": "Brisk uneven handwork, steady four-beat pulse.",
+    "arc": "Frustration \u2192 industrious focus \u2192 renewed momentum.",
+    "texture": "Lute-like alternating bass, answering harp and light low hand drum.",
+    "arrangement": "A: clipped plucks and bass. B: higher harp answers and open fifths. A-prime: altered melody with lighter cadential drums.",
+    "examples": [
+      "The wagon wheel had broken; they lifted the cart and mended the cracked axle with their tools.",
+      "The cart lurched to a halt. He replaced the broken spoke and fixed the wheel before they set off."
+    ],
+    "negative": [
+      "She remembered how the wagon wheel had broken on their last journey. Today she read by the fire.",
+      "He imagined that someday he might repair the cart axle; for now he rested quietly."
+    ],
+    "beatsPerBar": 4,
+    "duration": 64.61538461538461
+  },
+  {
+    "slug": "berries-in-the-underwood",
+    "title": "Berries in the Underwood",
+    "bpm": 68,
+    "meter": "3/4",
+    "beatUnit": "quarter note",
+    "tonic": 65,
+    "mode": "F Lydian",
+    "scale": [
+      0,
+      2,
+      4,
+      6,
+      7,
+      9,
+      11
+    ],
+    "genre": "pastoral medieval-inspired chamber folk",
+    "lead": "concert harp",
+    "palette": [
+      "harp",
+      "guitar"
+    ],
+    "pattern": "gentle triple arpeggios",
+    "roots": [
+      0,
+      1,
+      0,
+      4,
+      2,
+      1,
+      4,
+      0,
+      5,
+      2,
+      3,
+      1,
+      5,
+      3,
+      4,
+      0,
+      0,
+      2,
+      1,
+      4,
+      0,
+      5,
+      4,
+      0
+    ],
+    "motifs": [
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        4,
+        null,
+        2
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        5,
+        3,
+        null
+      ],
+      [
+        4,
+        3,
+        2
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        5,
+        7,
+        6
+      ],
+      [
+        4,
+        2,
+        4
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        6,
+        4,
+        3
+      ],
+      [
+        5,
+        null,
+        7
+      ],
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        4,
+        2,
+        0
+      ],
+      [
+        2,
+        4,
+        5
+      ],
+      [
+        1,
+        3,
+        2
+      ],
+      [
+        4,
+        5,
+        null
+      ],
+      [
+        0,
+        3,
+        4
+      ],
+      [
+        5,
+        4,
+        2
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        2,
+        0,
+        null
+      ]
+    ],
+    "energy": 2,
+    "intensity": 1,
+    "tension": 1,
+    "valence": 5,
+    "tempo": "moderate",
+    "moods": [
+      "peaceful",
+      "adventure",
+      "joyful"
+    ],
+    "scenes": [
+      "gathering wild berries",
+      "foraging for mushrooms",
+      "picking berries",
+      "collecting edible plants"
+    ],
+    "settings": [
+      "wild berry patch",
+      "forest undergrowth",
+      "woodland foraging",
+      "bramble thicket"
+    ],
+    "styles": [
+      "pastoral",
+      "delicate",
+      "rustic",
+      "sunlit",
+      "gentle lilt"
+    ],
+    "phrases": [
+      "gathered wild berries",
+      "foraging for mushrooms",
+      "picked ripe berries"
+    ],
+    "signals": [
+      [
+        [
+          "berries",
+          "mushrooms",
+          "wild edible plants"
+        ],
+        [
+          "picked",
+          "gathered",
+          "foraging",
+          "collected",
+          "filled her basket"
+        ],
+        [
+          "woods",
+          "forest",
+          "thicket",
+          "basket",
+          "undergrowth"
+        ]
+      ]
+    ],
+    "avoid": [
+      "battle",
+      "pursuit",
+      "poisoning",
+      "grief"
+    ],
+    "family": [
+      "woodland foraging",
+      "food gathering"
+    ],
+    "functions": [
+      "collecting provisions",
+      "quiet woodland exploration",
+      "companionable task"
+    ],
+    "environment": [
+      "leafy undergrowth",
+      "brambles",
+      "wicker baskets"
+    ],
+    "movement": "Unhurried walking and small gathering gestures in a triple lilt.",
+    "arc": "Curiosity \u2192 simple pleasure \u2192 warmth.",
+    "texture": "Clear harp arpeggios with soft, spaced guitar responses.",
+    "arrangement": "A: small harp phrases. B: luminous upper notes and more flowing guitar answers. A-prime: lower intervals settle into stillness.",
+    "examples": [
+      "She gathered wild berries from the bramble thicket, filling a wicker basket as she wandered through the woods.",
+      "They went foraging for mushrooms in the forest and collected edible plants in their baskets."
+    ],
+    "negative": [
+      "She remembered how they gathered wild berries when they were children. She turned the page quietly.",
+      "He imagined that someday he might go foraging for mushrooms. He stayed at the desk."
+    ],
+    "beatsPerBar": 3,
+    "duration": 63.529411764705884
+  },
+  {
+    "slug": "the-tailors-measure",
+    "title": "The Tailor\u2019s Measure",
+    "bpm": 74,
+    "meter": "5/4",
+    "beatUnit": "quarter note",
+    "tonic": 60,
+    "mode": "C Dorian",
+    "scale": [
+      0,
+      2,
+      3,
+      5,
+      7,
+      9,
+      10
+    ],
+    "genre": "medieval-inspired chamber artisan folk",
+    "lead": "nylon-string guitar",
+    "palette": [
+      "guitar",
+      "cello",
+      "harp"
+    ],
+    "pattern": "five-beat conversational plucks",
+    "roots": [
+      0,
+      3,
+      1,
+      4,
+      0,
+      5,
+      4,
+      0,
+      2,
+      5,
+      3,
+      1,
+      0,
+      3,
+      4,
+      0
+    ],
+    "motifs": [
+      [
+        0,
+        2,
+        null,
+        3,
+        1
+      ],
+      [
+        3,
+        4,
+        5,
+        null,
+        3
+      ],
+      [
+        1,
+        3,
+        4,
+        2,
+        null
+      ],
+      [
+        4,
+        null,
+        2,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        2,
+        4,
+        2
+      ],
+      [
+        5,
+        6,
+        null,
+        4,
+        3
+      ],
+      [
+        4,
+        2,
+        3,
+        1,
+        2
+      ],
+      [
+        0,
+        null,
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        4,
+        5,
+        7,
+        5
+      ],
+      [
+        5,
+        7,
+        6,
+        4,
+        null
+      ],
+      [
+        3,
+        6,
+        4,
+        5,
+        3
+      ],
+      [
+        1,
+        4,
+        2,
+        3,
+        1
+      ],
+      [
+        3,
+        2,
+        0,
+        null,
+        2
+      ],
+      [
+        3,
+        5,
+        4,
+        2,
+        3
+      ],
+      [
+        4,
+        3,
+        null,
+        2,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        null,
+        0
+      ]
+    ],
+    "energy": 2,
+    "intensity": 2,
+    "tension": 2,
+    "valence": 4,
+    "tempo": "moderate",
+    "moods": [
+      "peaceful",
+      "joyful",
+      "romantic"
+    ],
+    "scenes": [
+      "tailor fitting",
+      "measuring for a garment",
+      "trying on a new robe",
+      "choosing fabric for clothes"
+    ],
+    "settings": [
+      "tailor shop",
+      "dressmaker workshop",
+      "fitting room"
+    ],
+    "styles": [
+      "lightly courtly",
+      "measured",
+      "intimate",
+      "craft",
+      "playful restraint"
+    ],
+    "phrases": [
+      "tailor took his measurements",
+      "fitted the new doublet",
+      "measured her for a gown"
+    ],
+    "signals": [
+      [
+        [
+          "tailor",
+          "dressmaker",
+          "seamstress"
+        ],
+        [
+          "measurements",
+          "measured",
+          "fitted",
+          "fitting"
+        ],
+        [
+          "robe",
+          "gown",
+          "doublet",
+          "garment",
+          "cloth"
+        ]
+      ]
+    ],
+    "avoid": [
+      "battle",
+      "grief",
+      "interrogation",
+      "chase"
+    ],
+    "family": [
+      "garment fitting",
+      "ordinary social errands"
+    ],
+    "functions": [
+      "getting fitted for clothes",
+      "choosing garments",
+      "talking with artisans"
+    ],
+    "environment": [
+      "measuring tape",
+      "fabric bolts",
+      "fitting mirror"
+    ],
+    "movement": "Measured turns and inspection; a lightly asymmetric pulse.",
+    "arc": "Self-consciousness \u2192 relaxed conversation \u2192 satisfaction.",
+    "texture": "Fingerpicked guitar phrases with soft bowed cello and selective harp notes.",
+    "arrangement": "A: low plucked questions. B: brighter harp answer and moving cello. A-prime: transformed opening motif and quieter bass.",
+    "examples": [
+      "The tailor took his measurements, turning the new doublet carefully while they discussed the cloth.",
+      "The dressmaker measured her for a gown, holding the fabric against her shoulders as she fitted the garment."
+    ],
+    "negative": [
+      "He remembered how the tailor took his measurements years ago. Now he read quietly.",
+      "She imagined that someday a dressmaker would measure her for a gown. She returned to her writing."
+    ],
+    "beatsPerBar": 5,
+    "duration": 64.86486486486487
+  },
+  {
+    "slug": "a-letter-with-good-tidings",
+    "title": "A Letter with Good Tidings",
+    "bpm": 60,
+    "meter": "6/8",
+    "beatUnit": "dotted quarter note",
+    "tonic": 62,
+    "mode": "D Ionian",
+    "scale": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11
+    ],
+    "genre": "medieval-inspired lyrical chamber",
+    "lead": "bowed cello section",
+    "palette": [
+      "cello",
+      "harp"
+    ],
+    "pattern": "soft compound-time lyrical arc",
+    "roots": [
+      0,
+      0,
+      5,
+      3,
+      4,
+      4,
+      3,
+      0,
+      1,
+      5,
+      3,
+      4,
+      0,
+      2,
+      4,
+      0,
+      5,
+      3,
+      1,
+      4,
+      5,
+      2,
+      3,
+      0,
+      0,
+      3,
+      5,
+      4,
+      0,
+      3,
+      4,
+      0
+    ],
+    "motifs": [
+      [
+        0,
+        null,
+        2
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        5,
+        null,
+        4
+      ],
+      [
+        3,
+        2,
+        4
+      ],
+      [
+        4,
+        6,
+        5
+      ],
+      [
+        2,
+        null,
+        4
+      ],
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        2,
+        0,
+        null
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        5,
+        4,
+        2
+      ],
+      [
+        3,
+        5,
+        null
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        2,
+        4,
+        5
+      ],
+      [
+        6,
+        4,
+        2
+      ],
+      [
+        0,
+        null,
+        0
+      ],
+      [
+        5,
+        7,
+        6
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        4,
+        6,
+        7
+      ],
+      [
+        5,
+        7,
+        9
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        0,
+        2,
+        null
+      ],
+      [
+        4,
+        2,
+        0
+      ],
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        5,
+        4,
+        2
+      ],
+      [
+        4,
+        6,
+        4
+      ],
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        3,
+        null,
+        2
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        0,
+        null,
+        null
+      ]
+    ],
+    "energy": 2,
+    "intensity": 2,
+    "tension": 1,
+    "valence": 5,
+    "tempo": "slow",
+    "moods": [
+      "joyful",
+      "peaceful",
+      "romantic"
+    ],
+    "scenes": [
+      "receiving good news",
+      "reading a joyful letter",
+      "happy tidings",
+      "sharing good news"
+    ],
+    "settings": [
+      "messenger with a letter",
+      "private chamber",
+      "family gathering"
+    ],
+    "styles": [
+      "lyrical",
+      "hopeful",
+      "tender",
+      "restrained celebration",
+      "warm"
+    ],
+    "phrases": [
+      "letter brought good news",
+      "opened the letter and smiled",
+      "messenger brought glad tidings"
+    ],
+    "signals": [
+      [
+        [
+          "letter",
+          "message",
+          "messenger",
+          "dispatch"
+        ],
+        [
+          "good news",
+          "glad tidings",
+          "joyful news",
+          "wonderful news",
+          "happy news"
+        ],
+        [
+          "read",
+          "opened",
+          "received",
+          "brought",
+          "smiled",
+          "laughed",
+          "embraced"
+        ]
+      ]
+    ],
+    "avoid": [
+      "bad news",
+      "bereavement",
+      "battle",
+      "interrogation"
+    ],
+    "family": [
+      "hopeful correspondence",
+      "emotional dialogue"
+    ],
+    "functions": [
+      "receiving positive news",
+      "sharing relief",
+      "gentle celebration"
+    ],
+    "environment": [
+      "sealed envelope",
+      "warm interior",
+      "close companions"
+    ],
+    "movement": "Still at first, then uplift through widening compound phrases.",
+    "arc": "Anticipation \u2192 relief \u2192 quiet happiness.",
+    "texture": "Warm bowed cello melody against softly rolled harp intervals.",
+    "arrangement": "A: intimate cello over suspended harp. B: ascending D-major theme with brighter chords. A-prime: gentle descending response and quiet tonic.",
+    "examples": [
+      "She opened the letter and smiled; it brought good news at last, and she read the joyful message aloud.",
+      "The messenger brought glad tidings. They embraced upon hearing the wonderful news in his letter."
+    ],
+    "negative": [
+      "She remembered how the letter brought good news last summer. Today she read her book quietly.",
+      "He imagined that someday a messenger would bring glad tidings. For now he waited in silence."
+    ],
+    "beatsPerBar": 2,
+    "duration": 64.0
+  },
+  {
+    "slug": "shelves-before-winter",
+    "title": "Shelves Before Winter",
+    "bpm": 60,
+    "meter": "4/4",
+    "beatUnit": "quarter note",
+    "tonic": 55,
+    "mode": "G Aeolian",
+    "scale": [
+      0,
+      2,
+      3,
+      5,
+      7,
+      8,
+      10
+    ],
+    "genre": "medieval-inspired domestic folk ambient",
+    "lead": "concert harp",
+    "palette": [
+      "harp",
+      "guitar",
+      "cello"
+    ],
+    "pattern": "spaced plucked chorale",
+    "roots": [
+      0,
+      2,
+      6,
+      0,
+      3,
+      2,
+      4,
+      0,
+      5,
+      3,
+      6,
+      4,
+      0,
+      2,
+      6,
+      0
+    ],
+    "motifs": [
+      [
+        0,
+        null,
+        2,
+        3
+      ],
+      [
+        2,
+        4,
+        3,
+        null
+      ],
+      [
+        6,
+        4,
+        null,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        null
+      ],
+      [
+        3,
+        5,
+        4,
+        2
+      ],
+      [
+        2,
+        null,
+        4,
+        3
+      ],
+      [
+        4,
+        6,
+        5,
+        4
+      ],
+      [
+        2,
+        1,
+        0,
+        null
+      ],
+      [
+        5,
+        7,
+        6,
+        5
+      ],
+      [
+        3,
+        5,
+        7,
+        null
+      ],
+      [
+        6,
+        4,
+        5,
+        3
+      ],
+      [
+        4,
+        2,
+        3,
+        1
+      ],
+      [
+        0,
+        3,
+        2,
+        null
+      ],
+      [
+        2,
+        4,
+        5,
+        2
+      ],
+      [
+        6,
+        null,
+        4,
+        2
+      ],
+      [
+        1,
+        0,
+        null,
+        0
+      ]
+    ],
+    "energy": 1,
+    "intensity": 1,
+    "tension": 1,
+    "valence": 4,
+    "tempo": "slow",
+    "moods": [
+      "peaceful",
+      "adventure",
+      "sad"
+    ],
+    "scenes": [
+      "preserving food",
+      "packing winter provisions",
+      "salting meat",
+      "storing vegetables for winter"
+    ],
+    "settings": [
+      "pantry shelves",
+      "storehouse",
+      "winter larder",
+      "root cellar"
+    ],
+    "styles": [
+      "domestic",
+      "warm",
+      "practical",
+      "restful",
+      "old folk"
+    ],
+    "phrases": [
+      "stocked the winter larder",
+      "preserving food for winter",
+      "salted meat for the winter"
+    ],
+    "signals": [
+      [
+        [
+          "larder",
+          "pantry",
+          "storehouse",
+          "cellar"
+        ],
+        [
+          "winter",
+          "cold months"
+        ],
+        [
+          "preserving",
+          "salted",
+          "stored",
+          "stocked",
+          "provisions",
+          "packed"
+        ]
+      ]
+    ],
+    "avoid": [
+      "battle",
+      "festival",
+      "pursuit",
+      "horror"
+    ],
+    "family": [
+      "domestic provisioning",
+      "routine household work"
+    ],
+    "functions": [
+      "preparing for winter",
+      "storing supplies",
+      "quiet household chores"
+    ],
+    "environment": [
+      "wooden shelves",
+      "jars and sacks",
+      "cool storeroom"
+    ],
+    "movement": "Slow, repetitive lifting and arranging; steady breathing spaces.",
+    "arc": "Quiet concentration \u2192 reassurance \u2192 contentment.",
+    "texture": "Muted harp and lute-like plucks with lower bowed warmth.",
+    "arrangement": "A: spacious low harp. B: cello counterline and slightly higher guitar. A-prime: opening theme softened and returned to tonic.",
+    "examples": [
+      "They stocked the winter larder with salted meat and packed the pantry shelves with provisions for the cold months.",
+      "She was preserving food for winter, storing vegetables and jars in the root cellar."
+    ],
+    "negative": [
+      "He remembered how they stocked the winter larder before the old frost. He went back to his book.",
+      "She imagined that someday she could stock a winter larder. She sat quietly by the fire."
+    ],
+    "beatsPerBar": 4,
+    "duration": 64.0
+  }
+]
