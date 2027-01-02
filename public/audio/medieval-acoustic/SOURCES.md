@@ -80,3 +80,7 @@ Five new original compositions use only the individual CC0 instrument notes
 listed above: guitar, harp, bowed cello and darbuka. The detailed catalog
 credits the exact instruments per cue. The authored musical scores are in
 daily-20270101-scores.json. No existing audio or matching logic was changed.
+
+## January 2, 2027: daily wind-free cues
+
+Five new original instrumental arrangements—Words Left by the Fire, Under a Narrow Arch, The Well in the Square, A Thread of Doubt and The Unbroken Pace—use the individually recorded CC0 guitar, harp, soft cello and darbuka notes documented above. Their authored scores are in daily-20270102-scores.json; detailed per-track instrumentation, credits, scene tags, and original matching/negative examples are in the catalog. All earlier recordings and matching logic are unchanged.
