@@ -1,0 +1,1519 @@
+[
+  {
+    "slug": "words-left-by-the-fire",
+    "title": "Words Left by the Fire",
+    "bpm": 62,
+    "beatsPerBar": 4,
+    "meter": "4/4",
+    "beatUnit": "quarter note",
+    "tonic": 57,
+    "mode": "A Aeolian",
+    "scale": [
+      0,
+      2,
+      3,
+      5,
+      7,
+      8,
+      10
+    ],
+    "palette": [
+      "cello",
+      "guitar"
+    ],
+    "lead": "bowed cello section",
+    "pattern": "long bowed phrases over broken fifths",
+    "roots": [
+      0,
+      5,
+      3,
+      4,
+      0,
+      2,
+      5,
+      0,
+      3,
+      2,
+      5,
+      4,
+      1,
+      4,
+      3,
+      0,
+      0,
+      5
+    ],
+    "motifs": [
+      [
+        0,
+        2,
+        null,
+        1
+      ],
+      [
+        5,
+        4,
+        2,
+        null
+      ],
+      [
+        3,
+        2,
+        0,
+        1
+      ],
+      [
+        4,
+        3,
+        1,
+        null
+      ],
+      [
+        2,
+        3,
+        4,
+        2
+      ],
+      [
+        1,
+        0,
+        null,
+        2
+      ],
+      [
+        5,
+        4,
+        3,
+        2
+      ],
+      [
+        1,
+        0,
+        null,
+        0
+      ],
+      [
+        3,
+        5,
+        7,
+        5
+      ],
+      [
+        2,
+        4,
+        5,
+        4
+      ],
+      [
+        5,
+        7,
+        6,
+        5
+      ],
+      [
+        4,
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        4,
+        3
+      ],
+      [
+        4,
+        2,
+        1,
+        2
+      ],
+      [
+        3,
+        2,
+        0,
+        null
+      ],
+      [
+        2,
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        5,
+        3,
+        1,
+        0
+      ]
+    ],
+    "energy": 1,
+    "intensity": 2,
+    "tension": 2,
+    "valence": 2,
+    "tempo": "slow",
+    "genre": "medieval-inspired intimate string lament",
+    "moods": [
+      "sad",
+      "peaceful",
+      "romantic"
+    ],
+    "scenes": [
+      "quiet farewell conversation",
+      "expressing regret to a companion",
+      "unspoken feelings",
+      "reconciling after hardship"
+    ],
+    "settings": [
+      "quiet fireside conversation",
+      "sheltered evening room",
+      "private parting"
+    ],
+    "styleTags": [
+      "tender",
+      "reflective",
+      "restrained",
+      "melancholy",
+      "slow chamber"
+    ],
+    "scenePhrases": [
+      "words caught in her throat",
+      "could not bring himself to say goodbye",
+      "apologized for leaving"
+    ],
+    "sceneSignals": [
+      [
+        [
+          "companion",
+          "friend",
+          "sister",
+          "brother"
+        ],
+        [
+          "goodbye",
+          "farewell",
+          "parting",
+          "regret",
+          "apology"
+        ],
+        [
+          "spoke",
+          "whispered",
+          "apologized",
+          "embraced",
+          "paused"
+        ]
+      ]
+    ],
+    "avoid": [
+      "battle",
+      "festival",
+      "chase",
+      "tournament"
+    ],
+    "sceneFamily": [
+      "reflective dialogue",
+      "separation",
+      "regret"
+    ],
+    "narrativeFunctions": [
+      "admitting regret",
+      "saying goodbye",
+      "comforting companionship"
+    ],
+    "environmentTags": [
+      "firelight",
+      "low voices",
+      "still evening"
+    ],
+    "movement": "Long breaths and pauses over slow measured plucks.",
+    "emotionalArc": "Hesitation → open vulnerability → quiet acceptance.",
+    "texture": "Soft bowed cello with intimate finger-plucked guitar, no drums.",
+    "arrangement": "A: low questioning bowed theme. B: rising melody with wider guitar intervals. A-prime: descending response and open fifth cadence.",
+    "matchExamples": [
+      "Her words caught in her throat as she told her companion goodbye by the fire.",
+      "He apologized for leaving, whispered his regret to his friend, and paused before they parted."
+    ],
+    "nonMatchExamples": [
+      "She remembered how her words caught in her throat years ago. Today she studied quietly.",
+      "He imagined that someday he might apologize for leaving. For now he enjoyed his meal."
+    ],
+    "duration": 69.6774193548387,
+    "timeOfDay": [
+      "morning",
+      "day",
+      "evening",
+      "night"
+    ],
+    "currentSceneOnly": true,
+    "metadataVersion": 2,
+    "fluteFree": true
+  },
+  {
+    "slug": "under-a-narrow-arch",
+    "title": "Under a Narrow Arch",
+    "bpm": 82,
+    "beatsPerBar": 3,
+    "meter": "3/4",
+    "beatUnit": "quarter note",
+    "tonic": 53,
+    "mode": "F Phrygian",
+    "scale": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      8,
+      10
+    ],
+    "palette": [
+      "guitar",
+      "cello",
+      "harp"
+    ],
+    "lead": "nylon-string guitar",
+    "pattern": "low triplet-like hesitant stepping",
+    "roots": [
+      0,
+      1,
+      0,
+      4,
+      0,
+      2,
+      1,
+      0,
+      5,
+      1,
+      3,
+      4,
+      5,
+      2,
+      4,
+      0,
+      0,
+      1,
+      3,
+      0,
+      2,
+      1,
+      4,
+      0,
+      1,
+      2,
+      4,
+      0,
+      1,
+      0
+    ],
+    "motifs": [
+      [
+        0,
+        null,
+        1
+      ],
+      [
+        2,
+        1,
+        null
+      ],
+      [
+        0,
+        3,
+        2
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        null,
+        3
+      ],
+      [
+        1,
+        3,
+        2
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        5,
+        3,
+        4
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        3,
+        4,
+        6
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        5,
+        4,
+        3
+      ],
+      [
+        2,
+        4,
+        3
+      ],
+      [
+        4,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        null,
+        3
+      ],
+      [
+        3,
+        4,
+        2
+      ],
+      [
+        0,
+        1,
+        null
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        0,
+        null,
+        1
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        4,
+        3,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        null,
+        0
+      ]
+    ],
+    "energy": 2,
+    "intensity": 3,
+    "tension": 3,
+    "valence": 2,
+    "tempo": "moderate",
+    "genre": "medieval nocturnal chamber suspense",
+    "moods": [
+      "mysterious",
+      "tense",
+      "dark"
+    ],
+    "scenes": [
+      "exploring a passage cautiously",
+      "peering past a narrow entrance",
+      "moving through an unfamiliar building",
+      "hesitant exploration"
+    ],
+    "settings": [
+      "shadowed stone arch",
+      "narrow passage",
+      "dim interior"
+    ],
+    "styleTags": [
+      "wary",
+      "hollow",
+      "subdued",
+      "modal",
+      "suspense"
+    ],
+    "scenePhrases": [
+      "peered beneath the narrow arch",
+      "edged down the shadowed passage",
+      "felt his way along the stone wall"
+    ],
+    "sceneSignals": [
+      [
+        [
+          "arch",
+          "passage",
+          "corridor",
+          "hallway"
+        ],
+        [
+          "shadow",
+          "dim",
+          "dark",
+          "stone"
+        ],
+        [
+          "peered",
+          "edged",
+          "crept",
+          "paused",
+          "felt his way"
+        ]
+      ]
+    ],
+    "avoid": [
+      "open field",
+      "festival",
+      "wedding",
+      "loud battle"
+    ],
+    "sceneFamily": [
+      "uncertain exploration",
+      "quiet suspense"
+    ],
+    "narrativeFunctions": [
+      "investigating unfamiliar space",
+      "moving cautiously",
+      "anticipating discovery"
+    ],
+    "environmentTags": [
+      "stone",
+      "dim arch",
+      "low light"
+    ],
+    "movement": "Uneven three-step pulse, frequent pauses.",
+    "emotionalArc": "Caution → unease → unresolved quiet.",
+    "texture": "Low muted guitar, cello pedal and sparse harp harmonics.",
+    "arrangement": "A: short questioning guitar fragments. B: lifted harp figures over shifting cello notes. A-prime: quieter compressed reprise.",
+    "matchExamples": [
+      "She peered beneath the narrow arch and edged down the shadowed passage.",
+      "He felt his way along the stone wall of the dim corridor, then paused to listen."
+    ],
+    "nonMatchExamples": [
+      "She remembered how she peered beneath the narrow arch years ago. Today she read in the garden.",
+      "He imagined that someday he might edge down the shadowed passage. He stayed beside the hearth."
+    ],
+    "duration": 65.85365853658537,
+    "timeOfDay": [
+      "morning",
+      "day",
+      "evening",
+      "night"
+    ],
+    "currentSceneOnly": true,
+    "metadataVersion": 2,
+    "fluteFree": true
+  },
+  {
+    "slug": "the-well-in-the-square",
+    "title": "The Well in the Square",
+    "bpm": 112,
+    "beatsPerBar": 3,
+    "meter": "3/4",
+    "beatUnit": "quarter note",
+    "tonic": 62,
+    "mode": "D Mixolydian",
+    "scale": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      10
+    ],
+    "palette": [
+      "harp",
+      "guitar",
+      "darbuka"
+    ],
+    "lead": "concert harp",
+    "pattern": "light circular three-beat folk dance",
+    "roots": [
+      0,
+      3,
+      0,
+      4,
+      2,
+      3,
+      6,
+      0,
+      3,
+      4,
+      1,
+      5,
+      6,
+      4,
+      3,
+      0,
+      0,
+      4,
+      3,
+      2,
+      1,
+      3,
+      4,
+      0,
+      2,
+      4,
+      6,
+      0,
+      3,
+      0,
+      4,
+      0,
+      0,
+      3,
+      4,
+      0,
+      3,
+      4,
+      0,
+      0
+    ],
+    "motifs": [
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        2,
+        4,
+        0
+      ],
+      [
+        4,
+        3,
+        1
+      ],
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        3,
+        2,
+        0
+      ],
+      [
+        6,
+        4,
+        2
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        5
+      ],
+      [
+        1,
+        3,
+        4
+      ],
+      [
+        5,
+        4,
+        2
+      ],
+      [
+        6,
+        7,
+        5
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        3,
+        5,
+        2
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        4,
+        2
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        3,
+        4,
+        2
+      ],
+      [
+        2,
+        1,
+        3
+      ],
+      [
+        1,
+        3,
+        2
+      ],
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        4,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        null
+      ],
+      [
+        2,
+        4,
+        5
+      ],
+      [
+        4,
+        6,
+        7
+      ],
+      [
+        6,
+        5,
+        4
+      ],
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        3,
+        4,
+        5
+      ],
+      [
+        2,
+        0,
+        4
+      ],
+      [
+        4,
+        3,
+        1
+      ],
+      [
+        0,
+        null,
+        2
+      ],
+      [
+        0,
+        4,
+        2
+      ],
+      [
+        3,
+        5,
+        3
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        3,
+        4,
+        2
+      ],
+      [
+        4,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        null
+      ],
+      [
+        0,
+        null,
+        0
+      ]
+    ],
+    "energy": 3,
+    "intensity": 2,
+    "tension": 1,
+    "valence": 5,
+    "tempo": "upbeat",
+    "genre": "medieval-inspired village chamber dance",
+    "moods": [
+      "joyful",
+      "adventure",
+      "peaceful"
+    ],
+    "scenes": [
+      "chatting around a village well",
+      "neighbors meeting in public",
+      "sharing local news",
+      "ordinary communal errands"
+    ],
+    "settings": [
+      "village square",
+      "stone well",
+      "busy village lane"
+    ],
+    "styleTags": [
+      "buoyant",
+      "neighborly",
+      "earthy",
+      "nimble",
+      "restrained dance"
+    ],
+    "scenePhrases": [
+      "gathered around the village well",
+      "drawing water from the well",
+      "swapped news in the square"
+    ],
+    "sceneSignals": [
+      [
+        [
+          "well",
+          "water bucket",
+          "village square"
+        ],
+        [
+          "neighbors",
+          "villagers",
+          "friends",
+          "children"
+        ],
+        [
+          "chatted",
+          "drew water",
+          "gathered",
+          "laughed",
+          "swapped news"
+        ]
+      ]
+    ],
+    "avoid": [
+      "grief",
+      "siege",
+      "battle",
+      "horror"
+    ],
+    "sceneFamily": [
+      "ordinary village life",
+      "social warmth"
+    ],
+    "narrativeFunctions": [
+      "friendly gossip",
+      "communal gathering",
+      "running errands"
+    ],
+    "environmentTags": [
+      "stone well",
+      "wooden buckets",
+      "village square"
+    ],
+    "movement": "Brisk circular harp figures and lightly accented three-beat pulse.",
+    "emotionalArc": "Friendly curiosity → cheerful bustle → contentment.",
+    "texture": "Bright harp, fingerplucked guitar and occasional soft darbuka accents.",
+    "arrangement": "A: small rising dance theme. B: wide harp phrases and playful guitar responses. A-prime: shorter motifs and lighter drum.",
+    "matchExamples": [
+      "The villagers gathered around the village well; friends drew water and chatted.",
+      "Neighbors swapped news in the square while children laughed beside the stone well."
+    ],
+    "nonMatchExamples": [
+      "He remembered how they gathered around the village well years ago. He returned to his scroll.",
+      "She imagined that someday she might have friends who swapped news in the square. Today she sat alone."
+    ],
+    "duration": 64.28571428571429,
+    "timeOfDay": [
+      "morning",
+      "day",
+      "evening",
+      "night"
+    ],
+    "currentSceneOnly": true,
+    "metadataVersion": 2,
+    "fluteFree": true
+  },
+  {
+    "slug": "a-thread-of-doubt",
+    "title": "A Thread of Doubt",
+    "bpm": 75,
+    "beatsPerBar": 5,
+    "meter": "5/4",
+    "beatUnit": "quarter note",
+    "tonic": 60,
+    "mode": "C Dorian",
+    "scale": [
+      0,
+      2,
+      3,
+      5,
+      7,
+      9,
+      10
+    ],
+    "palette": [
+      "harp",
+      "cello",
+      "guitar"
+    ],
+    "lead": "concert harp",
+    "pattern": "five-beat restrained question and answer",
+    "roots": [
+      0,
+      3,
+      1,
+      4,
+      0,
+      2,
+      5,
+      0,
+      3,
+      4,
+      1,
+      5,
+      2,
+      4,
+      3,
+      0
+    ],
+    "motifs": [
+      [
+        0,
+        2,
+        null,
+        1,
+        2
+      ],
+      [
+        3,
+        4,
+        2,
+        null,
+        3
+      ],
+      [
+        1,
+        3,
+        2,
+        0,
+        null
+      ],
+      [
+        4,
+        2,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        2,
+        4,
+        null
+      ],
+      [
+        2,
+        4,
+        5,
+        3,
+        2
+      ],
+      [
+        5,
+        4,
+        2,
+        1,
+        null
+      ],
+      [
+        2,
+        1,
+        0,
+        null,
+        0
+      ],
+      [
+        3,
+        5,
+        7,
+        6,
+        4
+      ],
+      [
+        4,
+        6,
+        5,
+        4,
+        2
+      ],
+      [
+        1,
+        2,
+        4,
+        5,
+        3
+      ],
+      [
+        5,
+        7,
+        6,
+        5,
+        4
+      ],
+      [
+        2,
+        4,
+        3,
+        1,
+        2
+      ],
+      [
+        4,
+        2,
+        1,
+        3,
+        2
+      ],
+      [
+        3,
+        1,
+        2,
+        0,
+        null
+      ],
+      [
+        0,
+        2,
+        1,
+        0,
+        null
+      ]
+    ],
+    "energy": 2,
+    "intensity": 2,
+    "tension": 3,
+    "valence": 3,
+    "tempo": "moderate",
+    "genre": "medieval-inspired introspective intrigue chamber folk",
+    "moods": [
+      "mysterious",
+      "tense",
+      "peaceful"
+    ],
+    "scenes": [
+      "comparing conflicting stories",
+      "noticing an inconsistency in a letter",
+      "quiet deliberation over a suspicion",
+      "trying to understand uncertain motives"
+    ],
+    "settings": [
+      "private discussion",
+      "scattered letters",
+      "quiet study chamber"
+    ],
+    "styleTags": [
+      "thoughtful",
+      "skeptical",
+      "subtle",
+      "asymmetric",
+      "questioning"
+    ],
+    "scenePhrases": [
+      "something in his story did not fit",
+      "compared the two accounts",
+      "could not reconcile the details"
+    ],
+    "sceneSignals": [
+      [
+        [
+          "letter",
+          "account",
+          "story",
+          "testimony"
+        ],
+        [
+          "discrepancy",
+          "inconsistency",
+          "contradiction",
+          "doubt"
+        ],
+        [
+          "compared",
+          "read",
+          "examined",
+          "questioned",
+          "considered"
+        ]
+      ]
+    ],
+    "avoid": [
+      "active battle",
+      "festival",
+      "chase",
+      "sudden danger"
+    ],
+    "sceneFamily": [
+      "analysis",
+      "quiet intrigue",
+      "doubt"
+    ],
+    "narrativeFunctions": [
+      "questioning an account",
+      "weighing conflicting clues",
+      "considering motives"
+    ],
+    "environmentTags": [
+      "letters",
+      "quiet room",
+      "ink"
+    ],
+    "movement": "Five-beat questioning phrases separated by rests.",
+    "emotionalArc": "Curiosity → ambiguity → thoughtful resolve.",
+    "texture": "Soft harp notes against slow cello movement and isolated guitar tones.",
+    "arrangement": "A: angular harp question, intermittent plucks. B: higher intervals and a changing cello line. A-prime: low motif returns with a spare cadence.",
+    "matchExamples": [
+      "They compared the two accounts and questioned the discrepancy in the letter.",
+      "Something in his story did not fit; she examined the contradiction and could not reconcile the details."
+    ],
+    "nonMatchExamples": [
+      "She remembered how they compared the two accounts years ago. Today she read a poem quietly.",
+      "He imagined that someday he might examine an inconsistency in a letter. Today he watched the fire."
+    ],
+    "duration": 64,
+    "timeOfDay": [
+      "morning",
+      "day",
+      "evening",
+      "night"
+    ],
+    "currentSceneOnly": true,
+    "metadataVersion": 2,
+    "fluteFree": true
+  },
+  {
+    "slug": "the-unbroken-pace",
+    "title": "The Unbroken Pace",
+    "bpm": 100,
+    "beatsPerBar": 4,
+    "meter": "4/4",
+    "beatUnit": "quarter note",
+    "tonic": 55,
+    "mode": "G Dorian",
+    "scale": [
+      0,
+      2,
+      3,
+      5,
+      7,
+      9,
+      10
+    ],
+    "palette": [
+      "guitar",
+      "cello",
+      "darbuka"
+    ],
+    "lead": "nylon-string guitar",
+    "pattern": "forward-moving alternating pulse with irregular accents",
+    "roots": [
+      0,
+      2,
+      3,
+      0,
+      4,
+      5,
+      3,
+      0,
+      2,
+      5,
+      4,
+      1,
+      3,
+      5,
+      4,
+      0,
+      0,
+      3,
+      2,
+      4,
+      5,
+      4,
+      3,
+      0,
+      2,
+      3,
+      4,
+      0
+    ],
+    "motifs": [
+      [
+        0,
+        2,
+        3,
+        2
+      ],
+      [
+        2,
+        4,
+        5,
+        3
+      ],
+      [
+        3,
+        5,
+        4,
+        2
+      ],
+      [
+        0,
+        2,
+        null,
+        0
+      ],
+      [
+        4,
+        5,
+        3,
+        2
+      ],
+      [
+        5,
+        4,
+        2,
+        3
+      ],
+      [
+        3,
+        4,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        null,
+        0
+      ],
+      [
+        2,
+        5,
+        6,
+        4
+      ],
+      [
+        5,
+        7,
+        6,
+        5
+      ],
+      [
+        4,
+        6,
+        5,
+        3
+      ],
+      [
+        1,
+        3,
+        4,
+        2
+      ],
+      [
+        3,
+        5,
+        7,
+        5
+      ],
+      [
+        5,
+        4,
+        2,
+        4
+      ],
+      [
+        4,
+        3,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        2,
+        1
+      ],
+      [
+        3,
+        5,
+        4,
+        3
+      ],
+      [
+        2,
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        6,
+        5,
+        4
+      ],
+      [
+        5,
+        3,
+        4,
+        2
+      ],
+      [
+        4,
+        2,
+        1,
+        3
+      ],
+      [
+        3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        null,
+        2,
+        0
+      ],
+      [
+        2,
+        4,
+        3,
+        2
+      ],
+      [
+        3,
+        2,
+        4,
+        3
+      ],
+      [
+        4,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        null,
+        0
+      ]
+    ],
+    "energy": 4,
+    "intensity": 3,
+    "tension": 3,
+    "valence": 4,
+    "tempo": "upbeat",
+    "genre": "medieval-inspired urgent travel and action folk",
+    "moods": [
+      "adventure",
+      "tense",
+      "epic"
+    ],
+    "scenes": [
+      "hurrying along a road",
+      "rushing toward shelter",
+      "pressing onward under pressure",
+      "urgent movement"
+    ],
+    "settings": [
+      "long road",
+      "rough trail",
+      "open country"
+    ],
+    "styleTags": [
+      "propulsive",
+      "determined",
+      "sparse",
+      "rhythmic",
+      "earthy"
+    ],
+    "scenePhrases": [
+      "pressed onward without stopping",
+      "hurried down the road before nightfall",
+      "kept up the relentless pace"
+    ],
+    "sceneSignals": [
+      [
+        [
+          "road",
+          "trail",
+          "path",
+          "journey"
+        ],
+        [
+          "hurried",
+          "pressed onward",
+          "rushed",
+          "quickened",
+          "kept up"
+        ],
+        [
+          "nightfall",
+          "deadline",
+          "shelter",
+          "urgent",
+          "pace"
+        ]
+      ]
+    ],
+    "avoid": [
+      "quiet study",
+      "sleep",
+      "funeral",
+      "intimate dialogue"
+    ],
+    "sceneFamily": [
+      "urgent travel",
+      "determined movement"
+    ],
+    "narrativeFunctions": [
+      "moving with purpose",
+      "reaching safety",
+      "racing time"
+    ],
+    "environmentTags": [
+      "road",
+      "distant shelter",
+      "quick footsteps"
+    ],
+    "movement": "Alternating low plucks and restrained hand-drum syncopation.",
+    "emotionalArc": "Determination → strain → continuing momentum.",
+    "texture": "Nimble finger-plucked guitar, low cello pulses and subdued darbuka.",
+    "arrangement": "A: forward-moving plucked motif. B: higher phrases, changing accents and bowed responses. A-prime: rising reprise settles into open modal cadence.",
+    "matchExamples": [
+      "They hurried down the road before nightfall and quickened their pace toward shelter.",
+      "The party pressed onward without stopping, rushing along the rough trail to reach shelter before dark."
+    ],
+    "nonMatchExamples": [
+      "He remembered how they hurried down the road before nightfall years ago. Today he sat quietly.",
+      "She imagined that someday she might press onward without stopping. For now she rested."
+    ],
+    "duration": 67.2,
+    "timeOfDay": [
+      "morning",
+      "day",
+      "evening",
+      "night"
+    ],
+    "currentSceneOnly": true,
+    "metadataVersion": 2,
+    "fluteFree": true
+  }
+]
